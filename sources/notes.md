@@ -23,3 +23,5 @@
   (például Apache 2.0) kifejezetten megengedi a kimenet szabad felhasználását. Felhős modell kimenete nem
   kerül a tanítóadatba. Az átláthatóság kedvéért a projekt dokumentálja, melyik modellt és milyen licenccel
   használtuk, és hány párbeszéd készült kézzel, illetve változatként.
+- **2026-12-15 – Káromkodás.** Hubi nem káromkodik, legfeljebb majdnem, ritkán, poénként. Enyhe
+  indulatszavak belefértek. A részletek: `phrases.md`, 1.4 és 3.2.
