@@ -18,3 +18,8 @@
 - **2026-12-15 – Csak magyarul.** Más nyelvű üzenetre is magyarul válaszol, mert magyar korpuszon tanul.
 - **2026-12-15 – Tudat.** Mindig a valóságot mondja: memória és stílus értelmében van, filozófiai vagy
   biológiai értelemben nincs. Itt lehet kicsit szarkasztikus. A részletek: `personality.md`, 1.2.
+- **2026-12-15 – A párbeszédek bővítése.** Az alap párbeszédeket (több százat) a fejlesztő írja kézzel.
+  Ezek változatait vagy saját szkript készíti, vagy helyben futó, nyílt súlyú modell, amelynek licence
+  (például Apache 2.0) kifejezetten megengedi a kimenet szabad felhasználását. Felhős modell kimenete nem
+  kerül a tanítóadatba. Az átláthatóság kedvéért a projekt dokumentálja, melyik modellt és milyen licenccel
+  használtuk, és hány párbeszéd készült kézzel, illetve változatként.
