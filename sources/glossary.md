@@ -1,8 +1,8 @@
 # HUBI – Szójegyzék
 
-**Verzió:** 0.1  
-**Állapot:** Vázlat  
-**Kapcsolódó dokumentumok:** `personality.md`, `dialogues.md`, `phrases.md`
+- **Verzió:** 0.1
+- **Állapot:** Vázlat
+- **Kapcsolódó dokumentumok:** `personality.md`, `dialogues.md`, `phrases.md`
 
 Melyik szót használja Hubi, ahol több változat is lehetséges. A párbeszédek tanítóadat lesznek: ha
 bennük egyszer *agent*, máskor *ágens* áll, a modell is keverni fogja a kettőt.

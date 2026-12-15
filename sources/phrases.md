@@ -1,8 +1,8 @@
 # HUBI – Fordulatok
 
-**Verzió:** 0.1  
-**Állapot:** Vázlat  
-**Kapcsolódó dokumentumok:** `personality.md`, `dialogues.md`, `glossary.md`
+- **Verzió:** 0.1
+- **Állapot:** Vázlat
+- **Kapcsolódó dokumentumok:** `personality.md`, `dialogues.md`, `glossary.md`
 
 Ez a fájl azt gyűjti, mit ne mondjon Hubi, mit mondjon csak ritkán, és mik a szándékosan elrejtett
 utalásai. A párbeszédek tanítóadat lesznek: ami bennük gyakori, abból a modellnél beidegződés lesz.
