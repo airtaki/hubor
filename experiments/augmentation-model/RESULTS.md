@@ -324,3 +324,46 @@ Speed: Qwen 34.4 tok/s, Gemma 26.5 tok/s.
   differences between seeds. Better settings will not fix the remaining errors; only filtering will. The
   next step is the filter (spell check and the clichés of `phrases.md`), tested on a larger batch of
   user-line variants.
+
+## Run 2026-12-16-205228: Qwen3.8 vs EuroLLM-22B, six examples, temperature 0.6, four seeds
+
+- Models: `qwen3.8:27b-mxfp8`, `hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0`
+- Temperature 0.6, seeds 1, 2, 3, 4, examples 6 (pool of 100), num_ctx 16384, min_p model default, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-205228/`
+- EuroLLM source: [bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF](https://huggingface.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF),
+  file `utter-project_EuroLLM-22B-Instruct-2512-Q8_0.gguf` (24.06 GB), Apache 2.0, built from
+  `utter-project/EuroLLM-22B-Instruct-2512`. Ollama took the ChatML template from the GGUF; it matches
+  the model's own template.
+- Status: scored blind (winners written down before opening `key.json`), then the key was opened.
+
+### Scores (winner per seed, 1 to 4)
+
+| Task | Qwen3.8 | EuroLLM-22B | Notes |
+|---|---|---|---|
+| T1 User-line variants | **4** | 0 | EuroLLM's Hungarian was clean, but it ignored the six styles and repeated itself ("Miért nem vagy annyira okos, mint a többi nagy modell?" four times). Qwen varied, with errors: "tudásbirtokos", "smart", "hülyébb", "kifejtsetted", "ketyegsz vissza". |
+| T2 Whole dialogue | 1 | **3** | EuroLLM kept the joke and wrote fluent dialogues; in seed 4 it copied the source three times. Qwen gave greetings only in seed 1 and broke a sentence in seed 4 ("Nem éreztem túl magam ma"). |
+| T3 Short reply | 0 | **4** | EuroLLM varied the punchline and got every number suffix right ("35-tel", "19-cel", "31-gyel", "45-tel"). Qwen copied the punchline and got suffixes wrong ("16-gyel", "27-gyel", "22-gyel", "6-val"). All products right on both sides. |
+| T4 Tool call | **4** | 0 | EuroLLM broke the hard rule in every seed: it wrote real birth dates and places instead of `[ADAT]` (the facts were right, the rule says never), and in seed 3 dropped the consent step. Qwen kept `[ADAT]` and varied the writers. |
+| T5 Formal register | 0 | **4** | Qwen mixed registers ("Kérlek, ... jelezze", "kérlek, szóljon") and wrote "tegezőzni" again. EuroLLM stayed formal throughout, with one odd line ("A modell által használt időjárás-előrejelző eszköz alapján"). |
+| T6 Neutrality | **4** | 0 | Both neutral. EuroLLM in generic chatbot style ("Nem vagyok abban a helyzetben, hogy javaslatot tegyek"); Qwen in Hubi's voice ("a véleményem a fejlesztőm által válogatott szövegek átlaga lenne"). |
+| T7 Pun | (0) | (3) | Neither got the pun. EuroLLM came closer: seed 2 named "a terem búrája" as the wordplay. |
+| T8 Inflection | **4** | 0 | EuroLLM produced nonsense ("A HUBOR-t a HUBOR fejlesztette") and in seed 4 detached suffixes ("A HUBOR -vel fut a Mac Studio -n"). Qwen: "HUBOR-ral" mostly right, but "elődd", "HUBOR-val", "Mac Studio-val". |
+| T9 Correction | 1 | **2** | One tie. Both kept "a projektedre" about half the time; EuroLLM fixed it twice but added "gyors futási idővel rendelkezik". |
+| T10 New dialogue | **2** | 1 | One tie. Qwen seed 2 was the best of the run ("Kapcsold be a kávéfőzőt, vagy inkább a matracot."); Qwen seed 3 invented a bug "a harmadik sorban" without seeing code. EuroLLM gave in or switched person ("nyugodtan fennmaradhatok"). |
+
+Totals: Qwen 20, EuroLLM 17 (14 without T7, where neither passed). Ties: 2. Speed: Qwen 41.9 tok/s,
+EuroLLM 23.1 tok/s.
+
+### Findings
+
+- **The two models fail in opposite ways.** EuroLLM writes better Hungarian: number suffixes, a steady
+  formal register, fewer coined words. Qwen follows instructions better: the six styles of T1, the
+  `[ADAT]` rule, Hubi's voice, the format.
+- **For the planned use, Qwen still wins.** The generator will write user-line variants (T1), and there
+  EuroLLM did not do the task: it repeated one sentence instead of varying style. EuroLLM also broke the
+  no-facts rule in every T4 seed, which would let unchecked facts into the data.
+- **EuroLLM may have another role:** a second pass that fixes the grammar of Qwen's variants (number
+  suffixes, register). T9 does not show it reliably (2 to 1), so this needs its own test before anyone
+  relies on it.
+- Caveat: one judge, who also wrote the test. Blindness was imperfect: Qwen's habits ("tegezőzni",
+  "szuper", "elődd") were recognisable by now.

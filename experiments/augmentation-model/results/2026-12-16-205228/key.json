@@ -1,0 +1,188 @@
+{
+  "letters": {
+    "T1": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "2": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "4": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T2": {
+      "1": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      }
+    },
+    "T3": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "2": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      }
+    },
+    "T4": {
+      "1": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "3": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "4": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T5": {
+      "1": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      }
+    },
+    "T6": {
+      "1": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      }
+    },
+    "T7": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "3": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "4": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T8": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      }
+    },
+    "T9": {
+      "1": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      }
+    },
+    "T10": {
+      "1": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      },
+      "3": {
+        "A": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0"
+      }
+    }
+  },
+  "tokensPerSecond": {
+    "qwen3.8:27b-mxfp8": 41.9,
+    "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0": 23.1
+  }
+}
