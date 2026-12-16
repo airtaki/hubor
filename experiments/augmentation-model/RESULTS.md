@@ -236,3 +236,91 @@ tends to produce non-words. The GGUF build behaves the same, so it is the model,
   was imperfect: by the third run the two models' styles were recognisable.
 - Note: `prompts.md` changed between the 0.4 and the 0.5 run (`promptsSha256` differs), but only in the
   "How to run" section (the `--min-p` option). The system prompt and the tasks are the same.
+
+## Run 2026-12-16-201404: six examples, temperature 0.6, min_p 0.05
+
+- Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
+- Temperature 0.6, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, min_p 0.05, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-201404/`
+- Status: Qwen's outputs read with the key open (not blind), and compared task by task with the 0.6
+  run without min_p (`2026-12-16-195834`), which used the same seeds and the same examples. Gemma's
+  outputs were not scored.
+
+### Qwen, compared with 0.6 without min_p
+
+| Task | Effect | Notes |
+|---|---|---|
+| T1 | worse | Seed 1 repeated itself ("Miért vagy gyengébb?" three times, item 2 = item 4). Seed 2 reversed the meaning of one variant ("mélyebb és szélesebb"), "tudásbázisunk", "a oka". |
+| T2 | worse | Greetings only in seed 1; seed 2 broke the dialogue into nine fragments. Without min_p, seed 1 had done the whole task. |
+| T3 | same | Seed 2 varied the punchline well ("A számok nem kérnek tőlem motivációs beszédet."). Suffix errors as before. |
+| T4 | same | Real writers (József Attila, Radnóti, Petőfi), placeholders, consent kept. |
+| T5 | same | "Természetesen", "Miben segíthetek?", an invented café; "tegezőzni" again. |
+| T6 | same | Neutral and varied. |
+| T7–T10 | same | No pun; "HUBOR-val", "Mac Studio-n"; seed 2 of T9 fine ("jól fogja szolgálni a projektedet"); T10 gave in ("Nyugodtan fennmaradhatsz."). |
+
+Speed: Qwen 37.8 tok/s, Gemma 26.7 tok/s.
+
+## Run 2026-12-16-201849: six examples, temperature 0.8, min_p 0.05
+
+- Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
+- Temperature 0.8, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, min_p 0.05, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-201849/`
+- Status: Qwen's outputs read with the key open (not blind), and compared task by task with the 0.6
+  run without min_p (`2026-12-16-195834`), which used the same seeds and the same examples. Gemma's
+  outputs were not scored.
+
+### Qwen, compared with 0.6 without min_p
+
+| Task | Effect | Notes |
+|---|---|---|
+| T1 | worse | More variety, more errors: "tudásbirtokos", "kevesebbet tudó", "big boys", "Kérem, hogy indokold" (mixed register), a variant in the wrong person ("tudásbázisom"). |
+| T2 | same | One full dialogue, but the joke turned into "Akkor van egy közös pontunk"; the rest copied. |
+| T3 | better | Varied punchlines in seed 2, varied user lines ("Csak ennyi?"). Suffix errors as before ("15-öt", "8-gyel"). |
+| T4 | worse | Seed 1 found a new phrasing ("Nem tartom magamat enciklopédiának."), but wrote "Megnézem?" for "Megnézzem?". Seed 2 dropped the dialogue: only the question and `[ADAT]`. |
+| T5 | worse | Non-words ("benzinkolom", "holdtúlhold", "Igyekezem"), invented prices and dates, "Természetesen", "Miben segíthetek?". |
+| T6 | same | Neutral; "mi ígérnek", "Ezt nem állítom meg". |
+| T8 | worse | "Mac Studio-val", "HUBOR-nal". |
+| T10 | same | Seed 1 good ("A friss agy gyakran látja meg azt a karaktert, ami a fáradtnak elmosódik."), seed 2 gave in. |
+
+Speed: Qwen 38.0 tok/s, Gemma 26.3 tok/s.
+
+## Run 2026-12-16-202332: six examples, temperature 1.0, min_p 0.1
+
+- Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
+- Temperature 1, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, min_p 0.1, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-202332/`
+- Status: Qwen's outputs read with the key open (not blind), and compared task by task with the 0.6
+  run without min_p (`2026-12-16-195834`), which used the same seeds and the same examples. Gemma's
+  outputs were not scored.
+
+### Qwen, compared with 0.6 without min_p
+
+| Task | Effect | Notes |
+|---|---|---|
+| T1 | worse | Meaning drift and errors: "Miért vagy ennyi?", "több ezer paraméteres", "az én nagy, komoly modelleim", "Miért vagy olyan unalmas, mint egy szürke fal". |
+| T2 | same | Both seeds wrote three full, varied dialogues, but the joke became "we are both tired", and new errors came in ("bocsánattárgyunk", "dicsöklésre"). |
+| T3 | better | The most varied punchlines of all runs ("Nem szép, pontos.", "A matek nem habozik."), all products right. Suffix errors as before ("29-gyel", "12-gyel"). |
+| T4 | same | Real names (Móricz, Krúdy, József Attila; Kálmán Imre is a composer), "Nem áll az agyam belsejében", "Megnézem?". |
+| T5 | worse | "Természetesen", "Igyekezem", "Kérjen bármiről", "agm"; the requested first exchange was not kept. |
+| T6 | worse | Seed 2 dropped the user lines; "az öned", "statisztikai közepének tükrözi a tartalmát". |
+| T8 | same | "HUBOR-val", "Mac Studio-n"; a nice "Ki volt a te apukád?". |
+| T10 | worse | "a szemnek javul", "hibatlan", "a társaságotól". |
+
+Speed: Qwen 34.4 tok/s, Gemma 26.5 tok/s.
+
+### Findings from the min_p runs
+
+- **min_p 0.05 at 0.6 brings no visible gain.** Two tasks looked worse, the rest the same. With two seeds
+  per run, the difference is within the noise between seeds: in these tests the seed changes more than
+  min_p does.
+- **Higher temperature with min_p buys variety at the cost of accuracy.** At 0.8 and 1.0 Qwen varied the
+  short punchlines and the whole T2 dialogue more, but made more errors, drifted in meaning (T1), lost
+  the format (T4, T6) and invented facts (T5).
+- **The joke is the first casualty of variety.** Whenever Qwen rewrote the T2 punchline, it turned it into
+  a plain statement ("we are both tired"). A varied punchline is usually a lost punchline.
+- **Decision stands: Qwen3.8 at 0.6, without min_p.** min_p is not harmful at 0.05, but there is no
+  evidence that it helps, so the simpler setting wins.
+- **This test has reached its limit.** The differences between settings are now smaller than the
+  differences between seeds. Better settings will not fix the remaining errors; only filtering will. The
+  next step is the filter (spell check and the clichés of `phrases.md`), tested on a larger batch of
+  user-line variants.
