@@ -367,3 +367,43 @@ EuroLLM 23.1 tok/s.
   relies on it.
 - Caveat: one judge, who also wrote the test. Blindness was imperfect: Qwen's habits ("tegezőzni",
   "szuper", "elődd") were recognisable by now.
+
+## Run 2026-12-16-211739: Correction test: Qwen3.8 vs EuroLLM-22B as corrector, temperature 0.2, three seeds
+
+- Models: `qwen3.8:27b-mxfp8`, `hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0`
+- Prompts: `correction-prompts.md`
+- Temperature 0.2, seeds 1, 2, 3, examples 0 (pool of 104), num_ctx 16384, min_p model default, tasks C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12
+- Files: `results/2026-12-16-211739/`
+- Status: scored blind (notes written before opening `key.json`), then the key was opened.
+- Question: can a second model fix the grammar of Qwen3.8's variants without changing anything else?
+  The tasks are ten real Qwen3.8 outputs with 27 known errors in all, and two clean controls (C10, C11).
+  Each task names its errors and a good answer in `correction-prompts.md`.
+
+### Scores (per seed, mean of three)
+
+| | Qwen3.8 correcting itself | EuroLLM-22B |
+|---|---|---|
+| Known errors fixed | about 3 of 27 (12%) | about 5 of 27 (20%) |
+| What it fixed | "HUBOR-ral", "Mac Studión", "hibátlan", once "az alapvető" | the same, plus "annyit" in C1 and C2, once "Kérem" in C5 |
+| Never fixed by either | number suffixes (C3, C4), "tegezőzni" (C6), "a projektedre" (C7), "elődd" (C8), the broken sentences of C9 | |
+| Clean text C10 | unchanged (pass) | unchanged (pass) |
+| Deliberate style C11 | changed in every seed: reworded item 4, added a comma to the unaccented line | changed in every seed: put the accents back on the deliberately unaccented line |
+| Other unwanted changes | echoed the instruction "Javítsd ki ezt a szöveget." in six outputs; once added "A szövegben nincs hiba, így változatlanul adom vissza:" | "hülyébb" to "butább" and "tudásos" to "tudós" (a different meaning) in C1; accents added in C1 and C2; once "Mondjad" to "Mondd" and "Kösz" to "Köszönöm" |
+
+Speed: Qwen 87.2 tok/s (it mostly copied), EuroLLM 23.2 tok/s.
+
+### Findings
+
+- **Neither model works as a corrector.** Both return the input almost unchanged: they do not see the
+  errors they would not make themselves, and Qwen does not see its own at all. EuroLLM fixes a little
+  more, but flattens the deliberate variety (the unaccented sentence) and changes meaning, which is the
+  one thing a corrector must not do.
+- **The errors that matter most can be fixed without a model.** Number suffixes follow from how the
+  number is read out ("19" ends in "kilenc", so "19-cel"), which a short script can compute exactly.
+  Known wrong forms ("tegezőzni", "a projektedre", "elődd") can go on a list in `sources/phrases.md`
+  and be caught or replaced by the filter. A spell check catches the coined words.
+- **Decision: no corrector model.** The pipeline is Qwen3.8 at 0.6 for user-line variants, then the
+  filter (spell check, known wrong forms, number suffixes, the cliché list), then a human look.
+- Caveat: one prompt design was tried. A prompt that first asks the model to list the errors and only
+  then rewrite might do better; that was not tested. One judge, three seeds at temperature 0.2, where
+  the seeds barely differ.

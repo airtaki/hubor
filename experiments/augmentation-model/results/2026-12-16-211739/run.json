@@ -1,0 +1,106 @@
+{
+  "id": "2026-12-16-211739",
+  "label": "Correction test: Qwen3.8 vs EuroLLM-22B as corrector, temperature 0.2, three seeds",
+  "startedAt": "2026-12-16T20:17:39.375Z",
+  "finishedAt": "2026-12-16T20:22:31.840Z",
+  "ollama": "0.40.21",
+  "models": [
+    {
+      "name": "qwen3.8:27b-mxfp8",
+      "digest": "569f507f4d148f523352c03586a9a0ac26b0e0b35137f41a9b2cb83666946002"
+    },
+    {
+      "name": "hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0",
+      "digest": "59617a646970880219066009ddbd0028f5051c2fd2c669b2e7d5a9ce92eea4a6"
+    }
+  ],
+  "temperature": 0.2,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "shots": 0,
+  "numCtx": 16384,
+  "minP": "model default",
+  "tasks": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "promptsFile": "experiments/augmentation-model/correction-prompts.md",
+  "promptsSha256": "53fd88eae50864eb65e39e1ec4cf87dca6c0479313954daacf4dda9245def915",
+  "dialoguesSha256": "c5052aec62b0338c25eba593df32d9116dc281d9a41cbc85007ac1de1fc6b947",
+  "examplePoolSize": 104,
+  "examples": {
+    "C1": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C2": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C3": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C4": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C5": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C6": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C7": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C8": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C9": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C10": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C11": {
+      "1": [],
+      "2": [],
+      "3": []
+    },
+    "C12": {
+      "1": [],
+      "2": [],
+      "3": []
+    }
+  }
+}

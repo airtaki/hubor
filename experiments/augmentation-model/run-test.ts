@@ -1,7 +1,7 @@
 /**
  * Runs the augmentation model blind test.
  *
- * Reads the system prompt and the tasks from prompts.md and, optionally, a few hand-written example
+ * Reads the system prompt and the tasks from prompts.md (or the file given with --prompts) and, optionally, a few hand-written example
  * dialogues from sources/dialogues.md. Sends every task to each model through the local Ollama API, once
  * per seed, and writes the outputs in a random A/B order. The mapping from letters to models (and the
  * speed of each model, which would give it away) goes to a separate key file, so the outputs can be scored
@@ -17,12 +17,11 @@
 
 import { createHash, randomInt } from "node:crypto";
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { isAbsolute, join, relative } from "node:path";
 import { parseArgs } from "node:util";
 
 const HERE = import.meta.dirname;
 const REPO = join(HERE, "..", "..");
-const PROMPTS = join(HERE, "prompts.md");
 const DIALOGUES = join(REPO, "sources", "dialogues.md");
 const RESULTS_LOG = join(HERE, "RESULTS.md");
 const DEFAULT_OUT = join(HERE, "results");
@@ -68,8 +67,8 @@ function parsePrompts(text: string): { system: string; tasks: Task[] } {
 
   const tasksSection = text.split("## Tasks")[1].split("## Scoring sheet")[0];
   const tasks: Task[] = [];
-  for (const block of tasksSection.split(/\n(?=### T\d+\.)/)) {
-    const heading = block.trim().match(/^### (T\d+)\. (.+)/);
+  for (const block of tasksSection.split(/\n(?=### [A-Z]\d+\.)/)) {
+    const heading = block.trim().match(/^### ([A-Z]\d+)\. (.+)/);
     if (!heading) continue;
     tasks.push({ id: heading[1], title: heading[2].trim(), prompt: block.match(textBlock)![1] });
   }
@@ -222,6 +221,7 @@ function timestamp(date = new Date()): string {
 async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
+      prompts: { type: "string", default: "prompts.md" },
       models: { type: "string", default: "qwen3.8:27b-mxfp8,gemma4:31b-mxfp8" },
       tasks: { type: "string" },
       temperature: { type: "string", default: "0.3" },
@@ -241,7 +241,9 @@ async function main(): Promise<void> {
   const numCtx = Number(values["num-ctx"]);
   const minP = values["min-p"] === undefined ? undefined : Number(values["min-p"]);
 
-  const promptsText = readFileSync(PROMPTS, "utf8");
+  // A bare file name is looked up next to this script; a path is taken as it is.
+  const promptsPath = isAbsolute(values.prompts) || values.prompts.includes("/") ? values.prompts : join(HERE, values.prompts);
+  const promptsText = readFileSync(promptsPath, "utf8");
   const dialoguesText = readFileSync(DIALOGUES, "utf8");
   const { system, tasks: allTasks } = parsePrompts(promptsText);
   const wanted = values.tasks?.split(",").map((t) => t.trim());
@@ -284,7 +286,7 @@ async function main(): Promise<void> {
   const scores = [
     `# Scores for run ${runId}`,
     "",
-    "Score 1 to 5. Grammar errors as a count. See the rubric in `../../prompts.md`.",
+    `Score 1 to 5. Grammar errors as a count. See the rubric in \`../../${relative(HERE, promptsPath)}\`.`,
     "",
     "| Task | Seed | Output | Natural Hungarian | Meaning and joke | Hubi's voice | Format and length | Grammar errors | Notes |",
     "|---|---|---|---|---|---|---|---|---|",
@@ -320,6 +322,7 @@ async function main(): Promise<void> {
     numCtx,
     minP: minP ?? "model default",
     tasks: tasks.map((t) => t.id),
+    promptsFile: relative(REPO, promptsPath),
     promptsSha256: sha256(promptsText),
     dialoguesSha256: sha256(dialoguesText),
     examplePoolSize: pool.length,
@@ -340,6 +343,7 @@ async function main(): Promise<void> {
       `## Run ${runId}${values.label ? `: ${values.label}` : ""}`,
       "",
       `- Models: ${models.map((m) => `\`${m}\``).join(", ")}`,
+      `- Prompts: \`${relative(HERE, promptsPath)}\``,
       `- Temperature ${temperature}, seeds ${seeds.join(", ")}, examples ${shots} (pool of ${pool.length}), ` +
         `num_ctx ${numCtx}, min_p ${minP ?? "model default"}, tasks ${tasks.map((t) => t.id).join(", ")}`,
       `- Files: \`${folder}/\``,
