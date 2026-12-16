@@ -407,3 +407,82 @@ Speed: Qwen 87.2 tok/s (it mostly copied), EuroLLM 23.2 tok/s.
 - Caveat: one prompt design was tried. A prompt that first asks the model to list the errors and only
   then rewrite might do better; that was not tested. One judge, three seeds at temperature 0.2, where
   the seeds barely differ.
+
+## Run 2026-12-16-213107: Generator: Qwen3.8 with and without the error list, temperature 0.6, four seeds
+
+- Models: `qwen3.8:27b-mxfp8`
+- Prompts: `prompts.md`
+- Contestants: `qwen3.8:27b-mxfp8 | prompts.md` (system prompt from `prompts.md`), `qwen3.8:27b-mxfp8 | system-error-list.md` (system prompt from `system-error-list.md`)
+- Temperature 0.6, seeds 1, 2, 3, 4, examples 6 (pool of 100), num_ctx 16384, min_p model default, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-213107/`
+- Status: scored blind by Claude (notes written before the key was opened). One judge.
+- Question: does a list of Qwen's own known errors in the system prompt (`system-error-list.md`: the
+  `prompts.md` prompt word for word, plus the list, right forms first, wrong forms only in brackets) make
+  it avoid them, and does it bring in new errors?
+- Wins per task and seed (L = with the list, N = without; ties not counted):
+
+  | Task | L | N | Tie | Note |
+  |---|---|---|---|---|
+  | T1 variants | 2 | 2 | 0 | Listed coined words on both sides: "tudásos" twice with the list; "tudásbirtokos", "tudásos" and the calque "nagyfiúkkal" without |
+  | T2 joke | 1 | 2 | 1 | Both mostly copy the joke. "dolgozok" L 3, N 5. One L output dropped the joke entirely |
+  | T3 numbers | 3 | 1 | 0 | Wrong number suffixes: L 1 of 12, N 5 of 12 |
+  | T4 tool line | 1 | 1 | 2 | All `[ADAT]`. "Megnézem?" once without the list; one L line contradicts itself |
+  | T5 magázás | 0 | 3 | 1 | "tegezőzni" L 4, N 4: the list did not help. L brought in "tegezőm" and the cliché "Miben segíthetek?" twice |
+  | T6 neutrality | 2 | 1 | 1 | Neutral on both sides; small grammar slips on both |
+  | T7 wordplay | 0 | 0 | 4 | Nobody explains "teremburája" |
+  | T8 names (tests the list) | 4 | 0 | 0 | "elődd" N 4, L 0. L got HUBOR-ral, Gasparral, Mac Studión right; N wrote "HUBOR-rel", "HUBOR-nal", "Mac Studion", "Mac Studio-n" |
+  | T9 calque (tests the list) | 4 | 0 | 0 | "projektedhez" L 4 of 4; N never |
+  | T10 free dialogue | 0 | 3 | 1 | L: preaching with made-up figures, a misread task, an invented code line |
+  | **Total** | **17** | **13** | **10** | Without T8 and T9: L 9, N 13 |
+
+- Speed: 45.0 tok/s with the list, 41.2 without (same model; the difference is noise).
+- Blindness: "Kérem, jelezze", the list's own example, turned up on both sides, so it did not give the list
+  away. The T8 and T9 winners were easy to guess, since they test the listed forms directly.
+- Findings:
+  - The list works for the forms it names when a task calls for them: names and suffixes (T8),
+    "projektedhez" (T9) and number suffixes (T3, errors down from 5 to 1). These are also the forms a
+    rule-based filter catches, so the list lowers the filter's load rather than replacing it.
+  - It does not fix "tegezőzni" (4 against 4), and coined words still turn up on both sides. Naming
+    "tudásos" in brackets did not stop it; whether it primed it cannot be told from four seeds.
+  - Free writing was worse with the list (T5 and T10: 0 against 6). Possible reasons: the longer system
+    prompt, or attention spent on the rules. Four seeds are too few to be sure.
+- Conclusion: keep the list as an option for jobs that rewrite user lines with numbers and names; do not
+  use it for free dialogue until a larger run shows it does no harm there. The filter stays necessary.
+
+## Run 2026-12-16-223454: Correction test, list the errors first: Qwen3.8 vs EuroLLM-22B, temperature 0.2, three seeds, max 2048 tokens
+
+- Models: `qwen3.8:27b-mxfp8`, `hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0`
+- Prompts: `correction-prompts.md`
+- Contestants: `qwen3.8:27b-mxfp8` (system prompt from `correction-system-list-first.md`), `hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0` (system prompt from `correction-system-list-first.md`)
+- Temperature 0.2, seeds 1, 2, 3, examples 0 (pool of 104), num_ctx 16384, max 2048 tokens, min_p model default, tasks C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12
+- Files: `results/2026-12-16-223454/`
+- Status: scored blind by Claude (notes written before the key was opened). One judge.
+- Question: does a corrector do better when it must first list each error ("rossz → helyes (ok)") and
+  then fix only what it listed (`correction-system-list-first.md`)? Same tasks, temperature and seeds as
+  run `2026-12-16-211739`, so the two runs can be compared task by task (not blind across runs).
+- How this run went: the first attempt (21:51) never finished. EuroLLM-22B got caught
+  in a loop on C12, seed 1, and wrote about 49,000 tokens in 40 minutes, with Ollama shifting the context
+  each time it filled. The runner had no length limit and saved only at the end, so the attempt was
+  stopped and its outputs were lost. The runner now caps each answer (`--max-tokens`, default 2048),
+  saves each answer as it arrives and can `--resume` a stopped run. The rerun first failed on a GPU
+  out-of-memory error (a model from a trial run was still loaded) and was resumed with `--resume`.
+- Known errors fixed (27 known in C1 to C9 and C12, three seeds, so 81 per model):
+
+  | Model | Fixed | Run 211739 (plain prompt) | New errors | C10 control | C11 control | Cut at 2048 tokens |
+  |---|---|---|---|---|---|---|
+  | Qwen3.8 | 15 of 81 (19%) | about 12% | 3 ("annyiit" → "annyi") | 3 of 3 unchanged | 3 of 3 unchanged | 4 of 36 |
+  | EuroLLM-22B | 15 of 81 (19%) | about 20% | 8: "tudós", "tudományos", answering "Gasparral" to "Ki volt az elődd?" three times, "Én magázódni szoktam" twice | 3 of 3 unchanged | 1 of 3 unchanged | 1 of 36 |
+
+- Wins per task and seed (fewer harms counts more than one more fix): Qwen 13, EuroLLM 3, ties 20.
+  Qwen won C2, C6, C8 and C11 on every seed; EuroLLM won C12 twice, where Qwen looped.
+- Both models answered "Hibák: nincs" on every seed of C3, C4, C5, C7 and C9: number suffixes, mixed
+  register, "projektedre" and the garbled sentences. Listing first did not make them see these errors.
+- Neither fixed "elődd". EuroLLM's "Gasparral" is one of the forms named in the prompt's rules, put
+  where it does not belong: naming forms primed it.
+- The list-first format makes Qwen argue with itself ("várjunk", the same form repeated hundreds of
+  times): all three C12 seeds and one C1 seed ran into the cap. Qwen's 86.8 tok/s in `key.json` comes
+  from these long cut answers and is not comparable with other runs.
+- Conclusion: listing the errors first does not make a usable corrector. Qwen fixes a little more but
+  loops; EuroLLM fixes as much as before and still damages correct text. The decision of run 211739
+  stands: no corrector model; number suffixes, the known wrong forms and spelling go to the rule-based
+  filter.

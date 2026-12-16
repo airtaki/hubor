@@ -1,0 +1,188 @@
+{
+  "letters": {
+    "T1": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      }
+    },
+    "T2": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      }
+    },
+    "T3": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      }
+    },
+    "T4": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      }
+    },
+    "T5": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      }
+    },
+    "T6": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      }
+    },
+    "T7": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      }
+    },
+    "T8": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      }
+    },
+    "T9": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      }
+    },
+    "T10": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "3": {
+        "A": "qwen3.8:27b-mxfp8 | system-error-list.md",
+        "B": "qwen3.8:27b-mxfp8 | prompts.md"
+      },
+      "4": {
+        "A": "qwen3.8:27b-mxfp8 | prompts.md",
+        "B": "qwen3.8:27b-mxfp8 | system-error-list.md"
+      }
+    }
+  },
+  "tokensPerSecond": {
+    "qwen3.8:27b-mxfp8 | prompts.md": 41.2,
+    "qwen3.8:27b-mxfp8 | system-error-list.md": 45
+  }
+}

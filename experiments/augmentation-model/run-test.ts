@@ -1,11 +1,12 @@
 /**
  * Runs the augmentation model blind test.
  *
- * Reads the system prompt and the tasks from prompts.md (or the file given with --prompts) and, optionally, a few hand-written example
- * dialogues from sources/dialogues.md. Sends every task to each model through the local Ollama API, once
- * per seed, and writes the outputs in a random A/B order. The mapping from letters to models (and the
- * speed of each model, which would give it away) goes to a separate key file, so the outputs can be scored
- * before anyone looks at it. Every run is recorded: its folder holds all settings, and RESULTS.md gets an
+ * Reads the system prompt and the tasks from prompts.md (or the file given with --prompts) and, optionally,
+ * a few hand-written example dialogues from sources/dialogues.md. Sends every task to each contestant
+ * through the local Ollama API, once per seed, and writes the outputs in a random A/B order. A contestant is
+ * a model with a system prompt: either two models with the same prompt, or one model with two prompts
+ * (--system-b). The mapping from letters to contestants (and their speed, which would give them away) goes
+ * to a separate key file, so the outputs can be scored before anyone looks at it. Every run is recorded: its folder holds all settings, and RESULTS.md gets an
  * entry to be completed after scoring.
  *
  * Needs a running Ollama. From the repo root:
@@ -13,11 +14,17 @@
  *   node experiments/augmentation-model/run-test.ts --label "examples, temperature 0.3"
  *   node experiments/augmentation-model/run-test.ts --tasks T7,T9 --shots 0
  *   node experiments/augmentation-model/run-test.ts --min-p 0.05
+ *   node experiments/augmentation-model/run-test.ts --models qwen3.8:27b-mxfp8 --system-b system-error-list.md
+ *
+ * Every answer is capped at --max-tokens, so a model caught in a loop cannot run for ever; a cut answer is
+ * marked in the outputs. Each answer is saved as soon as it arrives (progress.jsonl, which names the
+ * contestants, so it is as secret as the key). A stopped run continues with the same options plus
+ * --resume <run folder>; progress.jsonl is removed once the run is complete.
  */
 
 import { createHash, randomInt } from "node:crypto";
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { isAbsolute, join, relative } from "node:path";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 const HERE = import.meta.dirname;
@@ -38,15 +45,33 @@ interface Dialogue {
   text: string;
 }
 
+/** A model with the system prompt it gets. The name is what the key file shows. */
+interface Contestant {
+  name: string;
+  model: string;
+  system: string;
+  systemFile: string;
+}
+
 interface Reply {
   text: string;
   tokensPerSecond: number;
+  /** True when the answer hit the --max-tokens limit and was cut. */
+  truncated: boolean;
+}
+
+/** One saved answer in progress.jsonl. */
+interface Progress extends Reply {
+  contestant: string;
+  task: string;
+  seed: number;
 }
 
 /** One line of Ollama's streamed chat response. */
 interface ChatChunk {
   message?: { content: string };
   done: boolean;
+  done_reason?: string;
   eval_count?: number;
   eval_duration?: number;
   error?: string;
@@ -56,6 +81,8 @@ interface Settings {
   temperature: number;
   seed: number;
   numCtx: number;
+  /** The most tokens one answer may have (Ollama's num_predict). */
+  maxTokens: number;
   /** Drops tokens below this share of the most likely token's probability. Unset: the model's default. */
   minP?: number;
 }
@@ -151,6 +178,7 @@ async function chat(model: string, system: string, prompt: string, settings: Set
       temperature: settings.temperature,
       seed: settings.seed,
       num_ctx: settings.numCtx,
+      num_predict: settings.maxTokens,
       ...(settings.minP === undefined ? {} : { min_p: settings.minP }),
     },
   };
@@ -181,7 +209,11 @@ async function chat(model: string, system: string, prompt: string, settings: Set
   }
 
   const seconds = (last?.eval_duration ?? 0) / 1e9;
-  return { text: text.trim(), tokensPerSecond: seconds ? (last?.eval_count ?? 0) / seconds : 0 };
+  return {
+    text: text.trim(),
+    tokensPerSecond: seconds ? (last?.eval_count ?? 0) / seconds : 0,
+    truncated: last?.done_reason === "length",
+  };
 }
 
 function post(path: string, body: unknown): Promise<Response> {
@@ -207,6 +239,25 @@ async function environment(models: string[]): Promise<{ ollama: string; digests:
   return { ollama: version, digests };
 }
 
+/** A bare file name is looked up next to this script; a path is taken as it is. */
+function resolveFile(name: string): string {
+  return isAbsolute(name) || name.includes("/") ? name : join(HERE, name);
+}
+
+/** Returns the first text block of a file, which holds an alternative system prompt. */
+function readSystem(path: string): string {
+  const match = readFileSync(path, "utf8").match(/```text\n(.*?)\n```/s);
+  if (!match) throw new Error(`No text block in ${path}`);
+  return match[1];
+}
+
+/** Parses a numeric option, refusing anything that is not a number. */
+function numberOption(name: string, value: string): number {
+  const n = Number(value);
+  if (value.trim() === "" || !Number.isFinite(n)) throw new Error(`--${name} must be a number, not "${value}".`);
+  return n;
+}
+
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 
 /** Local time as YYYY-MM-DD-HHMMSS, for the run folder name. */
@@ -222,6 +273,8 @@ async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
       prompts: { type: "string", default: "prompts.md" },
+      system: { type: "string" },
+      "system-b": { type: "string" },
       models: { type: "string", default: "qwen3.8:27b-mxfp8,gemma4:31b-mxfp8" },
       tasks: { type: "string" },
       temperature: { type: "string", default: "0.3" },
@@ -229,20 +282,24 @@ async function main(): Promise<void> {
       shots: { type: "string", default: "6" },
       "num-ctx": { type: "string", default: "16384" },
       "min-p": { type: "string" },
+      "max-tokens": { type: "string", default: "2048" },
+      resume: { type: "string" },
       label: { type: "string", default: "" },
       out: { type: "string", default: DEFAULT_OUT },
     },
   });
   const models = values.models.split(",").map((m) => m.trim());
-  if (models.length !== 2) throw new Error("--models needs exactly two models, separated by a comma.");
-  const temperature = Number(values.temperature);
-  const seeds = values.seeds.split(",").map(Number);
-  const shots = Number(values.shots);
-  const numCtx = Number(values["num-ctx"]);
-  const minP = values["min-p"] === undefined ? undefined : Number(values["min-p"]);
+  const systemB = values["system-b"];
+  if (systemB === undefined && models.length !== 2) throw new Error("--models needs exactly two models, separated by a comma.");
+  if (systemB !== undefined && models.length !== 1) throw new Error("--system-b compares two system prompts on one model: give one model.");
+  const temperature = numberOption("temperature", values.temperature);
+  const seeds = values.seeds.split(",").map((s) => numberOption("seeds", s));
+  const shots = numberOption("shots", values.shots);
+  const numCtx = numberOption("num-ctx", values["num-ctx"]);
+  const maxTokens = numberOption("max-tokens", values["max-tokens"]);
+  const minP = values["min-p"] === undefined ? undefined : numberOption("min-p", values["min-p"]);
 
-  // A bare file name is looked up next to this script; a path is taken as it is.
-  const promptsPath = isAbsolute(values.prompts) || values.prompts.includes("/") ? values.prompts : join(HERE, values.prompts);
+  const promptsPath = resolveFile(values.prompts);
   const promptsText = readFileSync(promptsPath, "utf8");
   const dialoguesText = readFileSync(DIALOGUES, "utf8");
   const { system, tasks: allTasks } = parsePrompts(promptsText);
@@ -252,33 +309,105 @@ async function main(): Promise<void> {
 
   // Every task is checked, not only the selected ones, so the pool is the same for any --tasks.
   const pool = parseDialogues(dialoguesText).filter((d) => !quotedByTask(d, allTasks));
+  // --system replaces the prompt file's system prompt for both contestants; --system-b gives the second one its own.
+  const systemFile = values.system ? relative(HERE, resolveFile(values.system)) : relative(HERE, promptsPath);
+  const systemA = values.system ? readSystem(resolveFile(values.system)) : system;
+  const contestants: Contestant[] =
+    systemB === undefined
+      ? models.map((model) => ({ name: model, model, system: systemA, systemFile }))
+      : [
+          { name: `${models[0]} | ${basename(systemFile)}`, model: models[0], system: systemA, systemFile },
+          {
+            name: `${models[0]} | ${basename(systemB)}`,
+            model: models[0],
+            system: readSystem(resolveFile(systemB)),
+            systemFile: relative(HERE, resolveFile(systemB)),
+          },
+        ];
   const env = await environment(models);
-  const startedAt = new Date();
 
-  // examples[task][seed] are the dialogue ids shown to both models.
+  // examples[task][seed] are the dialogue ids shown to both contestants.
   const examples: Record<string, Record<number, string[]>> = {};
-  const outputs = new Map<string, string>(); // key: `${model}|${task}|${seed}`
-  const speeds = new Map<string, number[]>(models.map((m) => [m, []]));
+  for (const task of tasks) for (const seed of seeds) {
+    (examples[task.id] ??= {})[seed] = pickExamples(pool, shots, task.id, seed).map((d) => d.id);
+  }
 
-  // One model at a time, so Ollama loads each model only once.
-  for (const model of models) {
+  // Everything that decides the outputs. A resumed run must match it exactly.
+  const settingsRecord = {
+    models: models.map((name) => ({ name, digest: env.digests[name] })),
+    contestants: contestants.map((c) => ({ name: c.name, model: c.model, systemFile: c.systemFile, systemSha256: sha256(c.system) })),
+    temperature,
+    seeds,
+    shots,
+    numCtx,
+    maxTokens,
+    minP: minP ?? "model default",
+    tasks: tasks.map((t) => t.id),
+    promptsFile: relative(REPO, promptsPath),
+    promptsSha256: sha256(promptsText),
+    dialoguesSha256: sha256(dialoguesText),
+    examplePoolSize: pool.length,
+    examples,
+  };
+
+  let runDir: string;
+  let startedAt: Date;
+  const outputs = new Map<string, Reply>(); // key: `${contestant}|${task}|${seed}`
+  if (values.resume) {
+    runDir = resolve(values.resume);
+    const saved = JSON.parse(readFileSync(join(runDir, "run.json"), "utf8")) as Record<string, unknown>;
+    const savedSettings = Object.fromEntries(Object.keys(settingsRecord).map((k) => [k, saved[k]]));
+    if (JSON.stringify(savedSettings) !== JSON.stringify(settingsRecord)) {
+      throw new Error(`--resume: the options or files differ from the stopped run in ${runDir}.`);
+    }
+    if (saved.finishedAt) throw new Error(`--resume: run ${runDir} is already complete.`);
+    startedAt = new Date(saved.startedAt as string);
+    const progressFile = join(runDir, "progress.jsonl");
+    if (existsSync(progressFile)) {
+      for (const line of readFileSync(progressFile, "utf8").split("\n").filter((l) => l.trim())) {
+        const p = JSON.parse(line) as Progress;
+        outputs.set(`${p.contestant}|${p.task}|${p.seed}`, p);
+      }
+    }
+    console.log(`Resuming ${runDir}: ${outputs.size} answers already saved.`);
+  } else {
+    startedAt = new Date();
+    runDir = join(values.out, timestamp(startedAt));
+    mkdirSync(runDir, { recursive: true });
+  }
+  const runId = basename(runDir);
+  const runRecord = (finishedAt?: Date) => ({
+    id: runId,
+    label: values.label,
+    startedAt: startedAt.toISOString(),
+    ...(finishedAt ? { finishedAt: finishedAt.toISOString() } : {}),
+    ollama: env.ollama,
+    ...settingsRecord,
+  });
+  // Written now, so a stopped run can be resumed; rewritten with finishedAt at the end.
+  writeFileSync(join(runDir, "run.json"), JSON.stringify(runRecord(), null, 2) + "\n", "utf8");
+
+  // One contestant at a time, so Ollama loads each model only once.
+  for (const contestant of contestants) {
     for (const task of tasks) {
       for (const seed of seeds) {
+        const id = `${contestant.name}|${task.id}|${seed}`;
+        if (outputs.has(id)) continue;
         const chosen = pickExamples(pool, shots, task.id, seed);
-        (examples[task.id] ??= {})[seed] = chosen.map((d) => d.id);
-        process.stdout.write(`${model} ${task.id} seed ${seed} ... `);
+        process.stdout.write(`${contestant.name} ${task.id} seed ${seed} ... `);
         const started = Date.now();
-        const reply = await chat(model, withExamples(system, chosen), task.prompt, { temperature, seed, numCtx, minP });
-        outputs.set(`${model}|${task.id}|${seed}`, reply.text);
-        speeds.get(model)!.push(reply.tokensPerSecond);
-        console.log(`${Math.round((Date.now() - started) / 1000)} s, ${reply.tokensPerSecond.toFixed(1)} tok/s`);
+        const settings = { temperature, seed, numCtx, maxTokens, minP };
+        const reply = await chat(contestant.model, withExamples(contestant.system, chosen), task.prompt, settings);
+        outputs.set(id, reply);
+        const progress: Progress = { contestant: contestant.name, task: task.id, seed, ...reply };
+        appendFileSync(join(runDir, "progress.jsonl"), JSON.stringify(progress) + "\n", "utf8");
+        console.log(
+          `${Math.round((Date.now() - started) / 1000)} s, ${reply.tokensPerSecond.toFixed(1)} tok/s` +
+            (reply.truncated ? `, cut at ${maxTokens} tokens` : ""),
+        );
       }
     }
   }
-
-  const runId = timestamp(startedAt);
-  const runDir = join(values.out, runId);
-  mkdirSync(runDir, { recursive: true });
 
   const letters: Record<string, Record<number, { A: string; B: string }>> = {};
   const blind = ["# Augmentation model test: blind outputs", ""];
@@ -294,45 +423,36 @@ async function main(): Promise<void> {
   for (const task of tasks) {
     blind.push(`## ${task.id}. ${task.title}`, "", "### Prompt", "", "```text", task.prompt, "```", "");
     for (const seed of seeds) {
-      const order = randomInt(2) === 0 ? [models[0], models[1]] : [models[1], models[0]];
+      const [first, second] = contestants.map((c) => c.name);
+      const order = randomInt(2) === 0 ? [first, second] : [second, first];
       (letters[task.id] ??= {})[seed] = { A: order[0], B: order[1] };
-      order.forEach((model, i) => {
+      order.forEach((name, i) => {
         const letter = "AB"[i];
-        blind.push(`### Seed ${seed}, ${letter}`, "", outputs.get(`${model}|${task.id}|${seed}`)!, "");
+        const reply = outputs.get(`${name}|${task.id}|${seed}`)!;
+        const cut = reply.truncated ? [`[Cut: the answer reached the ${maxTokens}-token limit.]`, ""] : [];
+        blind.push(`### Seed ${seed}, ${letter}`, "", reply.text, "", ...cut);
         scores.push(`| ${task.id} | ${seed} | ${letter} | | | | | | |`);
       });
     }
   }
 
   const average = (xs: number[]) => Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10;
+  const replies = (name: string) => [...outputs].filter(([k]) => k.startsWith(`${name}|`)).map(([, r]) => r);
   const key = {
     letters,
-    tokensPerSecond: Object.fromEntries(models.map((m) => [m, average(speeds.get(m)!)])),
-  };
-  const run = {
-    id: runId,
-    label: values.label,
-    startedAt: startedAt.toISOString(),
-    finishedAt: new Date().toISOString(),
-    ollama: env.ollama,
-    models: models.map((name) => ({ name, digest: env.digests[name] })),
-    temperature,
-    seeds,
-    shots,
-    numCtx,
-    minP: minP ?? "model default",
-    tasks: tasks.map((t) => t.id),
-    promptsFile: relative(REPO, promptsPath),
-    promptsSha256: sha256(promptsText),
-    dialoguesSha256: sha256(dialoguesText),
-    examplePoolSize: pool.length,
-    examples,
+    tokensPerSecond: Object.fromEntries(contestants.map((c) => [c.name, average(replies(c.name).map((r) => r.tokensPerSecond))])),
+    // Answers cut at the limit, as `task seed` per contestant.
+    truncated: Object.fromEntries(
+      contestants.map((c) => [c.name, [...outputs].filter(([k, r]) => k.startsWith(`${c.name}|`) && r.truncated).map(([k]) => k.split("|").slice(1).join(" seed "))]),
+    ),
   };
 
-  writeFileSync(join(runDir, "run.json"), JSON.stringify(run, null, 2) + "\n", "utf8");
+  writeFileSync(join(runDir, "run.json"), JSON.stringify(runRecord(new Date()), null, 2) + "\n", "utf8");
   writeFileSync(join(runDir, "blind.md"), blind.join("\n"), "utf8");
   writeFileSync(join(runDir, "scores.md"), scores.join("\n") + "\n", "utf8");
   writeFileSync(join(runDir, "key.json"), JSON.stringify(key, null, 2) + "\n", "utf8");
+  // Everything in it is now in blind.md and key.json.
+  rmSync(join(runDir, "progress.jsonl"), { force: true });
 
   // Only real runs go into the log; trial runs into another folder (--out) are not recorded.
   const folder = relative(HERE, runDir);
@@ -344,8 +464,9 @@ async function main(): Promise<void> {
       "",
       `- Models: ${models.map((m) => `\`${m}\``).join(", ")}`,
       `- Prompts: \`${relative(HERE, promptsPath)}\``,
+      `- Contestants: ${contestants.map((c) => `\`${c.name}\` (system prompt from \`${c.systemFile}\`)`).join(", ")}`,
       `- Temperature ${temperature}, seeds ${seeds.join(", ")}, examples ${shots} (pool of ${pool.length}), ` +
-        `num_ctx ${numCtx}, min_p ${minP ?? "model default"}, tasks ${tasks.map((t) => t.id).join(", ")}`,
+        `num_ctx ${numCtx}, max ${maxTokens} tokens, min_p ${minP ?? "model default"}, tasks ${tasks.map((t) => t.id).join(", ")}`,
       `- Files: \`${folder}/\``,
       "- Status: awaiting scoring",
       "",
