@@ -14,8 +14,12 @@ node experiments/augmentation-model/run-test.ts --label "short description of th
 ```
 
 Options (defaults in brackets): `--models` [`qwen3.8:27b-mxfp8,gemma4:31b-mxfp8`], `--tasks` [all, e.g.
-`T4,T7`], `--temperature` [0.3], `--seeds` [`1,2`], `--shots` [6], `--num-ctx` [16384], `--label`.
+`T4,T7`], `--temperature` [0.3], `--seeds` [`1,2`], `--shots` [6], `--num-ctx` [16384], `--min-p`
+[the model's own default], `--label`.
 
+- **Min-p (`--min-p`).** Drops every token whose probability is below this share of the most likely
+  token's, for example 0.05. It may cut the invented words. Without the option the model's own default
+  applies, which is recorded in `run.json` as `"model default"`.
 - **Examples (`--shots`).** Each request gets this many hand-written dialogues from
   `sources/dialogues.md`, drawn at random per task and seed, the same for both models. Dialogues that a
   task quotes are never used as examples. `--shots 0` runs without examples.

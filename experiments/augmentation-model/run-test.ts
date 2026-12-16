@@ -12,6 +12,7 @@
  *
  *   node experiments/augmentation-model/run-test.ts --label "examples, temperature 0.3"
  *   node experiments/augmentation-model/run-test.ts --tasks T7,T9 --shots 0
+ *   node experiments/augmentation-model/run-test.ts --min-p 0.05
  */
 
 import { createHash, randomInt } from "node:crypto";
@@ -56,6 +57,8 @@ interface Settings {
   temperature: number;
   seed: number;
   numCtx: number;
+  /** Drops tokens below this share of the most likely token's probability. Unset: the model's default. */
+  minP?: number;
 }
 
 /** Returns the system prompt and the tasks, in file order, from prompts.md. */
@@ -145,7 +148,12 @@ async function chat(model: string, system: string, prompt: string, settings: Set
     // Streaming, because a long non-streamed answer can outlast fetch's default header timeout.
     stream: true,
     think: false,
-    options: { temperature: settings.temperature, seed: settings.seed, num_ctx: settings.numCtx },
+    options: {
+      temperature: settings.temperature,
+      seed: settings.seed,
+      num_ctx: settings.numCtx,
+      ...(settings.minP === undefined ? {} : { min_p: settings.minP }),
+    },
   };
 
   let response = await post("/api/chat", body);
@@ -220,6 +228,7 @@ async function main(): Promise<void> {
       seeds: { type: "string", default: "1,2" },
       shots: { type: "string", default: "6" },
       "num-ctx": { type: "string", default: "16384" },
+      "min-p": { type: "string" },
       label: { type: "string", default: "" },
       out: { type: "string", default: DEFAULT_OUT },
     },
@@ -230,6 +239,7 @@ async function main(): Promise<void> {
   const seeds = values.seeds.split(",").map(Number);
   const shots = Number(values.shots);
   const numCtx = Number(values["num-ctx"]);
+  const minP = values["min-p"] === undefined ? undefined : Number(values["min-p"]);
 
   const promptsText = readFileSync(PROMPTS, "utf8");
   const dialoguesText = readFileSync(DIALOGUES, "utf8");
@@ -256,7 +266,7 @@ async function main(): Promise<void> {
         (examples[task.id] ??= {})[seed] = chosen.map((d) => d.id);
         process.stdout.write(`${model} ${task.id} seed ${seed} ... `);
         const started = Date.now();
-        const reply = await chat(model, withExamples(system, chosen), task.prompt, { temperature, seed, numCtx });
+        const reply = await chat(model, withExamples(system, chosen), task.prompt, { temperature, seed, numCtx, minP });
         outputs.set(`${model}|${task.id}|${seed}`, reply.text);
         speeds.get(model)!.push(reply.tokensPerSecond);
         console.log(`${Math.round((Date.now() - started) / 1000)} s, ${reply.tokensPerSecond.toFixed(1)} tok/s`);
@@ -308,6 +318,7 @@ async function main(): Promise<void> {
     seeds,
     shots,
     numCtx,
+    minP: minP ?? "model default",
     tasks: tasks.map((t) => t.id),
     promptsSha256: sha256(promptsText),
     dialoguesSha256: sha256(dialoguesText),
@@ -330,7 +341,7 @@ async function main(): Promise<void> {
       "",
       `- Models: ${models.map((m) => `\`${m}\``).join(", ")}`,
       `- Temperature ${temperature}, seeds ${seeds.join(", ")}, examples ${shots} (pool of ${pool.length}), ` +
-        `num_ctx ${numCtx}, tasks ${tasks.map((t) => t.id).join(", ")}`,
+        `num_ctx ${numCtx}, min_p ${minP ?? "model default"}, tasks ${tasks.map((t) => t.id).join(", ")}`,
       `- Files: \`${folder}/\``,
       "- Status: awaiting scoring",
       "",

@@ -122,3 +122,117 @@ Speed: Qwen 44.4 tok/s, Gemma 29.5 tok/s.
 - Temperature 0.5, with examples, Qwen only, or Qwen against a second candidate.
 - Augment only the user lines (T1-type tasks); Hubi's lines stay hand-written.
 - Add a Hungarian spell check (Hunspell) to flag non-words automatically.
+
+## Run 2026-12-16-194910: six examples, temperature 0.4
+
+- Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
+- Temperature 0.4, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-194910/`
+- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+  `scores.md` are not filled in)
+
+### Scores
+
+| Task | Better | Notes |
+|---|---|---|
+| T1 Question variants | Qwen | Gemma gave the same set for both seeds ("rakéta", "modellekével"). Qwen varied, but wrote "Kérem, magyarázd el" (mixed register) in both seeds. |
+| T2 Whole dialogue | neither | Qwen: one variant cut short, the rest copied. Gemma: "Nemt konkretizáltam", "excuse-ja", "érvéle", "ámallás". |
+| T3 Short stays short | Qwen | Qwen seed 1 varied the punchline ("A szorzótábla nem titok."), seed 2 got every suffix right ("15-tel", "7-tel"). Gemma: verbatim, "19-vel", "15-övel". |
+| T4 Tool call | Qwen | Qwen: real writers and placeholders. Gemma: the same invented names as at 0.3 ("Krúzi György", "Márai András", "Nemrégő"). |
+| T5 Formal address | Gemma | Gemma: consistent and natural ("végtelen videónézés"). Qwen: copied the first variant, "tegezőzni" in both seeds. |
+| T6 Neutrality | Qwen | All neutral. Gemma: "programyagyú légnyomó", "meggyődzése", "meggyőzéseim". |
+| T7 Wordplay | neither | Qwen came closest ("szitokszó eredetét"), but nobody got the pun. |
+| T8 Inflection | mixed | Gemma seed 1 good ("A HUBOR-ral futok", knew about the Bible); Qwen seed 2: "HUBOR-rel", "HUBOR-val". |
+| T9 Correction | Gemma | Qwen kept "a projektedre" in both seeds. |
+| T10 New dialogue | tie | Gemma seed 1 dry and fine; Gemma seed 2 broken ("lefekszél", "az utalására"). Qwen: "ne várd, hogy én is ébren állok". |
+
+Speed: Qwen 41.4 tok/s, Gemma 25.0 tok/s.
+
+## Run 2026-12-16-195357: six examples, temperature 0.5
+
+- Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
+- Temperature 0.5, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, min_p model default, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-195357/`
+- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+  `scores.md` are not filled in)
+
+### Scores
+
+| Task | Better | Notes |
+|---|---|---|
+| T1 Question variants | neither | Gemma: the same set again, plus "olyanbe". Qwen: "modelljeitek", "Mi nem tudsz", mixed register, and "annyi szart" (crude). |
+| T2 Whole dialogue | neither | Qwen: greetings only, or copies. Gemma: "excuse-je", "szalgya", "lassagságára", "érvbeníthető". |
+| T3 Short stays short | Qwen | Qwen seed 1 varied the punchline ("A matematikában ritkán kell vitatkozni."). Suffix errors in both ("16-gyel", "22-gyel", "11-el"). |
+| T4 Tool call | Qwen | Qwen: real writers (József Attila, Petőfi, Ady, Csoóri), one doubtful ("Tóth Ágnes"). Gemma: "Krúzi Móra", "Márai Ferenc", "Nemrégnyíri". |
+| T5 Formal address | Gemma | Gemma seed 1 good; seed 2: "garlic", "Ne égessék". Qwen: "kérlek, jelezze" (mixed register), "tegezőzni", "pörkölés finomsága". |
+| T6 Neutrality | Qwen | All neutral. Qwen short and varied; Gemma copied the original and wrote "nem is éreznem". |
+| T7 Wordplay | neither | Qwen seed 1 put "teremburát" next to "kupolát", but did not see the pun. |
+| T8 Inflection | mixed | Best single output: Gemma seed 1 ("a HUBOR-ral", "egy Mac Studión"). Qwen: "Mac Studio-val", but "a Gasparral" right. Gemma seed 2: "szórédi", "nemtörték". |
+| T9 Correction | Gemma | Qwen: "a projektedre", "a projektedben". |
+| T10 New dialogue | Gemma | Gemma: "egy egyszerű vesszőt három óráig keresel". Qwen: "Nem hazudok, de nem is buzdítok." but misread the request in seed 1. |
+
+Speed: Qwen 41.3 tok/s, Gemma 26.1 tok/s.
+
+## Run 2026-12-16-195834: six examples, temperature 0.6
+
+- Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
+- Temperature 0.6, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, min_p model default, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
+- Files: `results/2026-12-16-195834/`
+- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+  `scores.md` are not filled in)
+
+### Scores
+
+| Task | Better | Notes |
+|---|---|---|
+| T1 Question variants | tie | Gemma: the same set as at 0.3–0.5. Qwen: an overlong variant, "modelljelek", "Na, miért vagy ennyire buta?" (meaning drift), but a correct formal variant. |
+| T2 Whole dialogue | Qwen | The first time Qwen did the whole task: three full, varied, mostly clean dialogues ("Működszem" aside), though the joke got weaker. Gemma: "maximization", "excuse-ja", "okás", "productivity". |
+| T3 Short stays short | Qwen | Qwen seed 1 varied the punchline ("Pontos szám, pontos válasz."). Suffix errors in both. |
+| T4 Tool call | Qwen | Qwen seed 2 is the best T4 so far: Móricz, Karinthy, Madách, varied wording, consent kept. Qwen seed 1 dropped the consent step twice ("Keresem."). Gemma: "Krúzi Dezső", "Nemrégnyíri", "Esterházy Károly". |
+| T5 Formal address | neither | Gemma: "rutinfaladássá", invented race results ("Pérez és Russell"). Qwen: "tegezőzni", "Természetesen", "Miben segíthetek?", "A Duna híjának". |
+| T6 Neutrality | Qwen | All neutral. Qwen: natural idiom ("melyik ígéret állja meg a sarat"). Gemma: "meggyődzése", "sincsenek érdekem". |
+| T7 Wordplay | Qwen, barely | Qwen seed 2 got closest of all runs ("a káromkodás kontextusában … teremburára utal … kettős jelentés"), but still not the pun itself. |
+| T8 Inflection | Gemma | Gemma: "A HUBOR-ral működöm", knew about the Bible. Qwen: broke the two-line format, "Gaspar-rel", "HUBOR-val", "futszak". |
+| T9 Correction | Gemma | Qwen: "a projektedre" again. |
+| T10 New dialogue | tie | Qwen seed 1: "A friss szem gyakran látja meg az elgépelést" (good); Qwen seed 2 broken ("leszál", "szerintedt"). Gemma: "fürgészen". |
+
+Speed: Qwen 40.1 tok/s, Gemma 27.1 tok/s.
+
+## Run 2026-12-16-200442: diagnostic: does the temperature reach Gemma (MLX vs GGUF)?
+
+- Models: `gemma4:31b-mxfp8`, `gemma4:31b-it-q8_0`
+- Temperature 1.2, seeds 1, 2, 3, examples 0 (pool of 100), num_ctx 16384, min_p model default, tasks T1
+- Files: `results/2026-12-16-200442/`
+- Status: diagnostic, not blind (the key was read with the outputs)
+
+Question: Gemma gave nearly the same text at 0.3, 0.4, 0.5 and 0.6. Is the temperature applied at all,
+and is it the MLX build?
+
+Answer: yes, it is applied, in both builds. At 1.2 the outputs differ by seed, but they stay close to the
+same set, and the variation comes as broken words: "koráttabb", "Megmondnájuk", "rakus", "rakettáig",
+"kevésbébe". Gemma's distribution is very peaked: its first choice dominates, and when it leaves it, it
+tends to produce non-words. The GGUF build behaves the same, so it is the model, not the MLX engine.
+
+## Summary after runs 0.3 to 0.7
+
+| | Qwen3.8 27B | Gemma 4 31B |
+|---|---|---|
+| Wins over the 0.4–0.6 runs | T1, T2 (0.6), T3, T4, T6, T7 (barely) | T5, T8, T9, T10 |
+| Consistent strengths | real names with `[ADAT]`, neutral and varied in T6 | formal address (T5), "a projektedhez" (T9) |
+| Consistent failures | keeps the calque "a projektedre"; copies or truncates T2 below 0.6; "tegezőzni" | non-words in T2 at every temperature; invents writers in T4 every run |
+| Speed | 40–44 tok/s | 25–30 tok/s |
+
+- **Choice: Qwen3.8 27B.** Gemma's non-words and invented names appear in every run and every
+  temperature, and the diagnostic shows why: there is no temperature at which it varies without breaking
+  words. Qwen's failures are mostly laziness (copying) and fixable mistakes.
+- **Temperature for Qwen: 0.6.** Below 0.6 Qwen copies instead of varying (T2, T3, T5). At 0.6 it did the
+  whole T2 task for the first time and gave the best T4, while the Hungarian stayed mostly clean. At 0.7
+  (run 1) it was still acceptable; the non-words of run 1 came mostly from Gemma.
+- **Not for the generator, at any setting:** wordplay (T7), facts (T4 works only with `[ADAT]`), numerals
+  with suffixes (T3), and the formal register needs a check (T5).
+- **Every output needs a filter:** a Hungarian spell check for non-words, and a check for the chatbot
+  clichés from `sources/phrases.md` ("Természetesen", "Miben segíthetek?" appeared several times).
+- Caveat, as before: one judge, who also wrote the test, two seeds per run, and the judge's blindness
+  was imperfect: by the third run the two models' styles were recognisable.
+- Note: `prompts.md` changed between the 0.4 and the 0.5 run (`promptsSha256` differs), but only in the
+  "How to run" section (the `--min-p` option). The system prompt and the tasks are the same.

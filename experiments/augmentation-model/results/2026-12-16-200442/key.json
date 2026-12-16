@@ -1,0 +1,22 @@
+{
+  "letters": {
+    "T1": {
+      "1": {
+        "A": "gemma4:31b-it-q8_0",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-it-q8_0",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "3": {
+        "A": "gemma4:31b-it-q8_0",
+        "B": "gemma4:31b-mxfp8"
+      }
+    }
+  },
+  "tokensPerSecond": {
+    "gemma4:31b-mxfp8": 23.4,
+    "gemma4:31b-it-q8_0": 16.3
+  }
+}

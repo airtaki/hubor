@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-16-200442",
+  "label": "diagnostic: does the temperature reach Gemma (MLX vs GGUF)?",
+  "startedAt": "2026-12-16T19:04:42.571Z",
+  "finishedAt": "2026-12-16T19:05:32.620Z",
+  "ollama": "0.40.21",
+  "models": [
+    {
+      "name": "gemma4:31b-mxfp8",
+      "digest": "9740f018f0d6bb64b439b6d701017bac85675511d519eae18992b7ed09d0dc6a"
+    },
+    {
+      "name": "gemma4:31b-it-q8_0",
+      "digest": "ac97b596ee1f1eca8cc5e35b7aab3226051c0204cd8324f3de4e0bb46b00c533"
+    }
+  ],
+  "temperature": 1.2,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "shots": 0,
+  "numCtx": 16384,
+  "minP": "model default",
+  "tasks": [
+    "T1"
+  ],
+  "promptsSha256": "decadacdfa95ed3bb67a86ad0c31908f3f15aae8412f7b7dc577dc31cbb863e5",
+  "dialoguesSha256": "c5052aec62b0338c25eba593df32d9116dc281d9a41cbc85007ac1de1fc6b947",
+  "examplePoolSize": 100,
+  "examples": {
+    "T1": {
+      "1": [],
+      "2": [],
+      "3": []
+    }
+  }
+}
