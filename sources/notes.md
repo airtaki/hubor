@@ -25,3 +25,17 @@
   használtuk, és hány párbeszéd készült kézzel, illetve változatként.
 - **2026-12-15 – Káromkodás.** Hubi nem káromkodik, legfeljebb majdnem, ritkán, poénként. Enyhe
   indulatszavak belefértek. A részletek: `phrases.md`, 1.4 és 3.2.
+- **2026-12-16 – A bővítő modell.** A felhasználói mondatok változatait a `qwen3.8:27b-mxfp8` készíti
+  (Apache 2.0, digest `569f507f4d14…`), 0,6-os hőmérséklettel, hat kézzel írt mintával, `min_p` nélkül.
+  Javító modell nincs: sem a Qwen, sem az EuroLLM-22B nem javítja megbízhatóan a magyar hibákat, és a
+  helyes szöveget is elrontják. Szabályok:
+  - Hubi mondatait mindig a fejlesztő írja; a modell csak a felhasználó mondatait variálja.
+  - Tényt (dátum, hely, szám) a modell nem ír: `[ADAT]` helyőrző kerül a helyére, amit ellenőrzött
+    forrásból töltünk ki.
+  - Szójátékos párbeszéd nem megy gépi bővítésre, mert egyik modell sem érti a szójátékot.
+  - Minden kimenet szabályalapú szűrőn megy át (helyesírás, ismert hibás alakok, számragok, kerülendő
+    fordulatok), utána a fejlesztő átnézi.
+  - A saját hibáit felsoroló rendszerprompt (`system-error-list.md`) csak számokat és neveket tartalmazó
+    mondatokhoz használható; szabad íráshoz nem.
+
+  A mérések: `experiments/augmentation-model/RESULTS.md`.
