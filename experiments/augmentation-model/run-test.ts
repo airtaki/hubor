@@ -1,29 +1,41 @@
 /**
  * Runs the augmentation model blind test.
  *
- * Reads the system prompt and the tasks from prompts.md, sends every task to each model through the local
- * Ollama API, and writes the outputs in a random A/B order per task. The mapping from letters to models
- * (and the speed of each model, which would give it away) goes to a separate key file, so the outputs can
- * be scored before anyone looks at it.
+ * Reads the system prompt and the tasks from prompts.md and, optionally, a few hand-written example
+ * dialogues from sources/dialogues.md. Sends every task to each model through the local Ollama API, once
+ * per seed, and writes the outputs in a random A/B order. The mapping from letters to models (and the
+ * speed of each model, which would give it away) goes to a separate key file, so the outputs can be scored
+ * before anyone looks at it. Every run is recorded: its folder holds all settings, and RESULTS.md gets an
+ * entry to be completed after scoring.
  *
  * Needs a running Ollama. From the repo root:
  *
- *   node experiments/augmentation-model/run-test.ts
- *   node experiments/augmentation-model/run-test.ts --tasks T7,T9
+ *   node experiments/augmentation-model/run-test.ts --label "examples, temperature 0.3"
+ *   node experiments/augmentation-model/run-test.ts --tasks T7,T9 --shots 0
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { createHash, randomInt } from "node:crypto";
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
 
 const HERE = import.meta.dirname;
-const DEFAULT_MODELS = "qwen3.8:27b-mxfp8,gemma4:31b-mxfp8";
-const OLLAMA_URL = "http://localhost:11434/api/chat";
+const REPO = join(HERE, "..", "..");
+const PROMPTS = join(HERE, "prompts.md");
+const DIALOGUES = join(REPO, "sources", "dialogues.md");
+const RESULTS_LOG = join(HERE, "RESULTS.md");
+const DEFAULT_OUT = join(HERE, "results");
+const OLLAMA = "http://localhost:11434";
 
 interface Task {
   id: string;
   title: string;
   prompt: string;
+}
+
+interface Dialogue {
+  id: string;
+  text: string;
 }
 
 interface Reply {
@@ -40,11 +52,15 @@ interface ChatChunk {
   error?: string;
 }
 
-/** Returns the system prompt and the tasks, in file order, from prompts.md. */
-function parsePrompts(path: string): { system: string; tasks: Task[] } {
-  const text = readFileSync(path, "utf8");
-  const textBlock = /```text\n(.*?)\n```/s;
+interface Settings {
+  temperature: number;
+  seed: number;
+  numCtx: number;
+}
 
+/** Returns the system prompt and the tasks, in file order, from prompts.md. */
+function parsePrompts(text: string): { system: string; tasks: Task[] } {
+  const textBlock = /```text\n(.*?)\n```/s;
   const system = text.split("## System prompt")[1].match(textBlock)![1];
 
   const tasksSection = text.split("## Tasks")[1].split("## Scoring sheet")[0];
@@ -57,8 +73,69 @@ function parsePrompts(path: string): { system: string; tasks: Task[] } {
   return { system, tasks };
 }
 
+/**
+ * Returns the dialogues of dialogues.md as plain text: from the first speaker or bracket line to the end
+ * of the section, without the editorial notes above it. Dialogues with code blocks are left out.
+ */
+function parseDialogues(text: string): Dialogue[] {
+  const dialogues: Dialogue[] = [];
+  for (const section of text.split(/\n(?=#{2,3} )/)) {
+    const heading = section.match(/^### (\d+\.\d+)\./);
+    if (!heading || section.includes("```")) continue;
+    const paragraphs = section.split(/\n\s*\n/).map((p) => p.trim());
+    const first = paragraphs.findIndex((p) => /^(user:|hubi:|\[)/.test(p));
+    if (first === -1) continue;
+    const body = paragraphs.slice(first).filter((p) => p && p !== "---");
+    if (!body.some((p) => p.startsWith("user:")) || !body.some((p) => p.startsWith("hubi:"))) continue;
+    dialogues.push({ id: heading[1], text: body.join("\n\n") });
+  }
+  return dialogues;
+}
+
+/** A dialogue is off limits as an example if a task quotes any of its lines (short lines don't count). */
+function quotedByTask(dialogue: Dialogue, tasks: Task[]): boolean {
+  const lines = dialogue.text
+    .split("\n")
+    .filter((l) => /^(user|hubi):/.test(l))
+    .map((l) => l.replace(/^(user|hubi):\s*/, ""))
+    .filter((l) => l.length >= 15);
+  return tasks.some((task) => lines.some((line) => task.prompt.includes(line)));
+}
+
+/** Small seeded random generator (mulberry32), so the examples of a run can be reproduced. */
+function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Picks `count` examples for one task and seed: the same for both models, different across tasks. */
+function pickExamples(pool: Dialogue[], count: number, taskId: string, seed: number): Dialogue[] {
+  const random = seededRandom(seed * 1000 + Number(taskId.slice(1)));
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, count);
+}
+
+function withExamples(system: string, examples: Dialogue[]): string {
+  if (examples.length === 0) return system;
+  const blocks = examples.map((e, i) => `Példa ${i + 1}:\n\n${e.text}`);
+  return (
+    `${system}\n\nAz alábbi párbeszédeket a fejlesztő írta kézzel. Ezekből vedd át Hubi hangját és a ` +
+    `válaszok hosszát, de ne másold őket.\n\n${blocks.join("\n\n---\n\n")}`
+  );
+}
+
 /** Sends one prompt to Ollama and returns the reply and the generation speed. */
-async function chat(model: string, system: string, prompt: string, temperature: number, seed: number): Promise<Reply> {
+async function chat(model: string, system: string, prompt: string, settings: Settings): Promise<Reply> {
   const body: Record<string, unknown> = {
     model,
     messages: [
@@ -68,16 +145,16 @@ async function chat(model: string, system: string, prompt: string, temperature: 
     // Streaming, because a long non-streamed answer can outlast fetch's default header timeout.
     stream: true,
     think: false,
-    options: { temperature, seed },
+    options: { temperature: settings.temperature, seed: settings.seed, num_ctx: settings.numCtx },
   };
 
-  let response = await post(body);
+  let response = await post("/api/chat", body);
   if (response.status === 400) {
     const message = await response.text();
     // Models without a thinking mode reject the "think" field: retry without it.
     if (!message.toLowerCase().includes("think")) throw new Error(`Ollama: ${message}`);
     delete body.think;
-    response = await post(body);
+    response = await post("/api/chat", body);
   }
   if (!response.ok || !response.body) throw new Error(`Ollama: HTTP ${response.status} ${await response.text()}`);
 
@@ -100,13 +177,30 @@ async function chat(model: string, system: string, prompt: string, temperature: 
   return { text: text.trim(), tokensPerSecond: seconds ? (last?.eval_count ?? 0) / seconds : 0 };
 }
 
-function post(body: Record<string, unknown>): Promise<Response> {
-  return fetch(OLLAMA_URL, {
+function post(path: string, body: unknown): Promise<Response> {
+  return fetch(OLLAMA + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
 }
+
+/** The Ollama version and the digest of each model, so a run can be tied to exact weights. */
+async function environment(models: string[]): Promise<{ ollama: string; digests: Record<string, string> }> {
+  const { version } = (await (await fetch(`${OLLAMA}/api/version`)).json()) as { version: string };
+  const { models: installed } = (await (await fetch(`${OLLAMA}/api/tags`)).json()) as {
+    models: { name: string; digest: string }[];
+  };
+  const digests: Record<string, string> = {};
+  for (const model of models) {
+    const found = installed.find((m) => m.name === model);
+    if (!found) throw new Error(`Model not installed in Ollama: ${model}`);
+    digests[model] = found.digest;
+  }
+  return { ollama: version, digests };
+}
+
+const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 
 /** Local time as YYYY-MM-DD-HHMMSS, for the run folder name. */
 function timestamp(date = new Date()): string {
@@ -120,68 +214,131 @@ function timestamp(date = new Date()): string {
 async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
-      models: { type: "string", default: DEFAULT_MODELS },
+      models: { type: "string", default: "qwen3.8:27b-mxfp8,gemma4:31b-mxfp8" },
       tasks: { type: "string" },
-      temperature: { type: "string", default: "0.7" },
-      seed: { type: "string", default: "42" },
-      out: { type: "string", default: join(HERE, "results") },
+      temperature: { type: "string", default: "0.3" },
+      seeds: { type: "string", default: "1,2" },
+      shots: { type: "string", default: "6" },
+      "num-ctx": { type: "string", default: "16384" },
+      label: { type: "string", default: "" },
+      out: { type: "string", default: DEFAULT_OUT },
     },
   });
   const models = values.models.split(",").map((m) => m.trim());
   if (models.length !== 2) throw new Error("--models needs exactly two models, separated by a comma.");
   const temperature = Number(values.temperature);
-  const seed = Number(values.seed);
+  const seeds = values.seeds.split(",").map(Number);
+  const shots = Number(values.shots);
+  const numCtx = Number(values["num-ctx"]);
 
-  const { system, tasks: allTasks } = parsePrompts(join(HERE, "prompts.md"));
+  const promptsText = readFileSync(PROMPTS, "utf8");
+  const dialoguesText = readFileSync(DIALOGUES, "utf8");
+  const { system, tasks: allTasks } = parsePrompts(promptsText);
   const wanted = values.tasks?.split(",").map((t) => t.trim());
   const tasks = wanted ? allTasks.filter((task) => wanted.includes(task.id)) : allTasks;
   if (tasks.length === 0) throw new Error("No matching tasks.");
 
+  // Every task is checked, not only the selected ones, so the pool is the same for any --tasks.
+  const pool = parseDialogues(dialoguesText).filter((d) => !quotedByTask(d, allTasks));
+  const env = await environment(models);
+  const startedAt = new Date();
+
+  // examples[task][seed] are the dialogue ids shown to both models.
+  const examples: Record<string, Record<number, string[]>> = {};
+  const outputs = new Map<string, string>(); // key: `${model}|${task}|${seed}`
+  const speeds = new Map<string, number[]>(models.map((m) => [m, []]));
+
   // One model at a time, so Ollama loads each model only once.
-  const outputs = new Map<string, Map<string, string>>();
-  const speeds = new Map<string, number[]>();
   for (const model of models) {
-    outputs.set(model, new Map());
-    speeds.set(model, []);
     for (const task of tasks) {
-      process.stdout.write(`${model} ${task.id} ... `);
-      const started = Date.now();
-      const reply = await chat(model, system, task.prompt, temperature, seed);
-      outputs.get(model)!.set(task.id, reply.text);
-      speeds.get(model)!.push(reply.tokensPerSecond);
-      console.log(`${Math.round((Date.now() - started) / 1000)} s, ${reply.tokensPerSecond.toFixed(1)} tok/s`);
+      for (const seed of seeds) {
+        const chosen = pickExamples(pool, shots, task.id, seed);
+        (examples[task.id] ??= {})[seed] = chosen.map((d) => d.id);
+        process.stdout.write(`${model} ${task.id} seed ${seed} ... `);
+        const started = Date.now();
+        const reply = await chat(model, withExamples(system, chosen), task.prompt, { temperature, seed, numCtx });
+        outputs.set(`${model}|${task.id}|${seed}`, reply.text);
+        speeds.get(model)!.push(reply.tokensPerSecond);
+        console.log(`${Math.round((Date.now() - started) / 1000)} s, ${reply.tokensPerSecond.toFixed(1)} tok/s`);
+      }
     }
   }
 
-  const runDir = join(values.out, timestamp());
+  const runId = timestamp(startedAt);
+  const runDir = join(values.out, runId);
   mkdirSync(runDir, { recursive: true });
 
-  const letters: Record<string, { A: string; B: string }> = {};
-  const lines = [
-    "# Augmentation model test: blind outputs",
+  const letters: Record<string, Record<number, { A: string; B: string }>> = {};
+  const blind = ["# Augmentation model test: blind outputs", ""];
+  blind.push(`Run ${runId}. Score these in \`scores.md\` before opening \`key.json\`.`, "");
+  const scores = [
+    `# Scores for run ${runId}`,
     "",
-    "Score these with the sheet in `prompts.md` before opening `key.json`.",
+    "Score 1 to 5. Grammar errors as a count. See the rubric in `../../prompts.md`.",
     "",
+    "| Task | Seed | Output | Natural Hungarian | Meaning and joke | Hubi's voice | Format and length | Grammar errors | Notes |",
+    "|---|---|---|---|---|---|---|---|---|",
   ];
   for (const task of tasks) {
-    const order = Math.random() < 0.5 ? [models[0], models[1]] : [models[1], models[0]];
-    letters[task.id] = { A: order[0], B: order[1] };
-    lines.push(`## ${task.id}. ${task.title}`, "", "### Prompt", "", "```text", task.prompt, "```", "");
-    order.forEach((model, i) => lines.push(`### ${"AB"[i]}`, "", outputs.get(model)!.get(task.id)!, ""));
+    blind.push(`## ${task.id}. ${task.title}`, "", "### Prompt", "", "```text", task.prompt, "```", "");
+    for (const seed of seeds) {
+      const order = randomInt(2) === 0 ? [models[0], models[1]] : [models[1], models[0]];
+      (letters[task.id] ??= {})[seed] = { A: order[0], B: order[1] };
+      order.forEach((model, i) => {
+        const letter = "AB"[i];
+        blind.push(`### Seed ${seed}, ${letter}`, "", outputs.get(`${model}|${task.id}|${seed}`)!, "");
+        scores.push(`| ${task.id} | ${seed} | ${letter} | | | | | | |`);
+      });
+    }
   }
 
   const average = (xs: number[]) => Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10;
   const key = {
-    models,
-    temperature,
-    seed,
     letters,
     tokensPerSecond: Object.fromEntries(models.map((m) => [m, average(speeds.get(m)!)])),
   };
+  const run = {
+    id: runId,
+    label: values.label,
+    startedAt: startedAt.toISOString(),
+    finishedAt: new Date().toISOString(),
+    ollama: env.ollama,
+    models: models.map((name) => ({ name, digest: env.digests[name] })),
+    temperature,
+    seeds,
+    shots,
+    numCtx,
+    tasks: tasks.map((t) => t.id),
+    promptsSha256: sha256(promptsText),
+    dialoguesSha256: sha256(dialoguesText),
+    examplePoolSize: pool.length,
+    examples,
+  };
 
-  writeFileSync(join(runDir, "blind.md"), lines.join("\n"), "utf8");
+  writeFileSync(join(runDir, "run.json"), JSON.stringify(run, null, 2) + "\n", "utf8");
+  writeFileSync(join(runDir, "blind.md"), blind.join("\n"), "utf8");
+  writeFileSync(join(runDir, "scores.md"), scores.join("\n") + "\n", "utf8");
   writeFileSync(join(runDir, "key.json"), JSON.stringify(key, null, 2) + "\n", "utf8");
-  console.log(`\nOutputs: ${join(runDir, "blind.md")}\nKey:     ${join(runDir, "key.json")} (open it after scoring)`);
+
+  // Only real runs go into the log; trial runs into another folder (--out) are not recorded.
+  const folder = relative(HERE, runDir);
+  if (values.out === DEFAULT_OUT) appendFileSync(
+    RESULTS_LOG,
+    [
+      "",
+      `## Run ${runId}${values.label ? `: ${values.label}` : ""}`,
+      "",
+      `- Models: ${models.map((m) => `\`${m}\``).join(", ")}`,
+      `- Temperature ${temperature}, seeds ${seeds.join(", ")}, examples ${shots} (pool of ${pool.length}), ` +
+        `num_ctx ${numCtx}, tasks ${tasks.map((t) => t.id).join(", ")}`,
+      `- Files: \`${folder}/\``,
+      "- Status: awaiting scoring",
+      "",
+    ].join("\n"),
+    "utf8",
+  );
+
+  console.log(`\nRun folder: ${runDir}\nOpen key.json only after scoring.`);
 }
 
 await main();

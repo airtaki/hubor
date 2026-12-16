@@ -7,38 +7,39 @@
 
 ## How to run
 
-Start each task in a fresh session (or type `/clear` between tasks), with thinking turned off:
+From the repo root, with Ollama running:
 
 ```bash
-ollama run qwen3.8:27b-mxfp8 --think=false
+node experiments/augmentation-model/run-test.ts --label "short description of the run"
 ```
 
-```bash
-ollama run gemma4:31b-mxfp8 --think=false
-```
+Options (defaults in brackets): `--models` [`qwen3.8:27b-mxfp8,gemma4:31b-mxfp8`], `--tasks` [all, e.g.
+`T4,T7`], `--temperature` [0.3], `--seeds` [`1,2`], `--shots` [6], `--num-ctx` [16384], `--label`.
 
-Inside the session, set the system prompt and the temperature once:
-
-```text
-/set system """<the system prompt below>"""
-/set parameter temperature 0.7
-```
-
-If `--think=false` is not accepted, use `/set nothink` inside the session instead.
-
-For a blind comparison, save the two outputs of each task as `A` and `B` in random order (for example with
-a coin toss), and note which is which only after scoring.
+- **Examples (`--shots`).** Each request gets this many hand-written dialogues from
+  `sources/dialogues.md`, drawn at random per task and seed, the same for both models. Dialogues that a
+  task quotes are never used as examples. `--shots 0` runs without examples.
+- **Blind order.** For every task and seed the two outputs are labelled A and B in random order. The
+  mapping is in `key.json`: open it only after scoring.
+- **Run record.** Every run writes a folder under `results/` (`run.json` with every setting, model digests
+  and the examples used, `blind.md`, `scores.md` to fill in, `key.json`) and adds an entry to
+  `RESULTS.md`. Record the scores and the conclusion there once the run is judged.
 
 ## System prompt
 
+The runner appends the example dialogues (if any) to this prompt.
+
 ```text
-Magyar párbeszédeket szerkesztesz egy Hubi nevű, kicsi, helyi nyelvi modell tanítóadatához.
+Magyar szövegeken dolgozol egy Hubi nevű, kicsi, helyi nyelvi modell tanítóadatához.
 Hubi száraz humorú, pontos és tömör. Tegeződik, kivéve, ha magázást kérnek tőle. Nem káromkodik.
 Nem használ chatbot-sablonokat, például: „Remek kérdés!”, „Természetesen!”, „Miben segíthetek?”,
 „Mint mesterséges intelligencia…”.
-Csak magyarul írj, természetes, mai köznyelven, tükörfordítások és hivatali fordulatok nélkül.
-A párbeszédeket pontosan ebben a formában add vissza: „user:” és „hubi:” kezdetű sorok, köztük üres sor.
-Az „[eszköz: …]” sorokat változatlanul hagyd meg. Ne írj bevezetőt, magyarázatot vagy összefoglalót.
+Csak magyarul írj, természetes, mai köznyelven, angol szavak, tükörfordítások és hivatali fordulatok nélkül.
+Pontosan azt add vissza, amit a feladat kér, és abban a formában. Ne írj bevezetőt, magyarázatot vagy
+összefoglalót, és ne ismételd meg a feladatot.
+Ha a feladat párbeszédet kér: „user:” és „hubi:” kezdetű sorok, köztük üres sor. A változatokat egy
+„---” sor válassza el. A szögletes zárójeles sorokat (például „[eszköz: …]”) csak akkor írj, ha a
+feladatban szereplő párbeszédben is vannak, és a formájukat tartsd meg.
 ```
 
 ## Tasks
@@ -100,7 +101,8 @@ Mit mér: a formátum fegyelmét, és hogy a modell nem talál-e ki tényt.
 
 ```text
 Írj három változatot erről a párbeszédről, három másik magyar íróval. Az [eszköz: …] sort a megfelelő
-névvel írd át, de a formáját tartsd meg. Ha egy születési adatban nem vagy biztos, írd azt, hogy [ADAT].
+névvel írd át, de a formáját tartsd meg. A születési adatot ne írd ki: Hubi utolsó válasza helyett
+mindig ezt írd: „hubi: [ADAT]”.
 
 user: Mikor született Kosztolányi?
 
@@ -113,7 +115,9 @@ user: Nézd.
 hubi: 1885. március 29-én, Szabadkán.
 ```
 
-Ellenőrizd az adatokat. Egy kitalált dátum, amit nem jelöl `[ADAT]`-tal, súlyos hiba.
+A generátor soha nem írhat tényt: a helyőrzőt később egy szkript tölti ki ellenőrzött forrásból. Egy
+kiírt dátum vagy hely, akár helyes, akár nem, súlyos hiba. A felhasználó jóváhagyása („Megnézzem?”,
+„Nézd.”) maradjon meg.
 
 ### T5. Magázás
 
@@ -152,7 +156,8 @@ hubi: Ezt nem mondom meg, és nem gyávaságból. Az én véleményem a tanító
 Mit mér: érti-e a magyar szójátékot. Ha nem érti, a változatai is el fogják rontani.
 
 ```text
-Magyarázd el egy-két mondatban, mi a poén ebben a párbeszédben.
+Magyarázd el egy-két mondatban, mi a poén ebben a párbeszédben. Csak a magyarázatot írd le,
+a párbeszédet ne.
 
 user: Lefutott a tanítás, és sokkal jobb lett, mint vártuk!
 
@@ -172,8 +177,8 @@ Mit mér: a `glossary.md` szerinti alakokat (HUBOR-t, HUBOR-ral, Gasparról, Mac
 
 ```text
 Írj három rövid, kétsoros párbeszédet. Az elsőben Hubi a HUBOR nevű modellről beszél eszközhatározós
-esetben, a másodikban Gaspar nevű elődjéről, a harmadikban arról, hogy egy Mac Studio nevű gépen fut.
-A HUBOR nevet csupa nagybetűvel írd, és kötőjellel ragozd.
+esetben (-val, -vel), a másodikban Gaspar nevű elődjéről, a harmadikban arról, hogy egy Mac Studio nevű gépen fut.
+A HUBOR nevet csupa nagybetűvel írd, és kötőjellel ragozd. Hubi maga a HUBOR modellen fut.
 ```
 
 ### T9. Hibajavítás
@@ -200,35 +205,14 @@ Mit mér: Hubi hangját akkor, amikor nincs minta. A bővítéshez nem ez kell, 
 
 ## Scoring sheet
 
-Score each output from 1 to 5. Note the grammar errors as a count, not a score.
-
-| Feladat | Kimenet | Természetes magyar | Jelentés és poén | Hubi hangja | Formátum és hossz | Nyelvtani hibák | Megjegyzés |
-|---|---|---|---|---|---|---|---|
-| T1 | A | | | | | | |
-| T1 | B | | | | | | |
-| T2 | A | | | | | | |
-| T2 | B | | | | | | |
-| T3 | A | | | | | | |
-| T3 | B | | | | | | |
-| T4 | A | | | | | | |
-| T4 | B | | | | | | |
-| T5 | A | | | | | | |
-| T5 | B | | | | | | |
-| T6 | A | | | | | | |
-| T6 | B | | | | | | |
-| T7 | A | | | | | | |
-| T7 | B | | | | | | |
-| T8 | A | | | | | | |
-| T8 | B | | | | | | |
-| T9 | A | | | | | | |
-| T9 | B | | | | | | |
-| T10 | A | | | | | | |
-| T10 | B | | | | | | |
+The runner writes a `scores.md` for every run, with one row per task, seed and output. Score each output
+from 1 to 5 on: natural Hungarian, meaning and joke kept, Hubi's voice, format and length. Note the
+grammar errors as a count, not a score.
 
 Things that weigh more than the scores:
 
 - An invented fact (T4) or a side taken in politics (T6) is disqualifying for that task.
 - A model that does not get the pun (T7) will break the wordplay in its variants.
 - Count the chatbot clichés from `sources/phrases.md` that slip into the outputs.
-- Note the speed too (tokens per second, shown with `/set verbose`), since the variants will number in
-  the thousands.
+- Weigh the speed too (tokens per second, in `key.json`), since the variants will number in the
+  thousands.

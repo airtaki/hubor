@@ -1,0 +1,108 @@
+{
+  "letters": {
+    "T1": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T2": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T3": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      }
+    },
+    "T4": {
+      "1": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      }
+    },
+    "T5": {
+      "1": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T6": {
+      "1": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      }
+    },
+    "T7": {
+      "1": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T8": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T9": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    },
+    "T10": {
+      "1": {
+        "A": "qwen3.8:27b-mxfp8",
+        "B": "gemma4:31b-mxfp8"
+      },
+      "2": {
+        "A": "gemma4:31b-mxfp8",
+        "B": "qwen3.8:27b-mxfp8"
+      }
+    }
+  },
+  "tokensPerSecond": {
+    "qwen3.8:27b-mxfp8": 41.4,
+    "gemma4:31b-mxfp8": 25.4
+  }
+}
