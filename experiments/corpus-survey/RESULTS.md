@@ -227,3 +227,54 @@ Wikipedia estimate from 0.46B to 0.38B tokens. Everything else matches run 2026-
   because their tables are gone. Score the excerpts of this run:
   `~/data/hubor/work/corpus-survey/2026-12-17-105445/blind.md`, into
   `results/2026-12-17-105445/scores.md`.
+
+## Blind reading of run 2026-12-17-105445
+
+- **Reader:** Claude (claude-opus-5-5), on 2026-12-17. All 90 excerpts were scored in
+  `results/2026-12-17-105445/scores.md` before `key.json` was opened. One reader only; the developer
+  may score them too, which would give a second opinion to compare against.
+- **Excerpts:** the first 1,500 characters of each document, so long documents are judged by their
+  opening; PDF-derived documents often open with a title page or table of contents.
+- **Scale:** good (natural, useful Hungarian), borderline (usable but flawed: lists, boilerplate,
+  clumsy), junk (spam, menus, broken). Machine translation: yes, no or unsure.
+
+| Source / stratum | n | Good | Borderline | Junk | MT yes | MT unsure |
+|---|---|---|---|---|---|---|
+| FineWeb-2, random | 20 | 10 | 7 | 3 | 2 | 3 |
+| FineWeb2-HQ, random | 20 | 15 | 4 | 1 | 1 | 3 |
+| HPLT bin 10, random | 20 | 6 | 6 | 8 | 2 | 4 |
+| HPLT bin 10, MT label ≥ 0.5 | 10 | 0 | 2 | 8 | 8 | 1 |
+| Wikipedia, random | 20 | 11 | 8 | 1 | 0 | 0 |
+
+### Findings
+
+- **The expectation about machine translation was wrong.** HPLT's MT label is accurate: of the 15
+  documents with MT ≥ 0.5 (the 10 drawn for it and 5 that fell into the random draw), 10 read as
+  machine translated, 4 as unsure and 1 as not; of the 15 random HPLT documents below 0.5, none read
+  as machine translated and one as unsure. The labelled documents are nearly all health doorway
+  spam on unrelated Hungarian domains (parasites, joints, blood pressure, detox), with Russian
+  drug and place names left in and, in one, Cyrillic text. The label is a usable filter, and the
+  19% it marks in bin 10 is real.
+- **HPLT bin 10 is not the best web text.** Its random draw has the most junk of all sources (8 of
+  20). The quality bins do not catch keyword-stuffed doorway pages, which are fluent enough sentence
+  by sentence. Of its 5 docplayer.hu documents, one is good and four are borderline (PDFs opening on
+  a title page or contents). This also explains why its Hunspell rate is the highest: spam built
+  from real Hungarian phrases spells well.
+- **FineWeb2-HQ is the cleanest web source** (15 of 20 good, 1 junk: a weight-loss doorway page).
+  Its quality score did not stop one machine-translated health article.
+- **FineWeb-2 without HQ** is half good; its junk is the same doorway spam and scraped product
+  snippets.
+- **Wikipedia's weak documents are partly the survey's own doing.** Five of its eight borderline
+  documents and its one junk document are stubs and lists whose content was in tables, which this
+  run drops (headings left with nothing under them, a list of years, a list of letters); the other
+  three are two disambiguation pages and a short list. Phase 4.3 must either keep the tables as text
+  or drop pages that are left nearly empty.
+- **Translated text is not the same as machine translation.** Two documents read as human
+  translations (a Buffett interview, a product setup guide) and were scored good.
+
+### What this means for 4.3 and 4.4
+
+- Filter HPLT by its MT label (≥ 0.5) and treat the label as a spam signal too.
+- Spelling and swearing alone will not catch doorway spam; a quality classifier (FineWeb2-HQ's
+  scores, or our own) or rules for keyword repetition and link-list lines are needed.
+- FineWeb2-HQ is the safest backbone for corpus v1.
