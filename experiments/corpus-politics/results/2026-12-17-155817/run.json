@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-17-155817",
+  "label": "4.6 selection v1: reviewed term list, 3 matches and 0.5 per 1000 characters",
+  "measurement": "2026-12-17-154336",
+  "startedAt": "2026-12-17T15:58:17",
+  "finishedAt": "2026-12-17T15:58:21",
+  "input": "/Users/taki/data/hubor/work/dedup/v1",
+  "output": "/Users/taki/data/hubor/work/politics/v1",
+  "settings": {
+    "min_hits": 3,
+    "min_density": 0.5
+  },
+  "timingsSeconds": {
+    "select": 3.9
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "33f2eaf1ee0e6eaa24b5cd1a0c203336d6871b0c",
+    "dirty": false
+  }
+}

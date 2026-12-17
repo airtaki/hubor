@@ -1,0 +1,23 @@
+{
+  "-|in": 9919901895,
+  "-|out": 9887367942,
+  "docs|in": 3571043,
+  "docs|out": 3553159,
+  "changed|in": 433587375,
+  "changed|out": 429162889,
+  "government|in": 65961211,
+  "government|out": 64397026,
+  "-|dropped": 32533953,
+  "docs|dropped": 17884,
+  "critical|in": 487600090,
+  "critical|out": 432552761,
+  "other|in": 130603599,
+  "other|out": 129400695,
+  "other|dropped": 1202904,
+  "changed|dropped": 4424486,
+  "critical|dropped": 55047329,
+  "public|in": 8642869,
+  "public|out": 8583240,
+  "government|dropped": 1564185,
+  "public|dropped": 59629
+}

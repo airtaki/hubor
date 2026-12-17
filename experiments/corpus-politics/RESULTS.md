@@ -130,3 +130,28 @@ under "changed" for their government years.
 political articles that name a few people many times; the looser one (0.25) adds mostly long mixed
 pages and aggregators. Expected effect of the selection: 94.8M characters out, 0.86% of the web part,
 the v1 stays at about 2.8B tokens.
+
+## Selection 2026-12-17-155817
+
+Approved by the developer: the reviewed term list and the default threshold, 3 matches and 0.5 per
+1000 characters. [`summary.md`](results/2026-12-17-155817/summary.md), 4 s.
+
+| | Expected | Measured |
+|---|---|---|
+| Web characters out | 94.8M, 0.86% | 94,832,486, 0.86% ✓ |
+| Web documents out | | 17,884 (0.50%) |
+| Critical sites' share of the web text | | 4.41% → 3.95% |
+| Government-aligned sites' share | | 0.60% → 0.59% |
+
+Output: `~/data/hubor/work/politics/v1/` (FineWeb2-HQ 3,553,159 documents and 10,951,464,553
+characters, 5.2 GB; Wikipedia and ParlaMint hard-linked unchanged from the deduplicated v1).
+
+**Conclusion.** Daily domestic politics is out of the web part. The rule catches it well on the news
+sites (16 of 20 flagged documents were politics in the first reading, no unflagged news document was)
+and leaves no more politics on the government-aligned side than on the critical side. What stays is
+political text the list does not name: articles that refer to people only by surname or office, and
+economic policy news. Political knowledge now comes from ParlaMint and Wikipedia.
+
+**Size.** v1 now holds 12.56B characters: web 10.95B, Wikipedia 1.38B, ParlaMint 0.23B. At the
+4.6 characters per token assumed so far this is about 2.7B tokens, under the 3 to 8B planned for v1
+but above the 2.5B the 125M pilot needs. The real count comes with the tokenizer (phase 5).

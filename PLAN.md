@@ -90,7 +90,8 @@ long before HUBOR exists.
 - **Note:** this is likely the largest phase.
 - **Two versions.** The budget from phase 3 asks for two corpora, built the same way:
   - **v1**, about 3 to 8B tokens, from the best-scored web text, Wikipedia and ParlaMint. It feeds the
-    tokenizer (phase 5) and the 125M pilot, so the whole road can be tried early.
+    tokenizer (phase 5) and the 125M pilot, so the whole road can be tried early. After steps 3 to 6 it
+    holds 12.6B characters, about 2.7B tokens by estimate: under the plan, but above the pilot's 2.5B.
   - **v2**, at least 14B distinct tokens if the 702M model is to be trained on new text, from the
     larger web sources with our own selection. If v2 stays well below that, the next size is 336M.
   Tokens are counted with our own tokenizer, which comes after v1. Until then sizes are recorded in
