@@ -220,4 +220,5 @@ words ≈ 4.1B tokens; Wikipedia 3.89 characters a token; ParlaMint 30.6M words 
 Wikipedia copies in FineWeb2-HQ (126,463 edit links point to many thousands of them).
 
 **Conclusion:** step 4.3 is done. The cleaned v1 sources go on to quality selection (4.4). The three
-tuning outputs under `~/data/hubor/work/clean/2026-12-17-*` (2.6 GB) are no longer needed.
+tuning outputs under `~/data/hubor/work/clean/2026-12-17-*` (2.6 GB) were deleted; their counts
+and review samples are kept.
