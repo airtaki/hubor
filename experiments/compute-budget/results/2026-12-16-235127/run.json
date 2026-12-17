@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-16-235127",
+  "kind": "sustained",
+  "label": "350M, float32 master weights, 60 min",
+  "startedAt": "2026-12-16T23:51:27",
+  "environment": {
+    "device": "Apple M5 Max",
+    "memoryGB": 68.719476736,
+    "recommendedWorkingSetGB": 55.662788608,
+    "mlx": "0.32.5",
+    "python": "3.14.10",
+    "macos": "27.2.1"
+  },
+  "config": {
+    "name": "350m",
+    "dim": 1024,
+    "layers": 24,
+    "heads": 16,
+    "kv_heads": 4,
+    "vocab": 32000,
+    "context": 1024,
+    "hidden": 2816
+  },
+  "params": 336118784,
+  "settings": {
+    "size": "350m",
+    "context": 1024,
+    "batch": 4,
+    "minutes": 60.0,
+    "master": "float32",
+    "lr": 0.0003,
+    "warmup_steps": 1000,
+    "log_every": 250,
+    "label": "350M, float32 master weights, 60 min"
+  },
+  "floor": 10.373491181781864,
+  "finishedAt": "2026-12-17T00:51:27",
+  "steps": 14317,
+  "averageTokensPerSecond": 16289,
+  "peakMemoryGB": 11.87
+}

@@ -66,3 +66,52 @@ batch sizes in separate processes and keeps the fastest that fits. Each run has 
   - **125M** trains on its budget in under a day: the right size for trial runs before the long one.
 - Caveats: 50 measured steps, not two weeks: the speed over a long run (heat, background load) is not
   measured. Random tokens and bfloat16 weights, as said above.
+
+## Sustained runs: float32 master weights, warmup, speed over an hour
+
+Runner: `sustained.py`. Mixed precision: the optimizer keeps float32 weights, the pass runs on a
+bfloat16 copy. Learning rate 3e-4 after a linear warmup. Random tokens, so a stable run settles near the
+floor of ln 32,000 = 10.373 and an unstable one climbs. Progress is logged every 250 steps to
+`progress.jsonl`, the way the real trainer will log at each checkpoint.
+
+Planned: 350M for 5 minutes with bfloat16 weights, 5 minutes with float32 master weights, then one
+hour with float32 master weights.
+
+### Expectations, written before the runs
+
+- A smoke test (125M, 30 seconds each, not recorded as a run) gave float32 master weights 43,000 tokens
+  per second and 6.3 GB, against 45,300 and 5.1 GB for bfloat16 weights: 5% slower. Its loss reached
+  10.40, close to the floor, while the bfloat16 weights stayed at 10.54: small updates seem to vanish
+  in bfloat16 rounding.
+- For 350M I expect float32 master weights to cost 5 to 10% speed and 2 to 4 GB memory, and to reach
+  the floor while bfloat16 weights stay above it.
+- Over the hour I expect the speed to drop by less than 5% as the machine warms up.
+
+### Results
+
+| Run | Weights | Minutes | Steps | Tokens/s (average) | Peak GB | Final loss |
+|---|---|---|---|---|---|---|
+| `2026-12-16-234126` | bfloat16 | 5 | 1,244 | 16,981 | 9.2 | 10.540 |
+| `2026-12-16-234627` | float32 master | 5 | 1,189 | 16,222 | 11.9 | 10.392 |
+| `2026-12-16-235127` | float32 master | 60 | 14,317 | 16,289 | 11.9 | 10.374 |
+
+All at 350M, context 1024, batch 4, warmup over 1,000 steps. The hour saw 58.6M tokens.
+
+- **float32 master weights cost 4.5% speed and 2.7 GB** (16,222 against 16,981 tokens per second).
+- **They are needed.** With bfloat16 weights the loss stuck at 10.54, well above the floor of 10.373;
+  with float32 master weights it reached 10.374 within 3,000 steps and stayed there for the rest of
+  the hour, without climbing. The warmup removed the climb seen in the benchmark.
+- **The speed held for the hour:** 250-step windows ranged from 16,232 to 16,295 tokens per second,
+  and the last ten windows were no slower than the first ten. No slowdown from heat in an hour.
+- **Memory did not grow:** 11.9 GB from the first log line to the last.
+- The progress log worked as planned: one line per 250 steps with percent done, speed, finish time and
+  loss.
+- Against the expectations: the cost (4.5% speed, 2.7 GB) is at the low end of the 5 to 10% and 2 to
+  4 GB guessed; the floor was reached as expected; the speed drop was zero, under the 5% guessed.
+
+### What it means
+
+The real trainer uses float32 master weights and learning-rate warmup. Budget numbers from the
+benchmark should be cut by about 5%: a 350M model at about 16,300 tokens per second reaches its
+compute-optimal 6.7B tokens in 4.8 days and sees about 19.7B tokens in 14 days. One hour does not
+prove two weeks; the first long run will show it, and the progress log will make a slowdown visible.
