@@ -1,0 +1,323 @@
+# Web hosts of FineWeb2-HQ, decided by hand (step 4.4).
+# A host is suspect when it is a language subdomain (hu., hun., ...) of a non-.hu domain,
+# or has >= 20 documents of which >= 30% have foreign URL slugs. Suspect hosts are dropped
+# unless this list says keep. The 200 largest suspect hosts were read (two excerpts each);
+# hosts outside them were added after a search for human services (Wikimedia, fan wikis, news).
+# decision: keep = human-written Hungarian; mt = machine translation; wiki-copy = copy of
+# Wikipedia, which the corpus has from the dump; drop = other junk.
+# Counts are from measurement run 2026-12-17-134258 on clean v1 (133039).
+decision	host	docs	chars	kind	note
+wiki-copy	hu.wikipedia.org	37799	153254751	lang-subdomain	our Wikipedia dump covers it
+keep	hu.euronews.com	76434	116503823	lang-subdomain	human news (Euronews Hungarian service)
+mt	thaimedhealth.com	2211	112388632	foreign-slug	
+mt	healthherocoaching.com	2177	109107494	foreign-slug	
+mt	pineridgenaturalhealth.com	2537	103529424	foreign-slug	
+mt	hun.medicareplaninfo.com	1752	89062241	lang-subdomain	
+keep	hu.motorsport.com	35992	76209327	lang-subdomain	human motorsport news
+mt	hun.caryhairbows.com	1283	65031902	lang-subdomain	
+mt	caremorefoundation.com	1176	60690498	foreign-slug	
+mt	legacywholistichealth.com	1140	58862263	foreign-slug	
+mt	hu.topwar.ru	9824	53883630	lang-subdomain	
+wiki-copy	hu.m.wikipedia.org	11256	52419369	lang-subdomain	our Wikipedia dump covers it
+mt	balessignconstruction.com	894	44376846	foreign-slug	
+mt	hu.mymedicalmembership.com	855	43862501	lang-subdomain	
+mt	hu.rocketlifehealth.com	859	43529973	lang-subdomain	
+mt	hu.huipuwomenhealth.com	777	39058138	lang-subdomain	
+mt	hun.healthycatchups.com	737	37651879	lang-subdomain	
+mt	primarycarewestfield.com	748	37143076	foreign-slug	
+mt	hu.mynaturalhealthsolutions.com	729	36113462	lang-subdomain	
+mt	infertilityandivfclinic.com	670	34100439	foreign-slug	
+mt	hu.billieshealthconnection.com	640	32685480	lang-subdomain	
+mt	hu.technocracy.news	6994	32137696	lang-subdomain	
+keep	hu.scribd.com	171	31651420	lang-subdomain	scanned and typed books; human text, upload boilerplate
+mt	hun.easyissuehealth.com	617	31028192	lang-subdomain	
+mt	hun.qs-health.com	612	30476377	lang-subdomain	
+mt	merithealthnetwork.com	568	29648600	foreign-slug	
+mt	lemondehair.com	587	29440013	foreign-slug	
+mt	hun.woundcare-center.com	553	28803525	lang-subdomain	
+mt	hu.ppffinancialblog.com	5330	28667652	lang-subdomain	
+mt	drheidari-clinic.com	560	28014319	foreign-slug	
+mt	hu.innerself.com	3997	27299921	lang-subdomain	
+mt	hun.ashevillehealthspanmd.com	503	27239405	lang-subdomain	
+mt	hu.naturalearthhealing.com	526	27045731	lang-subdomain	
+mt	hu.biomedicalhouse.com	759	26715027	lang-subdomain	
+mt	hu.shepherdsfoldchildcare.com	527	26597695	lang-subdomain	
+mt	hun.glenallenmedicalfacility.com	517	26102224	lang-subdomain	
+mt	hu.gratefuldogcare.com	488	25319506	lang-subdomain	
+mt	hu.fitness-n-health.com	6776	25255068	lang-subdomain	
+mt	hu.corporaciomedicacatalana.com	493	25251750	lang-subdomain	
+mt	hu.canebayprimarycare.com	491	24967946	lang-subdomain	
+mt	ehealthtreats.com	504	24775755	foreign-slug	
+mt	hu.guide-herb.com	471	24638485	lang-subdomain	
+mt	hu.greeleymedcare.com	638	24596330	lang-subdomain	
+mt	hun.vernondaycare.com	483	24245447	lang-subdomain	
+mt	infinitymedicalcosmetics.com	440	24244619	foreign-slug	
+mt	hu.crescentafamilymedical.com	478	24159056	lang-subdomain	
+mt	hun.istanbulmedicine.com	471	24040668	lang-subdomain	
+mt	hu.careolinahearing.com	478	23755194	lang-subdomain	
+mt	hu.northernillinoishealthplan.com	470	23705551	lang-subdomain	
+mt	hu.gel-medic.com	470	23623350	lang-subdomain	
+mt	hun.avanta-medical.com	429	23453429	lang-subdomain	
+mt	hu.mediswanhealthcare.com	452	23370922	lang-subdomain	
+mt	hun.nielsenhealth.com	461	23178885	lang-subdomain	
+mt	hun.highwayhealthpractice.com	468	22833433	lang-subdomain	
+mt	hairsalonsnaples.com	454	22473572	foreign-slug	
+mt	hun.engineersinmedicine.com	451	21973525	lang-subdomain	
+mt	hun.mfitnessandhealth.com	418	21699174	lang-subdomain	
+mt	hu.umutmedical.com	428	21521735	lang-subdomain	
+mt	hun.urara-care.com	414	21435763	lang-subdomain	
+mt	hun.falcrumconstruction.com	428	20681505	lang-subdomain	
+mt	gobertpartners.com	3084	20626275	foreign-slug	
+mt	hu.konafamilyhealthcenter.com	402	20473062	lang-subdomain	
+mt	hu.valentinemedicalcenter.com	403	20319136	lang-subdomain	
+mt	hu.scattergirl.com	806	20309983	lang-subdomain	
+mt	hu.gautamblogs.com	2617	20059889	lang-subdomain	
+mt	hun.kuhuspetparadise.com	391	19700168	lang-subdomain	
+mt	hu.roseconstructionct.com	385	19555076	lang-subdomain	
+mt	hun.sophealthcare.com	368	19191526	lang-subdomain	
+mt	hu.woman-b.com	6618	19145932	lang-subdomain	
+mt	hu.cosmedicnorge.com	354	18494221	lang-subdomain	
+mt	hun.healthshareglobal.com	346	18014629	lang-subdomain	
+mt	hun.happyheartholistichealth.com	357	17944436	lang-subdomain	
+mt	hu.westmidsmedicalservices.com	347	17871207	lang-subdomain	
+mt	hu.premiermedicalspecialists.com	358	17848120	lang-subdomain	
+mt	hun.pridehomehealth.com	340	17643283	lang-subdomain	
+mt	hu.abcdef.wiki	984	17597039	lang-subdomain	
+mt	hu.dermotwhelanconstruction.com	344	17502292	lang-subdomain	
+mt	hu.ciwanekurd.net	486	16929219	lang-subdomain	
+mt	hun.remyhairfetish.com	340	16917197	lang-subdomain	
+mt	hu.naturalchoiceshealthcenter.com	315	16379284	lang-subdomain	
+mt	hun.gillmanbuilders.com	327	16119438	lang-subdomain	
+mt	hun.centerforhealthlawequity.com	389	16089854	lang-subdomain	
+mt	hu.healthsavingsadvantage.com	316	15983836	lang-subdomain	
+mt	hun.yourliveryourhealth.com	309	15794214	lang-subdomain	
+mt	hun.jebyhealthcare.com	316	15708804	lang-subdomain	
+mt	hu.peakhealthcarellc.com	300	15669834	lang-subdomain	
+mt	hu.smahealthinfo.com	319	15629100	lang-subdomain	
+mt	hun.health-ranch.com	298	15440716	lang-subdomain	
+mt	hu.dovemedicalclinic.com	306	15418835	lang-subdomain	
+mt	hun.lakesidemedicalmusings.com	314	15201198	lang-subdomain	
+mt	hu.behappyfamily.com	3670	15198300	lang-subdomain	
+mt	hun.kucintahandmade.com	354	15069242	lang-subdomain	
+mt	hun.paradisevalleylovingcare.com	305	14813075	lang-subdomain	
+mt	hu.seniorcare-e.com	274	14408630	lang-subdomain	
+mt	hu.orsillovisioncare.com	283	14358190	lang-subdomain	
+mt	hu.amerisitestorage.com	434	14343241	lang-subdomain	
+mt	hu.medicalmissionperu.com	279	14155825	lang-subdomain	
+mt	hu.urgenthealthcaresolutions.com	356	14081081	lang-subdomain	
+mt	hun.amethyst-health.com	271	13744538	lang-subdomain	
+mt	ortopedclinic.com	342	13740452	foreign-slug	
+mt	hu.finenaturalmedicine.com	265	13567070	lang-subdomain	
+mt	hun.elleaunaturelbeauty.com	289	13434737	lang-subdomain	
+mt	hu.vincentgrayacademy.com	1833	13425393	lang-subdomain	
+mt	hu.265health.com	7738	13324278	lang-subdomain	
+mt	hu.albertcountyhomecare.com	267	13296914	lang-subdomain	
+mt	hu.everlastingbeautyskincare.com	263	13202704	lang-subdomain	
+mt	hu.putramedic.com	251	13197839	lang-subdomain	
+mt	hun.ultimatehomehealthcareinc.com	258	13194629	lang-subdomain	
+mt	hu.masterschamps.org	818	13129959	lang-subdomain	
+mt	hun.diabetic-center.com	261	13105873	lang-subdomain	
+keep	hu.clearharmony.net	3176	13081257	lang-subdomain	human; Falun Gong advocacy
+mt	hun.completecarecounseling.com	248	13062371	lang-subdomain	
+mt	hun.turnpikeclinic.com	246	13003716	lang-subdomain	
+mt	hu.lacroixx.com	290	12994928	lang-subdomain	
+mt	hu.muiseconstruction.com	342	12982678	lang-subdomain	
+mt	hu.eureporter.co	1153	12821173	lang-subdomain	
+mt	hun.healthonthegollc.com	255	12689086	lang-subdomain	
+mt	hu.tripnholidays.com	1706	12601563	lang-subdomain	
+mt	hun.akglobalhealth.com	290	12189292	lang-subdomain	
+mt	hun.adultcarehomeconsultants.com	235	12115186	lang-subdomain	
+mt	hu.fixdhealthcare.com	237	11960726	lang-subdomain	
+mt	hu.gravelbourgdaycare.com	227	11569314	lang-subdomain	
+mt	hu.bestweather.pt	979	11493692	lang-subdomain	
+mt	hu.dsk-support.com	3640	11447317	lang-subdomain	
+mt	hu.suhanimindcare.com	215	11440650	lang-subdomain	
+mt	hu.medical-center-life.com	224	11434479	lang-subdomain	
+mt	hu.martech.zone	3987	11411500	lang-subdomain	
+mt	hu.miraedreamclinic.com	213	11391932	lang-subdomain	
+mt	hu.sumytourism.com	950	11306723	lang-subdomain	
+mt	hu.ankleyhealthinsurance.com	230	11274220	lang-subdomain	
+mt	hu.healthnaturallyintl.com	235	11230237	lang-subdomain	
+mt	hu.biomarmicrobialtechnologies.com	3879	11227607	lang-subdomain	
+mt	hun.kelinvestgroup.com	214	11130814	lang-subdomain	
+mt	hu.les-jardins-de-sanne.com	4083	11125391	lang-subdomain	
+mt	hu.extendoffice.com	3034	11086998	lang-subdomain	
+mt	hu.yestherapyhelps.com	1622	10978671	lang-subdomain	
+mt	hu.divineinnerhealth.com	208	10877624	lang-subdomain	
+mt	hu.nourishedtohealth.com	222	10724482	lang-subdomain	
+mt	hun.pickettshealth.com	205	10682166	lang-subdomain	
+mt	detonic.shop	810	10513031	foreign-slug	
+mt	hun.greenmedicineoasis.com	192	10494610	lang-subdomain	
+mt	hun.saweshealth.com	199	10175719	lang-subdomain	
+mt	hu.ilusionity.com	1138	10046892	lang-subdomain	
+mt	hun.catalinaclinic.com	188	10038620	lang-subdomain	
+mt	hun.whshealthscience.com	186	9937330	lang-subdomain	
+mt	hun.ponsmedicaldiagnostics.com	201	9914961	lang-subdomain	
+mt	hu.imagechanger.net	318	9690391	lang-subdomain	
+mt	hu.hanneganconstruction.com	187	9639846	lang-subdomain	
+mt	hu.healthitkenya.com	187	9587716	lang-subdomain	
+mt	hu.carolcareycouture.com	202	9566449	lang-subdomain	
+mt	hun.ba-homecare.com	178	9498079	lang-subdomain	
+mt	hu.merithealthnorthwestms.com	194	9443352	lang-subdomain	
+mt	hun.tokai-care.com	195	9416219	lang-subdomain	
+mt	hun.ourhealthykidneys.com	173	9297825	lang-subdomain	
+mt	hun.healthnaturalcare.com	171	9267758	lang-subdomain	
+mt	hu.jobs-job.com	3161	9223309	lang-subdomain	
+mt	hu.kidneycareinindia.com	180	8991979	lang-subdomain	
+mt	hu.lannahealthschoolcr.com	182	8968611	lang-subdomain	
+mt	hu.qaz.wiki	395	8914781	lang-subdomain	
+mt	hu.emtudodesign.com	1756	8882221	lang-subdomain	
+mt	hu.eturbonews.com	2863	8628441	lang-subdomain	
+mt	hun.kismetclinic.com	162	8608867	lang-subdomain	
+mt	hu.vratrips.com	1462	8593609	lang-subdomain	
+mt	yogaperiodical.com	929	8572230	foreign-slug	
+mt	hun.iexperiencehealth.com	171	8561207	lang-subdomain	
+mt	hu.girlsuggs.com	348	8456810	lang-subdomain	
+mt	hu.griego-medical.com	157	8308087	lang-subdomain	
+keep	hu.ign.com	3480	8281153	lang-subdomain	human game and film news
+mt	hu.zoo-club.org	283	8265875	lang-subdomain	
+mt	hun.wendyiles-hairblog.com	165	8229769	lang-subdomain	
+mt	hu.babykidworld.com	690	8185513	lang-subdomain	
+mt	hu.bakjahealth.com	154	8157547	lang-subdomain	
+mt	hu.icaremedicalcenter.com	170	8114276	lang-subdomain	
+mt	hu.weightlossadvices.com	799	7982463	lang-subdomain	
+mt	hun.arianahealthcentre.com	151	7963079	lang-subdomain	
+mt	hu.harthealthstrategies.com	147	7937256	lang-subdomain	
+mt	hun.ktopclinic.com	152	7804584	lang-subdomain	
+mt	hu.iapb2014congress.com	667	7647711	lang-subdomain	
+mt	hu.standardtoday.co.uk	203	7624124	lang-subdomain	
+mt	hun.grapevinemedical.com	191	7592154	lang-subdomain	
+mt	hun.echelon-health.com	151	7503364	lang-subdomain	
+mt	hun.stlouishomehealthcare.com	143	7499053	lang-subdomain	
+mt	hu.farklitarih.com	478	7455978	lang-subdomain	
+mt	hu.frwiki.wiki	567	7355514	lang-subdomain	
+mt	hun.designyourhealthtoday.com	149	7346787	lang-subdomain	
+mt	hu.vwfuncup.be	325	7330783	lang-subdomain	
+keep	ted.com	1011	7313874	foreign-slug	human-translated talk transcripts
+mt	hun.seniorcarenova.com	141	7170338	lang-subdomain	
+mt	hu.littlestprettythings.com	728	7129835	lang-subdomain	
+mt	hu.ensayosclinicoscuba.com	148	7069957	lang-subdomain	
+mt	hu.pluraltravel.com	304	6993433	lang-subdomain	
+mt	hun.aaronfitzconstruction.com	140	6912367	lang-subdomain	
+mt	hu.airlinestravel.ro	3840	6864819	lang-subdomain	
+mt	hu.alhairlibre.com	188	6824405	lang-subdomain	
+mt	hu.ecotaf.net	422	6749194	lang-subdomain	
+mt	cryptopumpnews.com	1508	6737000	foreign-slug	
+mt	hun.lifesolutionsmedics.com	132	6730890	lang-subdomain	
+mt	hu.modernmedicinegroup.com	141	6674513	lang-subdomain	
+mt	hu.reoveme.com	1259	6652550	lang-subdomain	
+mt	hu.theclickinggeneration.com	2255	6459425	lang-subdomain	
+drop	hu.bab.la	2035	6181028	lang-subdomain	dictionary fragments
+mt	hu.airbnb.com	3138	4774177	lang-subdomain	machine-translated listings
+keep	help.webex.com	2396	4758071	foreign-slug	professional localization
+keep	hu.wikibooks.org	1426	4203979	lang-subdomain	Wikimedia, human
+keep	hu.khanacademy.org	756	3879230	lang-subdomain	human-translated lessons
+keep	hu.wikisource.org	362	3781070	lang-subdomain	Wikimedia, human
+keep	hungarian.cri.cn	2017	3598131	lang-subdomain	human; Chinese state radio
+wiki-copy	hu.unionpedia.org	805	2696008	lang-subdomain	fragments of Wikipedia articles
+mt	hu.esperantotv.net	498	2617393	lang-subdomain	machine translation
+keep	hu.pokernews.com	715	2520968	lang-subdomain	human poker news
+keep	hu.motor1.com	1310	2510700	lang-subdomain	human car news
+keep	azure.microsoft.com	1103	2378092	foreign-slug	professional localization
+keep	hu.news-front.info	666	1934659	lang-subdomain	human; Russian state-aligned outlet
+keep	hu.m.wikibooks.org	630	1804106	lang-subdomain	Wikimedia, human
+keep	hu.gta.wikia.com	738	1713099	lang-subdomain	fan wiki, human
+keep	hu.assassinscreed.wikia.com	459	1671834	lang-subdomain	fan wiki, human
+keep	hu.starwars.wikia.com	685	1668208	lang-subdomain	fan wiki, human
+keep	hu.radiovaticana.va	384	786736	lang-subdomain	human; Vatican Radio
+keep	hu.m.wikisource.org	37	512318	lang-subdomain	Wikimedia, human
+keep	hu.wikiquote.org	192	503900	lang-subdomain	Wikimedia, human
+keep	hu.blastingnews.com	165	494650	lang-subdomain	human, low-grade news
+keep	hu.wow.wikia.com	120	416825	lang-subdomain	fan wiki, human
+keep	hu.bionicle.wikia.com	75	382048	lang-subdomain	fan wiki, human
+keep	hu.wikinews.org	198	331012	lang-subdomain	Wikimedia, human
+keep	hu.marvel.wikia.com	69	315844	lang-subdomain	fan wiki, human
+keep	hu.alternativgazdasag.wikia.com	50	256204	lang-subdomain	fan wiki, human
+keep	hu.iranyitok.wikia.com	121	215527	lang-subdomain	fan wiki, human
+keep	hu.fallout.wikia.com	102	203192	lang-subdomain	fan wiki, human
+keep	hu.naruto.wikia.com	95	180240	lang-subdomain	fan wiki, human
+keep	hu.everafterhighhungary.wikia.com	102	158229	lang-subdomain	fan wiki, human
+drop	hu.spam.wikia.com	115	140212	lang-subdomain	unread wiki, name suggests spam
+keep	hu.steven-universe-hun.wikia.com	53	130015	lang-subdomain	fan wiki, human
+keep	hu.masseffect.wikia.com	27	116359	lang-subdomain	fan wiki, human
+keep	hu.bc-comics.wikia.com	54	91573	lang-subdomain	fan wiki, human
+keep	hu.xmenreneszansz.wikia.com	4	89929	lang-subdomain	fan wiki, human
+keep	hu.witcher.wikia.com	58	82983	lang-subdomain	fan wiki, human
+keep	hu.alienspredatoraliens-versus-predator.wikia.com	21	81553	lang-subdomain	fan wiki, human
+keep	hu.wiktionary.org	121	79962	lang-subdomain	Wikimedia, human
+keep	hu.questforazrael.wikia.com	4	78182	lang-subdomain	fan wiki, human
+keep	hu.m.wikiquote.org	54	75001	lang-subdomain	Wikimedia, human
+keep	hu.omagyar.wikia.com	33	69813	lang-subdomain	fan wiki, human
+keep	hu.scoobydoo.wikia.com	23	61012	lang-subdomain	fan wiki, human
+keep	hu.borderlands.wikia.com	19	60432	lang-subdomain	fan wiki, human
+keep	hu.kutya.wikia.com	70	47523	lang-subdomain	fan wiki, human
+keep	hu.narnia.wikia.com	39	45261	lang-subdomain	fan wiki, human
+keep	hu.shadowhunters.wikia.com	28	40890	lang-subdomain	fan wiki, human
+keep	hu.lego.wikia.com	26	39313	lang-subdomain	fan wiki, human
+keep	hu.stargate.wikia.com	39	35102	lang-subdomain	fan wiki, human
+keep	hu.occupy.wikia.com	7	32378	lang-subdomain	fan wiki, human
+keep	hu.lovagvar.wikia.com	16	30177	lang-subdomain	fan wiki, human
+keep	hu.transformers.wikia.com	26	20882	lang-subdomain	fan wiki, human
+keep	hu.scootertechno.wikia.com	9	20159	lang-subdomain	fan wiki, human
+keep	hu.ikariam.wikia.com	9	19419	lang-subdomain	fan wiki, human
+keep	hu.bleach.wikia.com	8	18277	lang-subdomain	fan wiki, human
+keep	hu.elderscrolls.wikia.com	15	18264	lang-subdomain	fan wiki, human
+keep	hu.grimm.wikia.com	5	18168	lang-subdomain	fan wiki, human
+keep	hu.sailormoon.wikia.com	21	16135	lang-subdomain	fan wiki, human
+keep	hu.warframe.wikia.com	14	15409	lang-subdomain	fan wiki, human
+keep	hu.transformice.wikia.com	5	15381	lang-subdomain	fan wiki, human
+keep	hu.sulipython.wikia.com	12	14656	lang-subdomain	fan wiki, human
+keep	hu.earthvision.wikia.com	2	14301	lang-subdomain	fan wiki, human
+keep	hu.narutohun.wikia.com	8	14198	lang-subdomain	fan wiki, human
+keep	hu.bleachszerpjatek.wikia.com	7	13397	lang-subdomain	fan wiki, human
+keep	hu.allatvilag.wikia.com	11	13330	lang-subdomain	fan wiki, human
+keep	hu.drogtilalom.wikia.com	10	12390	lang-subdomain	fan wiki, human
+keep	hu.net.wikia.com	10	12291	lang-subdomain	fan wiki, human
+keep	hu.tol.wikia.com	1	11349	lang-subdomain	fan wiki, human
+keep	hu.ghalla.wikia.com	15	11267	lang-subdomain	fan wiki, human
+keep	hu.matek.wikia.com	3	11089	lang-subdomain	fan wiki, human
+keep	hu.clubpenguin.wikia.com	3	11053	lang-subdomain	fan wiki, human
+keep	hu.noiryorkcity.wikia.com	7	10894	lang-subdomain	fan wiki, human
+keep	hu.dc.wikia.com	7	10378	lang-subdomain	fan wiki, human
+keep	hu.shadowrun.wikia.com	8	10349	lang-subdomain	fan wiki, human
+keep	hu.worms4mayhem.wikia.com	17	10030	lang-subdomain	fan wiki, human
+keep	hu.justvidman.wikia.com	14	8614	lang-subdomain	fan wiki, human
+keep	hu.winx.wikia.com	5	8439	lang-subdomain	fan wiki, human
+keep	hu.clashofclans.wikia.com	5	8220	lang-subdomain	fan wiki, human
+keep	hu.larp.wikia.com	1	7518	lang-subdomain	fan wiki, human
+keep	hu.residentevil.wikia.com	3	7212	lang-subdomain	fan wiki, human
+keep	hu.watchdogs.wikia.com	5	7046	lang-subdomain	fan wiki, human
+keep	hu.galactica.wikia.com	4	4976	lang-subdomain	fan wiki, human
+keep	hu.halo.wikia.com	3	4516	lang-subdomain	fan wiki, human
+keep	hu.heroesofmightandmagic.wikia.com	4	4311	lang-subdomain	fan wiki, human
+keep	hu.gameofthrones.wikia.com	1	3797	lang-subdomain	fan wiki, human
+keep	hu.inuyasha.wikia.com	2	3671	lang-subdomain	fan wiki, human
+keep	hu.e-sim.wikia.com	4	3650	lang-subdomain	fan wiki, human
+keep	hu.macska.wikia.com	1	3478	lang-subdomain	fan wiki, human
+keep	hu.overwatch.wikia.com	1	3353	lang-subdomain	fan wiki, human
+keep	hu.wolfenstein.wikia.com	2	2872	lang-subdomain	fan wiki, human
+keep	hu.oktat.wikia.com	6	2768	lang-subdomain	fan wiki, human
+keep	hu.bozot.wikia.com	3	2686	lang-subdomain	fan wiki, human
+keep	hu.stellaris.wikia.com	1	2589	lang-subdomain	fan wiki, human
+keep	hu.diablo.wikia.com	2	2105	lang-subdomain	fan wiki, human
+keep	hu.esztergom.wikia.com	4	1949	lang-subdomain	fan wiki, human
+keep	hu.susuasarkany.wikia.com	1	1704	lang-subdomain	fan wiki, human
+keep	hu.leagueoflegends.wikia.com	3	1526	lang-subdomain	fan wiki, human
+keep	hu.gallowmere.wikia.com	1	1506	lang-subdomain	fan wiki, human
+keep	hu.spongyabob.wikia.com	1	1443	lang-subdomain	fan wiki, human
+keep	hu.souleater.wikia.com	3	1403	lang-subdomain	fan wiki, human
+keep	hu.bandicoot.wikia.com	3	1340	lang-subdomain	fan wiki, human
+keep	hu.shinmegamitensei.wikia.com	3	1237	lang-subdomain	fan wiki, human
+keep	hu.csabitasboljeles.wikia.com	1	1022	lang-subdomain	fan wiki, human
+keep	hu.olimpia.wikia.com	1	937	lang-subdomain	fan wiki, human
+keep	hu.eldarya.wikia.com	1	882	lang-subdomain	fan wiki, human
+keep	hu.walkingdead.wikia.com	2	805	lang-subdomain	fan wiki, human
+keep	hu.winx-club.wikia.com	2	682	lang-subdomain	fan wiki, human
+keep	hu.diepio.wikia.com	1	618	lang-subdomain	fan wiki, human
+keep	hu.onepiece.wikia.com	1	599	lang-subdomain	fan wiki, human
+keep	hu.inazuma-eleven.wikia.com	1	546	lang-subdomain	fan wiki, human
+keep	hu.southpark.wikia.com	1	504	lang-subdomain	fan wiki, human
+keep	hu.pokemon.wikia.com	1	501	lang-subdomain	fan wiki, human
+keep	hu.vukipedia.wikia.com	1	494	lang-subdomain	fan wiki, human
+keep	hu.community.wikia.com	1	417	lang-subdomain	fan wiki, human
+keep	hu.kutyafajtk.wikia.com	1	371	lang-subdomain	fan wiki, human

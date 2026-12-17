@@ -91,3 +91,13 @@ def test_edited_sources_skip_web_rules():
     assert r.text is not None and r.counts["swear_hits"] == 10
     estonian = "Az Emajõgi a Võrts-tóból ered. " + LONG
     assert clean_text(estonian, rules(), web=False).text.startswith("Az Emajõgi a Võrts")
+
+
+def test_json_lines_removed():
+    blob = '[{"available":true,"c_guid":"1b88","c_author":"MTI","category":"itthon","description":"x"}]'
+    pairs = 'var cfg = {"a": 1, "b": "x", "c": true, "d": null, "e": [1]};'
+    r = clean_text(blob + "\n" + LONG + "\n" + pairs, rules())
+    assert r.text == LONG.strip() and r.counts["json_lines"] == 2
+    # prose with a quotation and a colon stays
+    prose = 'Azt mondta: "ez jó", és "az is": igen. ' + LONG
+    assert clean_text(prose, rules()).counts["json_lines"] == 0

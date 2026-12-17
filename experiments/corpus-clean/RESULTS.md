@@ -25,6 +25,8 @@ Decided with the developer on 2026-12-17.
 3. **Boilerplate lines:** lines whose normalised form is on a reviewed list,
    `corpus/lists/boilerplate-lines.tsv`, are removed. The list starts from the lines repeated most
    often across documents and hosts in a sample of FineWeb2-HQ, each marked keep or drop by hand.
+   *Added in 4.4 (below):* lines of script data are removed too: a line that opens a JSON object or
+   array, or holds at least five `"key": value` pairs (hvg.hu's recommendation boxes).
 4. **Personal data:** e-mail addresses become `email@example.com`, as FineWeb already does;
    Hungarian phone numbers (with *+36*, *0036* or *06*) become `06 XX XXX XXXX`, which reads like a
    number but cannot be dialled. Numbers without a country or trunk prefix are left alone, since
@@ -222,3 +224,27 @@ Wikipedia copies in FineWeb2-HQ (126,463 edit links point to many thousands of t
 **Conclusion:** step 4.3 is done. The cleaned v1 sources go on to quality selection (4.4). The three
 tuning outputs under `~/data/hubor/work/clean/2026-12-17-*` (2.6 GB) were deleted; their counts
 and review samples are kept.
+
+## JSON lines, found in step 4.4 (2026-12-17)
+
+Measuring the cleaned FineWeb2-HQ for step 4.4 showed hvg.hu's median document at 13,320 characters
+against a usual article of about 1,500: every hvg.hu page opens with a line of JSON, the data of a
+recommendation box (`[{"available":true,"c_guid":…,"description":…}]`). Lines that open a JSON object
+or array or hold at least five `"key": value` pairs: 85,924 lines in 85,703 documents, 767M characters
+(4.0% of FineWeb2-HQ), 746M of them on hvg.hu, then mno.hu (13M) and privatbankar.hu (7M). Rule 3
+now removes them.
+
+Expectations for the rerun: FineWeb2-HQ loses 3.5 to 4.5% of its characters more than run 130058;
+a few hundred more documents fall under 200 characters; Wikipedia and ParlaMint unchanged, or within
+a handful of lines.
+
+### Rerun 2026-12-17-133039 (now `~/data/hubor/work/clean/v1/`)
+
+| Expectation | Result |
+|---|---|
+| FineWeb2-HQ loses 3.5 to 4.5% more characters | 4.02% ✓: 85,925 JSON lines, 767,363,422 characters; 18,274,237,055 characters kept |
+| A few hundred more documents under 200 characters | 4 ✗: the hvg.hu articles are long enough without their JSON line; 11 documents fewer in all (4,517,834 kept) |
+| Wikipedia and ParlaMint unchanged | identical ✓ |
+
+The output of run 130058 was moved to `~/data/hubor/work/clean/2026-12-17-130058/` and is no longer
+needed.

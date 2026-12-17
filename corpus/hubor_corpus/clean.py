@@ -102,7 +102,7 @@ class Collector:
         s["old_spelling"] += r.flags["old_spelling"]
         if r.flags["news_alignment"]:
             s[f"news_{r.flags['news_alignment']}"] += 1
-        if r.counts["boilerplate_lines"] or r.counts["wiki_edit_links"] or r.counts["emails_masked"] or r.counts["phones_masked"] or r.flags["encoding_repaired"]:
+        if r.counts["boilerplate_lines"] or r.counts["json_lines"] or r.counts["wiki_edit_links"] or r.counts["emails_masked"] or r.counts["phones_masked"] or r.flags["encoding_repaired"]:
             s["docs_changed"] += 1
             self.changed.append((k, doc["id"], doc.get("url"), raw_text[:EXCERPT], r.text[:EXCERPT]))
         self.rows.append({
@@ -297,6 +297,8 @@ def summary(run_info: dict, stats: dict) -> str:
                       f"{s.get('dropped_chars_' + reason, 0):,} ({pct(s.get('dropped_chars_' + reason, 0), cin)}) |")
         md.append(f"| Boilerplate lines removed | {s.get('boilerplate_lines', 0):,} lines | "
                   f"{s.get('boilerplate_chars', 0):,} ({pct(s.get('boilerplate_chars', 0), cin)}) |")
+        md.append(f"| JSON lines removed | {s.get('json_lines', 0):,} lines | "
+                  f"{s.get('json_chars', 0):,} ({pct(s.get('json_chars', 0), cin)}) |")
         md += ["", "| Count | Value |", "|---|---|"]
         for key in ("encoding_repaired", "wiki_edit_links", "emails_masked", "phones_masked", "swear_hits", "docs_changed",
                     "old_spelling"):

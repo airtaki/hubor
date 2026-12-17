@@ -1,0 +1,35 @@
+{
+  "files": 4562,
+  "docs": 4517834,
+  "chars": 18274237055,
+  "by_reason": {
+    "host-drop": {
+      "docs": 2150,
+      "chars": 6321240
+    },
+    "kept": {
+      "docs": 3924389,
+      "chars": 12526849284
+    },
+    "mt": {
+      "docs": 177144,
+      "chars": 3597714308
+    },
+    "mt-suspect": {
+      "docs": 339982,
+      "chars": 1778384975
+    },
+    "old-spelling": {
+      "docs": 7575,
+      "chars": 47678009
+    },
+    "spelling": {
+      "docs": 16734,
+      "chars": 108919111
+    },
+    "wiki-copy": {
+      "docs": 49860,
+      "chars": 208370128
+    }
+  }
+}

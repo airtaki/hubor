@@ -1,7 +1,7 @@
 """Text rules of the cleaning step (phase 4.3 of PLAN.md).
 
 Every source goes through `clean_text` in the same order: Unicode, mojibake check, encoding repair,
-boilerplate lines, personal data, swearing density, flags and length. The rules and their reasons are
+boilerplate and JSON lines, personal data, swearing density, flags and length. The rules and their reasons are
 in experiments/corpus-clean/RESULTS.md.
 """
 
@@ -29,6 +29,10 @@ CZ_WORD_RE = re.compile(r"\b\w*cz\w*\b", re.IGNORECASE)
 EMAIL_RE = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 EMAIL_PLACEHOLDER = "email@example.com"
 # Edit links left on headings of Wikipedia pages copied to the web: "Története[szerkesztés]".
+# Data left in the page text by scripts, such as hvg.hu's recommendation boxes: a line that opens a
+# JSON object or array, or holds at least five "key": value pairs.
+JSON_PAIR_RE = re.compile(r'"\s*:\s*["\[{0-9tfn-]')
+JSON_MIN_PAIRS = 5
 WIKI_EDIT_RE = re.compile(r"\s*\[\s*szerkesztés(?:\s*\|\s*forrásszöveg szerkesztése)?\s*\]\s*$", re.MULTILINE)
 # Hungarian numbers with an international or trunk prefix: +36 / 0036 / 06, an area code (1 for
 # Budapest, two digits elsewhere and for mobiles), then six or seven digits in groups.
@@ -84,6 +88,10 @@ def repair_latin1(text: str) -> tuple[str, bool]:
     if bad and bad > len(DOUBLE_ACUTE_RE.findall(text)):
         return text.translate(LATIN1_REPAIR), True
     return text, False
+
+
+def is_json_line(line: str) -> bool:
+    return line.startswith(('[{"', '{"')) or len(JSON_PAIR_RE.findall(line)) >= JSON_MIN_PAIRS
 
 
 def line_key(line: str) -> str:
@@ -228,16 +236,19 @@ def clean_text(text: str, rules: Rules, url: str | None = None, web: bool = True
     text, edits = WIKI_EDIT_RE.subn("", text)
     c["wiki_edit_links"] += edits
 
-    if rules.boilerplate:
-        kept = []
-        for line in text.split("\n"):
-            if line and line_key(line) in rules.boilerplate:
-                c["boilerplate_lines"] += 1
-                c["boilerplate_chars"] += len(line) + 1
-                r.removed_lines.append(line)
-            else:
-                kept.append(line)
-        text = normalize_unicode("\n".join(kept)) if c["boilerplate_lines"] else text
+    kept = []
+    for line in text.split("\n"):
+        if line and is_json_line(line):
+            c["json_lines"] += 1
+            c["json_chars"] += len(line) + 1
+        elif line and line_key(line) in rules.boilerplate:
+            c["boilerplate_lines"] += 1
+            c["boilerplate_chars"] += len(line) + 1
+            r.removed_lines.append(line)
+        else:
+            kept.append(line)
+    if c["boilerplate_lines"] or c["json_lines"]:
+        text = normalize_unicode("\n".join(kept))
 
     text, emails, phones = mask_personal(text)
     c["emails_masked"] += emails

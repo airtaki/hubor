@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-17-143831",
+  "label": "4.4 selection v1: reviewed host list, spelling under 60%, old spelling",
+  "startedAt": "2026-12-17T14:38:31",
+  "finishedAt": "2026-12-17T14:38:38",
+  "input": "/Users/taki/data/hubor/work/clean/v1",
+  "measurement": "2026-12-17-134258",
+  "output": "/Users/taki/data/hubor/work/quality/v1/fineweb2_hq",
+  "workDir": "/Users/taki/data/hubor/work/quality/2026-12-17-143831",
+  "files": 4562,
+  "timingsSeconds": {
+    "select": 6.7
+  },
+  "settings": {
+    "min_acceptance": 0.6,
+    "min_judged": 20,
+    "blind_per_stratum": 20
+  },
+  "hostList": {
+    "path": "corpus/lists/hosts.tsv",
+    "sha256": "f148a2c52753416760d8f69cc509980f0ecf6aeb4cff02fe15be2a987ae6e316",
+    "hosts": 314,
+    "not_suspect": []
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "0670d8ff9f6b4157af2e6fcc2e97cd56d702b4da",
+    "dirty": true
+  }
+}

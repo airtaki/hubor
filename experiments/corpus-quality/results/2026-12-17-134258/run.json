@@ -1,0 +1,88 @@
+{
+  "id": "2026-12-17-134258",
+  "label": "Full measurement of the cleaned FineWeb2-HQ (clean run 2026-12-17-133039)",
+  "startedAt": "2026-12-17T13:42:58",
+  "finishedAt": "2026-12-17T13:49:34",
+  "input": "/Users/taki/data/hubor/work/clean/v1",
+  "files": 4562,
+  "workDir": "/Users/taki/data/hubor/work/quality/2026-12-17-134258",
+  "timingsSeconds": {
+    "vocabulary": 101.0,
+    "hunspell": 231.9,
+    "scores": 59.6
+  },
+  "settings": {
+    "suspect_min_docs": 20,
+    "suspect_slug_share": 0.3,
+    "min_judged": 20,
+    "en_words": [
+      "about",
+      "an",
+      "and",
+      "are",
+      "benefits",
+      "best",
+      "can",
+      "do",
+      "does",
+      "for",
+      "from",
+      "guide",
+      "how",
+      "in",
+      "is",
+      "of",
+      "on",
+      "the",
+      "tips",
+      "to",
+      "top",
+      "vs",
+      "ways",
+      "what",
+      "when",
+      "why",
+      "with",
+      "you",
+      "your"
+    ],
+    "ru_words": [
+      "bolit",
+      "chem",
+      "chto",
+      "dlja",
+      "dlya",
+      "ili",
+      "kak",
+      "kogda",
+      "lechenie",
+      "luchshie",
+      "mozhno",
+      "nado",
+      "ot",
+      "pochemu",
+      "posle",
+      "pri",
+      "prichiny",
+      "simptomy",
+      "skolko",
+      "vo",
+      "vred",
+      "vremya"
+    ]
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1",
+    "hunspell": "@(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)"
+  },
+  "hunspellDictionary": {
+    "aff": "f3a2748dd535cfde2142ab17d0f7f8e4787b03fb25a60829c69ac8d493db4802",
+    "dic": "97293d670ad4a3b8e7eebef7e25c6e8e939b914c64b6b4672b2bf416b768f990"
+  },
+  "git": {
+    "commit": "0670d8ff9f6b4157af2e6fcc2e97cd56d702b4da",
+    "dirty": true
+  }
+}

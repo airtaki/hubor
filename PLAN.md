@@ -129,8 +129,10 @@ long before HUBOR exists.
   3. **Cleaning:** Unicode NFC, encoding repair, line filters for menus and cookie banners, marking old
      spelling, masking e-mail addresses and phone numbers, a filter on swearing density. Code in
      `corpus/hubor_corpus/`; rules, tuning runs and results in `experiments/corpus-clean/RESULTS.md`.
-  4. **Quality selection:** FineWeb2-HQ scores, HPLT quality scores and register labels, and our own
-     Hunspell threshold.
+  4. **Quality selection:** for v1, machine-translated hosts dropped by a reviewed host list and a
+     suspect rule, a Hunspell threshold against foreign-language pages, and the old-spelling flag;
+     the FineWeb2-HQ score is kept for weighting. HPLT scores and register labels, and a quality
+     classifier for fluent junk, are for v2. Results in `experiments/corpus-quality/RESULTS.md`.
   5. **Deduplication across sources** (MinHash and exact matches), including Wikipedia copies on the
      web, and decontamination against the dialogues, the character test and the held-out sets.
   6. **Political balance:** decided from the survey's numbers, either a quota per side or leaving daily
