@@ -84,14 +84,60 @@ long before HUBOR exists.
 ### 4. Pretraining corpus
 
 - **Goal:** enough clean, licensed Hungarian text for the chosen budget.
-- **Steps:** pick sources and check each licence (public web corpora's Hungarian part, Wikipedia,
-  public-domain literature, others); download; identify the language; filter quality; remove
-  duplicates; keep political news sources balanced or leave daily political news out; decide what to
-  do with swearing; hold out validation and test sets.
 - **Out:** a versioned corpus with a record of every source, its licence and size, and every filter
   step.
 - **Done when:** the corpus reaches the token budget from phase 3 and its record is complete.
 - **Note:** this is likely the largest phase.
+- **Two versions.** The budget from phase 3 asks for two corpora, built the same way:
+  - **v1**, about 3 to 8B tokens, from the best-scored web text, Wikipedia and ParlaMint. It feeds the
+    tokenizer (phase 5) and the 125M pilot, so the whole road can be tried early.
+  - **v2**, at least 14B distinct tokens if the 702M model is to be trained on new text, from the
+    larger web sources with our own selection. If v2 stays well below that, the next size is 336M.
+  Tokens are counted with our own tokenizer, which comes after v1. Until then sizes are recorded in
+  words and characters; about 1.6 to 1.8 tokens per Hungarian word is a guess to be measured.
+- **Sources** (checked 2026-12-17). The web corpora are all built from Common Crawl, so they overlap
+  heavily and their sizes do not add up.
+
+  | Source | Hungarian part | Licence | Notes |
+  |---|---|---|---|
+  | FineWeb-2 `hun_Latn` | 30.9B words, 49.9M documents, 92 GB download | ODC-By | Common Crawl 2013–2024, deduplicated globally per language |
+  | FineWeb2-HQ `hun_Latn` | 4.5M documents, the top 10% of FineWeb-2 | ODC-By | most of its 84 GB are XLM-RoBERTa embeddings, not text |
+  | HPLT 3.0 `hun_Latn` | 75M documents, 102B tokens (Gemma 3 tokenizer), 135 GB | CC0 | Common Crawl and Internet Archive; quality score and web-register labels per document, including machine translation |
+  | FinePDFs `hun_Latn` | 3.1M documents, 37B tokens, 35 GB | ODC-By | text from PDFs, much of it legal and educational |
+  | Hungarian Wikipedia | 1.26 GB compressed dump (2026-12-01) | CC BY-SA 4.0 | dense, well-spelled text; weighted 2 to 3 times |
+  | ParlaMint-HU | about 30M tokens | CC BY 4.0 | parliamentary speech: close to spoken language, but political |
+  | HunSum-1 | 1.14M news articles | CC BY-NC-SA | left out of v1 for political balance |
+  | Webcorpus 2.0 (BME) | about 9B words | Common Crawl terms | built from Common Crawl around 2019; mostly overlaps FineWeb-2 and HPLT |
+
+- **Licence of web text.** ODC-By and CC0 cover the packaging of the web corpora; the text itself
+  belongs to its authors. Using it rests on the EU text and data mining exception (DSM Directive
+  Article 4, Hungarian Copyright Act 35/A §), which allows mining unless the rights holder opted out in
+  a machine-readable way; Common Crawl honours `robots.txt`. To be decided and recorded in
+  `sources/notes.md` before v1, together with whether the weights may ever be published.
+- **Output of other models stays out**, as the ground rules say: FinePDFs only from its Docling branch
+  (text extracted directly), not from its RolmOCR branch (read by a vision language model); HPLT
+  documents labelled as machine translation are dropped. Quality scores from other models may be used
+  to select text, since none of their output becomes training data.
+- **Steps.** Each starts after approval; each measurement is an experiment with its expectations
+  written first.
+  1. **Source record:** `corpus/SOURCES.md` with URL, pinned revision (Hugging Face commit), licence,
+     download date and size for every source. The data itself lives outside the repo, under
+     `~/data/hubor/` (`raw/`, `work/`, `corpus/`).
+  2. **Survey on samples:** a shard or two of each source. Measure words and characters, encoding
+     errors (*õ* and *û* for *ő* and *ű*), the share of words Hunspell knows, mixed languages,
+     boilerplate, swearing, and the share of news sites by political leaning.
+  3. **Cleaning:** Unicode NFC, encoding repair, line filters for menus and cookie banners, marking old
+     spelling, masking e-mail addresses and phone numbers, a filter on swearing density.
+  4. **Quality selection:** FineWeb2-HQ scores, HPLT quality scores and register labels, and our own
+     Hunspell threshold.
+  5. **Deduplication across sources** (MinHash and exact matches), including Wikipedia copies on the
+     web, and decontamination against the dialogues, the character test and the held-out sets.
+  6. **Political balance:** decided from the survey's numbers, either a quota per side or leaving daily
+     political news out.
+  7. **Held-out sets:** validation and test per source, chosen by a hash of the document id, plus one
+     fixed text for comparing bits per character.
+  8. **Mix and version:** source weights, sharded Parquet files and a `MANIFEST.json` with every count
+     and filter setting. This is `corpus-v1`; v2 follows the same road with the larger sources.
 
 ### 5. Tokenizer
 
@@ -160,6 +206,9 @@ long before HUBOR exists.
 
 - 336M or 702M after the 125M pilot (phases 4 and 8).
 - Which sources make up the corpus, and how large it can get (phase 4).
+- Whether the web text's licence situation is accepted, and whether the weights may be published
+  (phase 4).
+- How political news is balanced: a quota per side, or daily political news left out (phase 4).
 - The tool-call format and the chat template's exact tokens (phases 5, 6, 9).
 - How Hubi recognises its developer without that being easy to fake (phase 6).
 - How large the share of generated variants may be against hand-written dialogues.
