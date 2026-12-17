@@ -135,7 +135,9 @@ long before HUBOR exists.
   6. **Political balance:** decided from the survey's numbers, either a quota per side or leaving daily
      political news out.
   7. **Held-out sets:** validation and test per source, chosen by a hash of the document id, plus one
-     fixed text for comparing bits per character.
+     fixed text for comparing bits per character. For the comparison with other models (phase 10)
+     also a fresh text that no web crawl can hold, since the large models may have read our held-out
+     web documents.
   8. **Mix and version:** source weights, sharded Parquet files and a `MANIFEST.json` with every count
      and filter setting. This is `corpus-v1`; v2 follows the same road with the larger sources.
 
@@ -192,7 +194,8 @@ long before HUBOR exists.
   estimated finish time from the average speed so far, and the latest training and validation loss. It
   appends this as one line to a progress log next to the checkpoints, so a short command can show it at
   any time, also after a restart. Live, step-by-step display is not needed.
-- **Done when:** the full run is finished and recorded, with its loss curve and evaluation.
+- **Done when:** the full run is finished and recorded, with its loss curve and evaluation, and the
+  first part of phase 10 is measured on the base model.
 
 ### 9. Fine-tuning on dialogues
 
@@ -201,6 +204,40 @@ long before HUBOR exists.
   settings with the character test from phase 2.
 - **Done when:** the character test passes at an agreed level, and the model is exported to Ollama as in
   phase 7 and used by the agent.
+
+### 10. Comparison with large models
+
+- **Goal:** find out, by measurement rather than impression, whether a small model trained only on
+  Hungarian speaks better Hungarian than large multilingual models (27–31B, such as the Gemma and Qwen
+  models used in phases 1 and 2). The question is about language alone: grammar, natural phrasing and
+  register, not world knowledge, which the agent can look up.
+- **Two hypotheses, written down on 2026-12-17 before any measurement:**
+  - The developer's: HUBOR's Hungarian will be better, because all its capacity and its tokenizer
+    serve Hungarian, and it never sees English or machine-translated text.
+  - Claude's: the large models will be better overall, since much of a model's capacity is shared
+    across languages and they have likely read more Hungarian than HUBOR's whole corpus; HUBOR may
+    still win on short everyday replies, on sounding natural rather than translated, and on keeping
+    Hubi's voice.
+- **Part 1, bits per character** (after phase 8, on base models): HUBOR and the base (not
+  instruction-tuned) versions of the large models, on the same texts, with token log-probabilities
+  from mlx-lm or another runtime that returns them. Bits per character do not depend on the tokenizer,
+  so the comparison is fair across vocabularies. Texts: the fresh text from phase 4 step 7, which no
+  model can have seen, and our held-out sets, read with the caveat that the large models may have
+  seen them. Also measured on the 125M pilot, to see the trend with size. Claude expects the large
+  models to have the lower bits per character.
+- **Part 2, blind reading of answers** (after phase 9): 40 to 50 short, everyday questions written by
+  the developer, none taken from the dialogues or the character test. HUBOR-Hubi and the instruct
+  versions of the large models answer each one; the large models get Hubi's character description as
+  their system prompt, so all three try to sound like Hubi and the voice does not give the model away.
+  Answers are capped at a similar length and shuffled. The developer scores each answer blind, before
+  the key is opened, on:
+  - **grammar:** the number of errors (agreement, suffixes, word order, spelling);
+  - **naturalness:** 1 to 5, from translated-sounding to how a Hungarian speaker would say it;
+  - **content:** right, partly right or wrong, kept apart so that knowledge does not colour the
+    language scores.
+  Claude may score them too, as a second reader to compare against.
+- **Done when:** both parts are run, recorded in an experiment's `RESULTS.md`, and the conclusion
+  says which hypothesis held, and where.
 
 ## Open questions
 
