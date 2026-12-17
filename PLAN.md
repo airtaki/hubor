@@ -67,6 +67,19 @@ long before HUBOR exists.
 - **Out:** a table of size → tokens per second → days for a given number of tokens. With the rule of
   thumb of about 20 training tokens per parameter, this fixes the model size and the corpus size.
 - **Done when:** model size, context length and training token budget are decided and recorded.
+- **Status:** measured (`experiments/compute-budget/RESULTS.md`). With float32 master weights and
+  warmup, as the real trainer will run:
+
+  | Size | Tokens/s | 20 tokens per parameter | Days for it | Tokens in 14 days |
+  |---|---|---|---|---|
+  | 125M | about 43,000 | 2.5B | 0.7 | about 52B |
+  | 336M | 16,300 (measured over an hour) | 6.7B | 4.8 | 19.7B |
+  | 702M | about 9,900 | 14.0B | 16.4 | 12.0B |
+  | 1.2B | about 6,150 | 24.3B | 45.7 | 7.4B |
+
+  Rows other than 336M are the benchmark speeds less the 4.5% that float32 master weights cost.
+  Memory is not the limit (the 1.2B model would need under 30 GB); time and the corpus are. The size is
+  chosen step by step, as phase 8 describes.
 
 ### 4. Pretraining corpus
 
@@ -111,8 +124,23 @@ long before HUBOR exists.
 ### 8. Pretraining
 
 - **Goal:** the base HUBOR model.
-- **How:** a short run first to check learning rate, batch size and noise across seeds; then the full
-  run with checkpoints, resumable after a stop. Evaluate on the held-out sets in bits per character.
+- **Training setup** (measured in phase 3): bfloat16 forward and backward pass on a copy of float32
+  master weights; AdamW with linear learning-rate warmup; context 1024 (2048 costs 14% speed); 4,096
+  tokens per step, with gradient accumulation for a larger effective batch.
+- **Sizes, step by step:**
+  1. **125M pilot.** Trains on its compute-optimal 2.5B tokens in under a day. It goes through the
+     whole road: pretraining, a first fine-tuning on the dialogues, the character test, export to
+     Ollama. It shows whether the corpus, tokenizer, trainer and export work, and what a small HUBOR
+     can already do.
+  2. **Then 336M or 702M**, decided from the pilot and from the corpus. 336M reaches its
+     compute-optimal budget in about five days and can be trained well past it in two weeks. 702M
+     needs about 14B tokens and 16 days: it is the choice only if the pilot is healthy and the corpus
+     holds about 14B tokens of distinct text, since repeating a small corpus many times helps a large
+     model less.
+  3. **1.2B is set aside:** about 46 days for its budget.
+- **How:** for each size, a short run first to check learning rate, batch size and noise across seeds;
+  then the full run with checkpoints, resumable after a stop. Evaluate on the held-out sets in bits per
+  character.
 - **Progress:** the full run is expected to take at least two weeks, so at every checkpoint the trainer
   records where it stands: tokens seen out of the budget (as a percentage), steps, elapsed time, an
   estimated finish time from the average speed so far, and the latest training and validation loss. It
@@ -130,7 +158,7 @@ long before HUBOR exists.
 
 ## Open questions
 
-- Model size, context length and token budget (phase 3).
+- 336M or 702M after the 125M pilot (phases 4 and 8).
 - Which sources make up the corpus, and how large it can get (phase 4).
 - The tool-call format and the chat template's exact tokens (phases 5, 6, 9).
 - How Hubi recognises its developer without that being easy to fake (phase 6).
