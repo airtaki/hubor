@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-17-105445",
+  "label": "Fixed measures: swearing patterns with explicit endings, Hunspell on lower-case words without hyphenated suffixes and with abbreviations, Wikipedia tables dropped; otherwise as 2026-12-17-103247",
+  "startedAt": "2026-12-17T10:54:45",
+  "finishedAt": "2026-12-17T11:00:26",
+  "args": {
+    "raw": "/Users/taki/data/hubor/raw",
+    "work": "/Users/taki/data/hubor/work/corpus-survey",
+    "hunspell": "/Users/taki/data/hubor/tools/hunspell/hu_HU",
+    "sample": "20000",
+    "blind": "20",
+    "blind_mt": "10",
+    "limit": "None",
+    "seed": "20261217",
+    "workers": "18",
+    "label": "Fixed measures: swearing patterns with explicit endings, Hunspell on lower-case words without hyphenated suffixes and with abbreviations, Wikipedia tables dropped; otherwise as 2026-12-17-103247",
+    "out": "/Users/taki/dev/hubor/experiments/corpus-survey/results"
+  },
+  "workDir": "/Users/taki/data/hubor/work/corpus-survey/2026-12-17-105445",
+  "git": {
+    "commit": "009f6dcb0405c1418eafe4837e44b57802a1d87c",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1",
+    "zstandard": "0.26.0",
+    "mwparserfromhell": "0.7.3",
+    "tokenizers": "0.23.3",
+    "hunspell": "@(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)"
+  },
+  "hunspellDictionary": {
+    "aff": "f3a2748dd535cfde2142ab17d0f7f8e4787b03fb25a60829c69ac8d493db4802",
+    "dic": "97293d670ad4a3b8e7eebef7e25c6e8e939b914c64b6b4672b2bf416b768f990"
+  },
+  "lists": {
+    "profanity.tsv": "3f432a1e41ef29a50e400f6392c3650d2e8cee229b9192e1d55584acd49be0d9",
+    "news-domains.tsv": "8ad72c4814a79b685a940d3adf218ea72b8dd211b980b56e05acd5a1373e92d4"
+  },
+  "sourceFiles": {
+    "fineweb2": {
+      "path": "/Users/taki/data/hubor/raw/fineweb-2/data/hun_Latn/train/000_00000.parquet",
+      "bytes": 4841451108
+    },
+    "fineweb2_hq": {
+      "path": "/Users/taki/data/hubor/raw/fineweb2-hq/hun_Latn/000_00000.parquet",
+      "bytes": 1206343541
+    },
+    "hplt3_bin10": {
+      "path": "/Users/taki/data/hubor/raw/hplt3/hun_Latn-10_1.jsonl.zst",
+      "bytes": 730648583
+    },
+    "wikipedia": {
+      "path": "/Users/taki/data/hubor/raw/wikipedia/huwiki-latest-pages-articles.xml.bz2",
+      "bytes": 1263635840
+    }
+  },
+  "settings": {
+    "repeatedMinDocs": 5,
+    "lowAcceptance": 0.5,
+    "lowAcceptanceLineWords": 5,
+    "bpeVocab": 32000,
+    "bpeTrainCharsPerDoc": 5000,
+    "blindExcerpt": 1500
+  },
+  "timingsSeconds": {
+    "fineweb2": 116.4,
+    "fineweb2_hq": 6.4,
+    "hplt3_bin10": 27.5,
+    "wikipedia": 111.7,
+    "hunspell": 41.8,
+    "bpe": 20.9
+  },
+  "blindDocuments": 90
+}

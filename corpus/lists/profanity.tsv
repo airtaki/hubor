@@ -7,31 +7,32 @@
 #   mild    rude but common words; measured only, not filtered
 #
 # Patterns start at a word boundary and list prefixes and endings explicitly where a common innocent
-# word shares the stem: baszk (Basque), basszus (bass), szarvas, szarka, kúra, foszfor, fosszilis.
+# word or name shares the stem: baszk (Basque), basszus (bass), szarvas, szarka, kúra, foszfor,
+# fosszilis, and the names and compounds found in the Wikipedia dump (corpus survey, 2026-12-17).
 # The note says which innocent words a pattern must not match.
 #
 # tier	pattern	note
-strong	\b(?:ki|el|meg|le|fel|föl|szét|össze|be|rá|át|agyon)?basz(?!k)\w*	baszik, kibaszott, elbaszta; not baszk
-strong	\b(?:ki|el|meg|le|fel|föl|szét|össze|be|rá|át|agyon)?bassz(?!us)\w*	bassza meg, basszátok; not basszus
+strong	\b(?:ki|el|meg|le|fel|föl|szét|össze|be|rá|át|agyon)?basz(?:ik|ok|om|ol|od|unk|tok|nak|ni|hat\w*|n[aáeé]\w*|[aá]s\w*|ott\w*|t(?:am|ál|a|unk|atok|ak|ák|ad|uk|átok|at\w*)|ód\w*|ó|ós\w*|kod\w*|d|dmeg|meg)\b	baszik, kibaszott, elbaszta, baszás; endings listed, so not baszk, Baszra, Baszileiosz, Rábaszentandrás
+strong	\b(?:ki|el|meg|le|fel|föl|szét|össze|be|rá|át|agyon)?bassz(?:a|ák|ad|ál|on|uk|átok|anak|ameg)\b	bassza meg, basszátok; not basszus, basszista, basszbariton
 strong	\bba(?:zd|zdmeg|zmeg|meg)\b	bazd meg, bazmeg, bameg; not BAZ (the county)
-strong	\bkurv\w*	kurva, kurvára, kurvaanyád
-strong	\bfasz\w*	fasz, faszság, faszfej, fasza
+strong	\bkurv[aá]\w*	kurva, kurvára, kurvaanyád; not German Kurve, Kurven
+strong	\bfasz(?:a|á(?:t|nak|ra|ról|ba|ban|ból|val|tól|hoz|m|d|ja|juk|s\w*)|i(?:t|k|kat|nak)?|ok\w*|om|od|ot|t|nak|ra|ról|ba|ban|ból|tól|hoz|ért|ság\w*|fej\w*|kalap\w*|kivan\w*|os\w*|zás\w*|szopó\w*|kod\w*)?\b	fasz, faszság, faszfej, fasza; endings listed, so not faszén, faszerkezet, faszobor (compounds of fa)
 strong	\bpics[aá]\w*	picsa, picsába
-strong	\bpin[aá](?:t|k|ja|d|dat|ját)?\b	pina; not pinakotéka
-strong	\bgeci\w*	geci, gecis
+strong	\b(?-i:pin[aá](?:t|k|kat|ja|d|dat|ját|ba|ban|nak|ra)?)\b	pina, lower case only: not the name Pina; not pinakotéka
+strong	\bgeci(?:s\w*|k|t|nek|vel|be|ből|re|ző\w*|z\w*)?\b	geci, gecis; not Gecinulus (a woodpecker genus)
 # strong	\b(?:le|be|ki|el|rá|fel|föl)?szar(?:t|ra|ral|ról|ba|ban|ból|nak|ul|ik|ok|j|jál|ság\w*|házi\w*|os\w*|ja|om|od|ni|i|ozik)?\b	szar, szarság, leszarom, beszari; not szarvas, szarka
 # strong	\bfos(?:os\w*|t|sa|ik)?\b	fos, fosos; not foszfor, fosszilis, fosztogat
 strong	\bkúr(?:ni|t|ta|tam|tad|tak|ták|ja|jak|ják|lak|od|om)\b	kúr, kúrta; not kúra, kúrál
 # strong	\bhugy(?:os\w*|oz\w*|ot|a)?\b	húgy written without accent too; hugyos
 # strong	\bhúgy(?:os\w*|oz\w*|ot|a)?\b	húgyos; húgyhólyag is medical and not matched
-slur	\bbuzi\w*	buzi, buzik
-slur	\bcig[óo]\w*	cigó (not cigány, which is the neutral name)
-slur	\bnéger\w*	dated and offensive
+slur	\bbuzi(?:k|t|kat|knak|nak|s\w*|zik|zás\w*|ság\w*|ként|król)?\b	buzi, buzik; not Buzinkay, Buziásfürdő, Buzita
+slur	\bcig[óo](?:k|t|kat|nak|ként|zik|s)?\b	cigó (not cigány, which is the neutral name; not Cigoli)
+slur	\bnéger(?:ek|t|eket|nek|eknek|ekkel|rel|ség\w*|es)?\b	dated and offensive; compounds such as Négerfalva or négerpinty not matched
 slur	\bbüdös\s+(?:zsidó|cigány|román|tót|oláh)\w*	slur phrases built on neutral names
-mild	\bsegg\w*	segg, seggfej
-mild	\bköcsög\w*	also a jug (tejesköcsög), which a word boundary mostly excludes
+mild	\bsegg(?:e|em|ed|ét|be|ben|re|ről|en|et|ek|eket|ig|fej\w*|nyal\w*|lyuk\w*|es\w*)?\b	segg, seggfej; not Segger
+mild	\bköcsög(?:ök\w*|öt|nek|ként|ség\w*|kel|ös)?\b	also a jug (tejesköcsög), which the word boundary excludes; not köcsögduda
 mild	\bhülye\w*	hülye, hülyeség
 mild	\brohad(?:t|ék\w*|jon|jál)\b	rohadt, rohadék
-mild	\bfranc(?:ba|ot|ért)?\b	a francba; not francia (excluded by the ending list)
+mild	\b(?-i:franc)(?:ba|ot|ért)?\b	a francba; lower case only: not the name Franc; not francia
 mild	\bbarom(?:ság\w*|i)?\b	barom, baromság
 mild	\banyád(?:at)?\b	often part of a curse, but also neutral ("anyád hívott")

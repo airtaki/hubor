@@ -1,0 +1,2106 @@
+{
+ "sources": {
+  "fineweb2": {
+   "all": {
+    "documents": 2512000,
+    "characters": 9554213481,
+    "words": 1280881604,
+    "chars_per_doc": {
+     "mean": 3803.4289335191083,
+     "p10": 585,
+     "median": 1884,
+     "p90": 7382
+    },
+    "docs_with": {
+     "latin1_o_u": 0.02051393312101911,
+     "latin1_o_u_dominant": 0.005787818471337579,
+     "circumflex_o": 0.005584394904458599,
+     "circumflex_o_dominant": 0.0006206210191082803,
+     "mojibake": 5.851910828025478e-05,
+     "replacement_char": 0.0005529458598726115,
+     "non_nfc": 1.5923566878980892e-06,
+     "cz_frequent": 0.004292993630573248,
+     "strong_swearing": 0.013918789808917198,
+     "slur": 0.005569267515923567,
+     "mild_swearing": 0.02248765923566879,
+     "email": 0.033651273885350316,
+     "phone": 0.020812898089171975
+    },
+    "per_million_words": {
+     "strong_swearing": 1366.3971709285318,
+     "slur": 146.14465491222717,
+     "mild_swearing": 101.96726972432965
+    },
+    "boilerplate_keyword_lines": 0.008492984810101956,
+    "news_docs": {
+     "changed": 0.026885748407643312,
+     "critical": 0.02297890127388535,
+     "government": 0.006336385350318471,
+     "other": 0.01999203821656051,
+     "public": 0.0008972929936305733
+    },
+    "news_chars": {
+     "changed": 0.01705470192015694,
+     "critical": 0.01894011823787089,
+     "government": 0.004779725310808136,
+     "other": 0.010759315060776797,
+     "public": 0.000421668723229987
+    },
+    "cluster_size": {
+     "size_1": 0.128984474522293,
+     "median": 6,
+     "p90": 27,
+     "max": 3225899
+    }
+   },
+   "sample": {
+    "documents": 20000,
+    "hunspell_accepted_tokens": 0.9510887228875142,
+    "hunspell_accepted_tokens_all_words": 0.9197043762886217,
+    "hunspell_doc_acceptance": {
+     "p10": 0.9283687943262411,
+     "p25": 0.9691119691119691,
+     "median": 0.9879310344827587
+    },
+    "docs_below_80_percent": 0.03255,
+    "low_acceptance_line_chars": 0.016742822938901517,
+    "repeated_line_chars": 0.0037378893784845114
+   },
+   "groups": {
+    "rest": {
+     "all": {
+      "documents": 2489658,
+      "characters": 9470339244,
+      "words": 1269476411,
+      "chars_per_doc": {
+       "mean": 3803.87155344228,
+       "p10": 586,
+       "median": 1889,
+       "p90": 7381
+      },
+      "docs_with": {
+       "latin1_o_u": 0.020479519676999812,
+       "latin1_o_u_dominant": 0.005762638884537555,
+       "circumflex_o": 0.005593539353597964,
+       "circumflex_o_dominant": 0.0006205671622367409,
+       "mojibake": 5.864259267738782e-05,
+       "replacement_char": 0.0005571046304351843,
+       "non_nfc": 1.606646374722954e-06,
+       "cz_frequent": 0.00431304219294377,
+       "strong_swearing": 0.014008349741209436,
+       "slur": 0.005598760954315813,
+       "mild_swearing": 0.02257739818079431,
+       "email": 0.03387131887190931,
+       "phone": 0.020987621593005948
+      },
+      "per_million_words": {
+       "strong_swearing": 1378.5045431616138,
+       "slur": 147.38596036819152,
+       "mild_swearing": 102.55094058616581
+      },
+      "boilerplate_keyword_lines": 0.008541763537673375,
+      "news_docs": {
+       "changed": 0.02642330794028738,
+       "critical": 0.022895514162989454,
+       "government": 0.00634745816493671,
+       "other": 0.020028453707296345,
+       "public": 0.0008989186466574927
+      },
+      "news_chars": {
+       "changed": 0.016892994525128335,
+       "critical": 0.018805483247374997,
+       "government": 0.004796023862479493,
+       "other": 0.010778077254694806,
+       "public": 0.00042213471946454383
+      },
+      "cluster_size": {
+       "size_1": 0.12932699993332417,
+       "median": 6,
+       "p90": 27,
+       "max": 3225899
+      }
+     },
+     "sample": {
+      "documents": 19841,
+      "hunspell_accepted_tokens": 0.9513911504777065,
+      "hunspell_accepted_tokens_all_words": 0.920377710357082,
+      "hunspell_doc_acceptance": {
+       "p10": 0.928,
+       "p25": 0.9690721649484536,
+       "median": 0.9879154078549849
+      },
+      "docs_below_80_percent": 0.032659644171160726,
+      "low_acceptance_line_chars": 0.016374012160437566,
+      "repeated_line_chars": 0.0037363677420970214
+     }
+    },
+    "in_hq_shard": {
+     "all": {
+      "documents": 22342,
+      "characters": 83874237,
+      "words": 11405193,
+      "chars_per_doc": {
+       "mean": 3754.106033479545,
+       "p10": 450,
+       "median": 1410,
+       "p90": 7507
+      },
+      "docs_with": {
+       "latin1_o_u": 0.0243487601826157,
+       "latin1_o_u_dominant": 0.0085936800644526,
+       "circumflex_o": 0.004565392534240444,
+       "circumflex_o_dominant": 0.0006266225046996687,
+       "mojibake": 4.475875033569063e-05,
+       "replacement_char": 8.951750067138126e-05,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0020589025154417687,
+       "strong_swearing": 0.0039387700295407755,
+       "slur": 0.002282696267120222,
+       "mild_swearing": 0.012487691343657684,
+       "email": 0.009130785068480888,
+       "phone": 0.001342762510070719
+      },
+      "per_million_words": {
+       "strong_swearing": 18.763382610009316,
+       "slur": 7.978821577153495,
+       "mild_swearing": 37.00068907207445
+      },
+      "boilerplate_keyword_lines": 0.002563887848994148,
+      "news_docs": {
+       "changed": 0.07841733058812998,
+       "critical": 0.03227105899203294,
+       "government": 0.005102497538268732,
+       "other": 0.015934115119505862,
+       "public": 0.00071614000537105
+      },
+      "news_chars": {
+       "changed": 0.03531327504058249,
+       "critical": 0.034141914161317496,
+       "government": 0.002939436575738984,
+       "other": 0.00864085356746673,
+       "public": 0.0003690525375509526
+      },
+      "cluster_size": {
+       "size_1": 0.09081550443111629,
+       "median": 10,
+       "p90": 55,
+       "max": 176501
+      }
+     },
+     "sample": {
+      "documents": 159,
+      "hunspell_accepted_tokens": 0.9116259995899119,
+      "hunspell_accepted_tokens_all_words": 0.8362376073568805,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9473684210526315,
+       "p25": 0.9736842105263158,
+       "median": 0.9883720930232558
+      },
+      "docs_below_80_percent": 0.018867924528301886,
+      "low_acceptance_line_chars": 0.06276006013261388,
+      "repeated_line_chars": 0.00020133687686236612
+     }
+    }
+   },
+   "top_hosts": [
+    [
+     "index.hu",
+     40923,
+     "changed"
+    ],
+    [
+     "24.hu",
+     24135,
+     "critical"
+    ],
+    [
+     "hu.wikipedia.org",
+     13331,
+     ""
+    ],
+    [
+     "hu.euronews.com",
+     12781,
+     ""
+    ],
+    [
+     "docplayer.hu",
+     12411,
+     ""
+    ],
+    [
+     "origo.hu",
+     12197,
+     "changed"
+    ],
+    [
+     "nemzeti.net",
+     11029,
+     ""
+    ],
+    [
+     "velvet.hu",
+     9885,
+     ""
+    ],
+    [
+     "femina.hu",
+     9865,
+     ""
+    ],
+    [
+     "cimkezes.origo.hu",
+     7685,
+     "changed"
+    ],
+    [
+     "boon.hu",
+     6641,
+     "other"
+    ],
+    [
+     "slideplayer.hu",
+     6629,
+     ""
+    ],
+    [
+     "napi.hu",
+     6246,
+     "other"
+    ],
+    [
+     "blikk.hu",
+     5977,
+     "other"
+    ],
+    [
+     "totalcar.hu",
+     5831,
+     ""
+    ],
+    [
+     "444.hu",
+     5758,
+     "critical"
+    ],
+    [
+     "haon.hu",
+     5592,
+     "other"
+    ],
+    [
+     "hazipatika.com",
+     5590,
+     ""
+    ],
+    [
+     "hvg.hu",
+     5583,
+     "critical"
+    ],
+    [
+     "bumm.sk",
+     5460,
+     ""
+    ],
+    [
+     "rangado.24.hu",
+     5193,
+     "critical"
+    ],
+    [
+     "divany.hu",
+     4604,
+     ""
+    ],
+    [
+     "nol.hu",
+     4531,
+     ""
+    ],
+    [
+     "nemzetisport.hu",
+     4494,
+     ""
+    ],
+    [
+     "vezess.hu",
+     4483,
+     ""
+    ]
+   ],
+   "top_repeated_lines": [
+    [
+     103,
+     "leírás és paraméterek"
+    ],
+    [
+     93,
+     "hozzávalók:"
+    ],
+    [
+     88,
+     "tovább a cikkre »"
+    ],
+    [
+     70,
+     "tartalomjegyzék"
+    ],
+    [
+     55,
+     "email@example.com"
+    ],
+    [
+     55,
+     "vélemények"
+    ],
+    [
+     54,
+     "alultápláltságot jelent. mindenképp fordulj orvoshoz, hogy feltárd az okokat!"
+    ],
+    [
+     53,
+     "forrás: mti"
+    ],
+    [
+     51,
+     "elkészítés:"
+    ],
+    [
+     50,
+     "fokozottan vagy kitéve az infarktusnak és más betegségeknek. csökkentened kell a"
+    ],
+    [
+     50,
+     "az egészséged közvetlen veszélyben van. azonnal orvos által felügyelt diétába ke"
+    ],
+    [
+     49,
+     "veszélyeztetett kategóriába tartozol, mielőbb fogyókúrába kell kezdened!"
+    ],
+    [
+     49,
+     "a te bmi-d:"
+    ],
+    [
+     49,
+     "a testsúlyod ideális, törekedj a mostani alkatod megőrzésére."
+    ],
+    [
+     47,
+     "sziasztok!"
+    ]
+   ]
+  },
+  "fineweb2_hq": {
+   "all": {
+    "documents": 71324,
+    "characters": 271056738,
+    "words": 36847232,
+    "chars_per_doc": {
+     "mean": 3800.3580561942686,
+     "p10": 455,
+     "median": 1422,
+     "p90": 7580
+    },
+    "docs_with": {
+     "latin1_o_u": 0.026204363187706803,
+     "latin1_o_u_dominant": 0.008748808255285739,
+     "circumflex_o": 0.004164096236890808,
+     "circumflex_o_dominant": 0.0005187594638550838,
+     "mojibake": 7.010263025068701e-05,
+     "replacement_char": 0.00012618473445123661,
+     "non_nfc": 0.0,
+     "cz_frequent": 0.0019488531209690988,
+     "strong_swearing": 0.004388424653693007,
+     "slur": 0.0018647299646682744,
+     "mild_swearing": 0.012450227132522012,
+     "email": 0.008594582468734227,
+     "phone": 0.0013459705008131905
+    },
+    "per_million_words": {
+     "strong_swearing": 22.30832427249895,
+     "slur": 10.584241443156436,
+     "mild_swearing": 41.41423703142749
+    },
+    "boilerplate_keyword_lines": 0.0025671016395053714,
+    "news_docs": {
+     "changed": 0.07015871235488756,
+     "critical": 0.0352756435421457,
+     "government": 0.005580169367954686,
+     "other": 0.015366496550950591,
+     "public": 0.0007991699848578319
+    },
+    "news_chars": {
+     "changed": 0.03212862393407833,
+     "critical": 0.035775808679583534,
+     "government": 0.0032519907326561273,
+     "other": 0.007196087484827623,
+     "public": 0.00036292032703499883
+    },
+    "cluster_size": {
+     "size_1": 0.1082244405810106,
+     "median": 8,
+     "p90": 42,
+     "max": 176501
+    },
+    "score": {
+     "p10": 0.031667742878198624,
+     "median": 0.09341920167207718,
+     "p90": 0.5699145793914795
+    }
+   },
+   "sample": {
+    "documents": 20000,
+    "hunspell_accepted_tokens": 0.9618186187679225,
+    "hunspell_accepted_tokens_all_words": 0.912597668296335,
+    "hunspell_doc_acceptance": {
+     "p10": 0.9444444444444444,
+     "p25": 0.9747899159663865,
+     "median": 0.9900497512437811
+    },
+    "docs_below_80_percent": 0.01895,
+    "low_acceptance_line_chars": 0.02369970750958877,
+    "repeated_line_chars": 0.003940057647674659
+   },
+   "groups": {
+    "q1": {
+     "all": {
+      "documents": 17831,
+      "characters": 73984250,
+      "words": 10043351,
+      "chars_per_doc": {
+       "mean": 4149.192417699512,
+       "p10": 507,
+       "median": 1619,
+       "p90": 8142
+      },
+      "docs_with": {
+       "latin1_o_u": 0.024732207952442374,
+       "latin1_o_u_dominant": 0.008131905109079693,
+       "circumflex_o": 0.003701418877236274,
+       "circumflex_o_dominant": 0.00039257472940384724,
+       "mojibake": 5.6082104200549606e-05,
+       "replacement_char": 0.00011216420840109921,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.002411530480623633,
+       "strong_swearing": 0.0045426504402445176,
+       "slur": 0.0016263810218159385,
+       "mild_swearing": 0.014749593404744545,
+       "email": 0.010767764006505524,
+       "phone": 0.0022993662722225337
+      },
+      "per_million_words": {
+       "strong_swearing": 24.294680132159076,
+       "slur": 5.974101671842396,
+       "mild_swearing": 50.18245404347613
+      },
+      "boilerplate_keyword_lines": 0.002821618019022021,
+      "news_docs": {
+       "changed": 0.05725982838876115,
+       "critical": 0.03774325612696988,
+       "government": 0.0071224272334698,
+       "other": 0.016824631260164882,
+       "public": 0.0011216420840109921
+      },
+      "news_chars": {
+       "changed": 0.030389089569739507,
+       "critical": 0.03401972717166154,
+       "government": 0.004335855266492531,
+       "other": 0.010857932600519706,
+       "public": 0.0006006143199397169
+      },
+      "cluster_size": {
+       "size_1": 0.1004991307273849,
+       "median": 8,
+       "p90": 40,
+       "max": 105826
+      },
+      "score": {
+       "p10": 0.02684449963271618,
+       "median": 0.033513788133859634,
+       "p90": 0.0425490140914917
+      }
+     },
+     "sample": {
+      "documents": 5080,
+      "hunspell_accepted_tokens": 0.9622355283377365,
+      "hunspell_accepted_tokens_all_words": 0.9173842826751151,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9433962264150944,
+       "p25": 0.975,
+       "median": 0.9900744416873449
+      },
+      "docs_below_80_percent": 0.018503937007874015,
+      "low_acceptance_line_chars": 0.0207942196137292,
+      "repeated_line_chars": 0.0018328104856765444
+     }
+    },
+    "q2": {
+     "all": {
+      "documents": 17831,
+      "characters": 70090605,
+      "words": 9517033,
+      "chars_per_doc": {
+       "mean": 3930.828613089563,
+       "p10": 491,
+       "median": 1542,
+       "p90": 8161
+      },
+      "docs_with": {
+       "latin1_o_u": 0.02669508159946161,
+       "latin1_o_u_dominant": 0.00852447983848354,
+       "circumflex_o": 0.0035331725646346253,
+       "circumflex_o_dominant": 0.0006169031462060457,
+       "mojibake": 0.00011216420840109921,
+       "replacement_char": 0.00011216420840109921,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0024676125848241827,
+       "strong_swearing": 0.004766978857046716,
+       "slur": 0.0017946273344175874,
+       "mild_swearing": 0.01284280186192586,
+       "email": 0.009253547193090685,
+       "phone": 0.0012338062924120913
+      },
+      "per_million_words": {
+       "strong_swearing": 29.946307846153314,
+       "slur": 7.04000921295534,
+       "mild_swearing": 41.609606691497234
+      },
+      "boilerplate_keyword_lines": 0.0030076384920871817,
+      "news_docs": {
+       "changed": 0.06830800291626941,
+       "critical": 0.03841624137737648,
+       "government": 0.005271717794851663,
+       "other": 0.015086086029947843,
+       "public": 0.0007851494588076945
+      },
+      "news_chars": {
+       "changed": 0.03223969888689076,
+       "critical": 0.043510553233204366,
+       "government": 0.0030082348411745053,
+       "other": 0.006237169731949097,
+       "public": 0.00030603245613302954
+      },
+      "cluster_size": {
+       "size_1": 0.1080702147944591,
+       "median": 8,
+       "p90": 40,
+       "max": 119015
+      },
+      "score": {
+       "p10": 0.0483781136572361,
+       "median": 0.06347115337848663,
+       "p90": 0.08590985089540482
+      }
+     },
+     "sample": {
+      "documents": 4893,
+      "hunspell_accepted_tokens": 0.9646889941280874,
+      "hunspell_accepted_tokens_all_words": 0.9196856632871325,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9441624365482234,
+       "p25": 0.974293059125964,
+       "median": 0.9894179894179894
+      },
+      "docs_below_80_percent": 0.021050480277948088,
+      "low_acceptance_line_chars": 0.022034656755571407,
+      "repeated_line_chars": 0.0012814924137287125
+     }
+    },
+    "q3": {
+     "all": {
+      "documents": 17831,
+      "characters": 66559857,
+      "words": 9037840,
+      "chars_per_doc": {
+       "mean": 3732.816835847681,
+       "p10": 468,
+       "median": 1437,
+       "p90": 7612
+      },
+      "docs_with": {
+       "latin1_o_u": 0.02288149851382424,
+       "latin1_o_u_dominant": 0.006673770399865403,
+       "circumflex_o": 0.004206157815041221,
+       "circumflex_o_dominant": 0.00039257472940384724,
+       "mojibake": 5.6082104200549606e-05,
+       "replacement_char": 0.00011216420840109921,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0016824631260164882,
+       "strong_swearing": 0.003981829398239022,
+       "slur": 0.0017385452302170377,
+       "mild_swearing": 0.011552913465313218,
+       "email": 0.008131905109079693,
+       "phone": 0.0009533957714093433
+      },
+      "per_million_words": {
+       "strong_swearing": 14.82655147690156,
+       "slur": 5.642941233746116,
+       "mild_swearing": 37.73025413151815
+      },
+      "boilerplate_keyword_lines": 0.002298494121510074,
+      "news_docs": {
+       "changed": 0.07391621333632438,
+       "critical": 0.03768717402276933,
+       "government": 0.006449441983063205,
+       "other": 0.016656384947563233,
+       "public": 0.0008412315630082441
+      },
+      "news_chars": {
+       "changed": 0.03262152441222943,
+       "critical": 0.044879228030793396,
+       "government": 0.003988560251864724,
+       "other": 0.006499623339034518,
+       "public": 0.0003796432435243964
+      },
+      "cluster_size": {
+       "size_1": 0.10930402108687118,
+       "median": 8,
+       "p90": 41,
+       "max": 71743
+      },
+      "score": {
+       "p10": 0.10135636478662491,
+       "median": 0.145268052816391,
+       "p90": 0.22090154886245728
+      }
+     },
+     "sample": {
+      "documents": 4998,
+      "hunspell_accepted_tokens": 0.964791733453132,
+      "hunspell_accepted_tokens_all_words": 0.9175937478621481,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9473684210526315,
+       "p25": 0.975,
+       "median": 0.99
+      },
+      "docs_below_80_percent": 0.02100840336134454,
+      "low_acceptance_line_chars": 0.02599954455215547,
+      "repeated_line_chars": 0.0024905645334192053
+     }
+    },
+    "q4": {
+     "all": {
+      "documents": 17831,
+      "characters": 60422026,
+      "words": 8249008,
+      "chars_per_doc": {
+       "mean": 3388.5943581403176,
+       "p10": 406,
+       "median": 1192,
+       "p90": 6424
+      },
+      "docs_with": {
+       "latin1_o_u": 0.030508664685098986,
+       "latin1_o_u_dominant": 0.011665077673714318,
+       "circumflex_o": 0.005215635690651113,
+       "circumflex_o_dominant": 0.0006729852504065953,
+       "mojibake": 5.6082104200549606e-05,
+       "replacement_char": 0.00016824631260164882,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0012338062924120913,
+       "strong_swearing": 0.00426223991924177,
+       "slur": 0.0022993662722225337,
+       "mild_swearing": 0.010655599798104425,
+       "email": 0.006225113566261006,
+       "phone": 0.0008973136672087937
+      },
+      "per_million_words": {
+       "strong_swearing": 19.275044950859545,
+       "slur": 25.700059934479395,
+       "mild_swearing": 34.549608874182205
+      },
+      "boilerplate_keyword_lines": 0.002027904779579235,
+      "news_docs": {
+       "changed": 0.08115080477819528,
+       "critical": 0.027255902641467107,
+       "government": 0.0034770904604340754,
+       "other": 0.01289888396612641,
+       "public": 0.00044865683360439685
+      },
+      "news_chars": {
+       "changed": 0.03358679167759122,
+       "critical": 0.01892544947102568,
+       "government": 0.0013962126989915896,
+       "other": 0.004591885085084701,
+       "public": 0.00011944319775043624
+      },
+      "cluster_size": {
+       "size_1": 0.11502439571532724,
+       "median": 9,
+       "p90": 45,
+       "max": 176501
+      },
+      "score": {
+       "p10": 0.2799198031425476,
+       "median": 0.49018073081970215,
+       "p90": 0.8983193635940552
+      }
+     },
+     "sample": {
+      "documents": 5029,
+      "hunspell_accepted_tokens": 0.9546228267811895,
+      "hunspell_accepted_tokens_all_words": 0.8934877704377364,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9423076923076923,
+       "p25": 0.9745264532984977,
+       "median": 0.9906666666666667
+      },
+      "docs_below_80_percent": 0.015311195068602108,
+      "low_acceptance_line_chars": 0.02655593811434411,
+      "repeated_line_chars": 0.0020517667290743213
+     }
+    }
+   },
+   "top_hosts": [
+    [
+     "index.hu",
+     3614,
+     "changed"
+    ],
+    [
+     "hu.wikipedia.org",
+     2663,
+     ""
+    ],
+    [
+     "hu.euronews.com",
+     2056,
+     ""
+    ],
+    [
+     "24.hu",
+     978,
+     "critical"
+    ],
+    [
+     "origo.hu",
+     835,
+     "changed"
+    ],
+    [
+     "velvet.hu",
+     566,
+     ""
+    ],
+    [
+     "nemzeti.net",
+     501,
+     ""
+    ],
+    [
+     "bumm.sk",
+     490,
+     ""
+    ],
+    [
+     "hvg.hu",
+     489,
+     "critical"
+    ],
+    [
+     "hu.motorsport.com",
+     352,
+     ""
+    ],
+    [
+     "444.hu",
+     345,
+     "critical"
+    ],
+    [
+     "orientalista.hu",
+     305,
+     ""
+    ],
+    [
+     "hazipatika.com",
+     277,
+     ""
+    ],
+    [
+     "hu.m.wikipedia.org",
+     272,
+     ""
+    ],
+    [
+     "vs.hu",
+     271,
+     ""
+    ],
+    [
+     "inforadio.hu",
+     247,
+     ""
+    ],
+    [
+     "tudosnaptar.kfki.hu",
+     243,
+     ""
+    ],
+    [
+     "slideplayer.hu",
+     237,
+     ""
+    ],
+    [
+     "napi.hu",
+     233,
+     "other"
+    ],
+    [
+     "cimkezes.origo.hu",
+     229,
+     "changed"
+    ],
+    [
+     "hu.urbandictionary.com",
+     226,
+     ""
+    ],
+    [
+     "hatharom.com",
+     223,
+     ""
+    ],
+    [
+     "mult-kor.hu",
+     220,
+     ""
+    ],
+    [
+     "nemzetisport.hu",
+     217,
+     ""
+    ],
+    [
+     "kulturpart.hu",
+     214,
+     ""
+    ]
+   ],
+   "top_repeated_lines": [
+    [
+     268,
+     "tartalomjegyzék"
+    ],
+    [
+     156,
+     "tovább a cikkre »"
+    ],
+    [
+     141,
+     "hozzávalók:"
+    ],
+    [
+     119,
+     "elkészítés:"
+    ],
+    [
+     101,
+     "források[szerkesztés]"
+    ],
+    [
+     78,
+     "források[szerkesztés | forrásszöveg szerkesztése]"
+    ],
+    [
+     72,
+     "szeretne azonnal értesülni a legfontosabb hírekről?"
+    ],
+    [
+     70,
+     "|web dokumentumok|"
+    ],
+    [
+     70,
+     "forrás: mti"
+    ],
+    [
+     67,
+     "jegyzetek[szerkesztés]"
+    ],
+    [
+     62,
+     "add meg az email címed, hogy minden reggel értesülhess a nap szaváról"
+    ],
+    [
+     55,
+     "ha a jövőben szeretné bekapcsolni az értesítéseket, itt megteheti."
+    ],
+    [
+     55,
+     "köszönjük visszajelzését!"
+    ],
+    [
+     53,
+     "következtetés"
+    ],
+    [
+     51,
+     "ez a program emailben elküldi a cikk címét és bevezetőjét, önnek csak a címzett "
+    ]
+   ]
+  },
+  "hplt3_bin10": {
+   "all": {
+    "documents": 101660,
+    "characters": 2111651096,
+    "words": 269324351,
+    "chars_per_doc": {
+     "mean": 20771.700727916585,
+     "p10": 5517,
+     "median": 10231,
+     "p90": 48499
+    },
+    "docs_with": {
+     "latin1_o_u": 0.10662010623647453,
+     "latin1_o_u_dominant": 0.02313594334054692,
+     "circumflex_o": 0.04796380090497738,
+     "circumflex_o_dominant": 0.008990753492032265,
+     "mojibake": 9.836710603974032e-06,
+     "replacement_char": 0.007682470981703719,
+     "non_nfc": 0.0,
+     "cz_frequent": 0.002469014361597482,
+     "strong_swearing": 0.010043281526657486,
+     "slur": 0.0045150501672240806,
+     "mild_swearing": 0.019820971867007674,
+     "email": 0.03506787330316742,
+     "phone": 0.018975014755065907
+    },
+    "per_million_words": {
+     "strong_swearing": 12.241744898885878,
+     "slur": 3.449372463168026,
+     "mild_swearing": 10.593175067188781
+    },
+    "boilerplate_keyword_lines": 0.011012006495650683,
+    "news_docs": {
+     "changed": 0.00624631123352351,
+     "critical": 0.009216997835923666,
+     "government": 0.0036592563446783397,
+     "other": 0.0053413338579578985,
+     "public": 6.885697422781822e-05
+    },
+    "news_chars": {
+     "changed": 0.002558281057999176,
+     "critical": 0.004093042651019466,
+     "government": 0.0015974087795041687,
+     "other": 0.002029615123501444,
+     "public": 4.012784127098997e-05
+    },
+    "cluster_size": {
+     "size_1": 0.36593547117843794,
+     "median": 2,
+     "p90": 8,
+     "max": 10083
+    },
+    "score": {
+     "p10": 0.051,
+     "median": 0.083,
+     "p90": 0.8
+    },
+    "foreign_segment_share_mean": 0.026916271504321944,
+    "docs_with_pii_field": 0.0464784576037773
+   },
+   "sample": {
+    "documents": 20000,
+    "hunspell_accepted_tokens": 0.9723501262399704,
+    "hunspell_accepted_tokens_all_words": 0.9506505667908968,
+    "hunspell_doc_acceptance": {
+     "p10": 0.9306049822064056,
+     "p25": 0.9687825182101977,
+     "median": 0.9869431643625192
+    },
+    "docs_below_80_percent": 0.00805,
+    "low_acceptance_line_chars": 0.0014345467624840688,
+    "repeated_line_chars": 0.013220953057203144
+   },
+   "groups": {
+    "NA": {
+     "all": {
+      "documents": 15390,
+      "characters": 225334723,
+      "words": 29844264,
+      "chars_per_doc": {
+       "mean": 14641.632423651721,
+       "p10": 5114,
+       "median": 8309,
+       "p90": 28616
+      },
+      "docs_with": {
+       "latin1_o_u": 0.05763482781026641,
+       "latin1_o_u_dominant": 0.024041585445094216,
+       "circumflex_o": 0.0304093567251462,
+       "circumflex_o_dominant": 0.006367771280051982,
+       "mojibake": 0.0,
+       "replacement_char": 0.0021442495126705653,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.007017543859649123,
+       "strong_swearing": 0.00935672514619883,
+       "slur": 0.005263157894736842,
+       "mild_swearing": 0.0248862897985705,
+       "email": 0.022547108512020794,
+       "phone": 0.009421702404158544
+      },
+      "per_million_words": {
+       "strong_swearing": 15.647898034945676,
+       "slur": 6.26586066923949,
+       "mild_swearing": 18.596538349881907
+      },
+      "boilerplate_keyword_lines": 0.007229920121698693,
+      "news_docs": {
+       "changed": 0.026185834957764782,
+       "critical": 0.03749187784275503,
+       "government": 0.011371020142949967,
+       "other": 0.027030539311241067,
+       "public": 0.0001949317738791423
+      },
+      "news_chars": {
+       "changed": 0.013681925976406219,
+       "critical": 0.02116570822509232,
+       "government": 0.0062196717014625395,
+       "other": 0.012982930287224309,
+       "public": 9.125979221586724e-05
+      },
+      "cluster_size": {
+       "size_1": 0.39200779727095514,
+       "median": 2,
+       "p90": 10,
+       "max": 333
+      },
+      "score": {
+       "p10": 0.043,
+       "median": 0.059,
+       "p90": 0.075
+      },
+      "foreign_segment_share_mean": 0.0361245781623978,
+      "docs_with_pii_field": 0.026900584795321637
+     },
+     "sample": {
+      "documents": 3051,
+      "hunspell_accepted_tokens": 0.9779762278955517,
+      "hunspell_accepted_tokens_all_words": 0.9502522849240075,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9754350051177073,
+       "p25": 0.9863453815261044,
+       "median": 0.9927234927234927
+      },
+      "docs_below_80_percent": 0.0009832841691248771,
+      "low_acceptance_line_chars": 0.0009710507971737308,
+      "repeated_line_chars": 0.009006029847933554
+     }
+    },
+    "IP": {
+     "all": {
+      "documents": 11166,
+      "characters": 204771834,
+      "words": 26629813,
+      "chars_per_doc": {
+       "mean": 18338.871037076842,
+       "p10": 5523,
+       "median": 10036,
+       "p90": 33322
+      },
+      "docs_with": {
+       "latin1_o_u": 0.0907218341393516,
+       "latin1_o_u_dominant": 0.02803152427010568,
+       "circumflex_o": 0.06143650367186101,
+       "circumflex_o_dominant": 0.017463729177861365,
+       "mojibake": 8.955758552749418e-05,
+       "replacement_char": 0.007522837184309511,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0017015941250223894,
+       "strong_swearing": 0.003940533763209744,
+       "slur": 0.003044957907934802,
+       "mild_swearing": 0.00877664338169443,
+       "email": 0.04504746552032957,
+       "phone": 0.039315780046569944
+      },
+      "per_million_words": {
+       "strong_swearing": 9.688389475359816,
+       "slur": 3.6800859247490774,
+       "mild_swearing": 6.534030111289178
+      },
+      "boilerplate_keyword_lines": 0.011897107020142935,
+      "news_docs": {
+       "changed": 0.0007164606842199534,
+       "critical": 0.002597169980297331,
+       "government": 0.0003582303421099767,
+       "other": 0.0006269030986924592
+      },
+      "news_chars": {
+       "changed": 0.0003208058389514644,
+       "critical": 0.0013897907463191446,
+       "government": 0.00027768467415298923,
+       "other": 0.00036558738835146634
+      },
+      "cluster_size": {
+       "size_1": 0.4367723446175891,
+       "median": 2,
+       "p90": 8,
+       "max": 5952
+      },
+      "score": {
+       "p10": 0.052,
+       "median": 0.088,
+       "p90": 0.161
+      },
+      "foreign_segment_share_mean": 0.03493780724207631,
+      "docs_with_pii_field": 0.07603439011284256
+     },
+     "sample": {
+      "documents": 2136,
+      "hunspell_accepted_tokens": 0.9726206762454765,
+      "hunspell_accepted_tokens_all_words": 0.9458045391161254,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9612518628912071,
+       "p25": 0.974757281553398,
+       "median": 0.9863582443653618
+      },
+      "docs_below_80_percent": 0.0009363295880149813,
+      "low_acceptance_line_chars": 0.0010053614071444034,
+      "repeated_line_chars": 0.02059604795701568
+     }
+    },
+    "SP": {
+     "all": {
+      "documents": 4045,
+      "characters": 57253696,
+      "words": 7675972,
+      "chars_per_doc": {
+       "mean": 14154.18936959209,
+       "p10": 6639,
+       "median": 11251,
+       "p90": 22250
+      },
+      "docs_with": {
+       "latin1_o_u": 0.025710754017305316,
+       "latin1_o_u_dominant": 0.009147095179233622,
+       "circumflex_o": 0.014833127317676144,
+       "circumflex_o_dominant": 0.0022249690976514215,
+       "mojibake": 0.0,
+       "replacement_char": 0.00024721878862793575,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.000988875154511743,
+       "strong_swearing": 0.0034610630407911,
+       "slur": 0.001977750309023486,
+       "mild_swearing": 0.019283065512978988,
+       "email": 0.017552533992583438,
+       "phone": 0.009147095179233622
+      },
+      "per_million_words": {
+       "strong_swearing": 4.42940646474479,
+       "slur": 1.1724899465500915,
+       "mild_swearing": 14.59098600151225
+      },
+      "boilerplate_keyword_lines": 0.0036364664097901967,
+      "news_docs": {
+       "changed": 0.021260815822002472,
+       "critical": 0.018294190358467244,
+       "government": 0.020271940667490728,
+       "other": 0.016563658838071694,
+       "public": 0.00024721878862793575
+      },
+      "news_chars": {
+       "changed": 0.015986566177317182,
+       "critical": 0.015190407969469778,
+       "government": 0.01714967012784642,
+       "other": 0.0135604345962224,
+       "public": 0.00023654368095292922
+      },
+      "cluster_size": {
+       "size_1": 0.2642768850432633,
+       "median": 3,
+       "p90": 12,
+       "max": 288
+      },
+      "score": {
+       "p10": 0.09,
+       "median": 0.121,
+       "p90": 0.153
+      },
+      "foreign_segment_share_mean": 0.02705133948083279,
+      "docs_with_pii_field": 0.02496909765142151
+     },
+     "sample": {
+      "documents": 834,
+      "hunspell_accepted_tokens": 0.98656115638688,
+      "hunspell_accepted_tokens_all_words": 0.9694952598284574,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9848134697920106,
+       "p25": 0.9912967798085291,
+       "median": 0.995114006514658
+      },
+      "docs_below_80_percent": 0.001199040767386091,
+      "low_acceptance_line_chars": 0.00022741013646434776,
+      "repeated_line_chars": 0.00015642230635225671
+     }
+    },
+    "IN": {
+     "all": {
+      "documents": 34272,
+      "characters": 1099302852,
+      "words": 135621537,
+      "chars_per_doc": {
+       "mean": 32075.83018207283,
+       "p10": 6181,
+       "median": 25141,
+       "p90": 56931
+      },
+      "docs_with": {
+       "latin1_o_u": 0.14735060690943044,
+       "latin1_o_u_dominant": 0.032679738562091505,
+       "circumflex_o": 0.07536764705882353,
+       "circumflex_o_dominant": 0.013626283846872082,
+       "mojibake": 0.0,
+       "replacement_char": 0.012575863678804856,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0019257703081232494,
+       "strong_swearing": 0.0030053688141923438,
+       "slur": 0.0030637254901960784,
+       "mild_swearing": 0.007848972922502334,
+       "email": 0.06130368814192343,
+       "phone": 0.03101657329598506
+      },
+      "per_million_words": {
+       "strong_swearing": 1.5410531735825999,
+       "slur": 2.167797287240595,
+       "mild_swearing": 2.7945414008985905
+      },
+      "boilerplate_keyword_lines": 0.015518608862218099,
+      "news_docs": {
+       "changed": 0.0006127450980392157,
+       "critical": 0.0005835667600373483,
+       "government": 0.00014589169000933706,
+       "other": 0.000496031746031746,
+       "public": 2.9178338001867415e-05
+      },
+      "news_chars": {
+       "changed": 0.00021596232518461618,
+       "critical": 0.00013997234676509326,
+       "government": 3.350214177375754e-05,
+       "other": 0.0001260826347787916,
+       "public": 7.3910478674897495e-06
+      },
+      "cluster_size": {
+       "size_1": 0.38200280112044815,
+       "median": 2,
+       "p90": 7,
+       "max": 10083
+      },
+      "score": {
+       "p10": 0.052,
+       "median": 0.075,
+       "p90": 0.152
+      },
+      "foreign_segment_share_mean": 0.021011658398401453,
+      "docs_with_pii_field": 0.07776027077497666
+     },
+     "sample": {
+      "documents": 6659,
+      "hunspell_accepted_tokens": 0.9734459487019016,
+      "hunspell_accepted_tokens_all_words": 0.9533860418279626,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9296740994854202,
+       "p25": 0.970873786407767,
+       "median": 0.987813134732566
+      },
+      "docs_below_80_percent": 0.006607598738549332,
+      "low_acceptance_line_chars": 0.0018809048814172067,
+      "repeated_line_chars": 0.01015530067706261
+     }
+    },
+    "OP": {
+     "all": {
+      "documents": 8126,
+      "characters": 158796668,
+      "words": 21416132,
+      "chars_per_doc": {
+       "mean": 19541.800147674134,
+       "p10": 5845,
+       "median": 11917,
+       "p90": 36165
+      },
+      "docs_with": {
+       "latin1_o_u": 0.06399212404627123,
+       "latin1_o_u_dominant": 0.02128968742308639,
+       "circumflex_o": 0.030519320698990892,
+       "circumflex_o_dominant": 0.005291656411518583,
+       "mojibake": 0.0,
+       "replacement_char": 0.0036918533103618015,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.002338173763229141,
+       "strong_swearing": 0.016613339896628106,
+       "slur": 0.016613339896628106,
+       "mild_swearing": 0.0557469849864632,
+       "email": 0.02116662564607433,
+       "phone": 0.0070145212896874235
+      },
+      "per_million_words": {
+       "strong_swearing": 17.183308358390768,
+       "slur": 8.96520436089953,
+       "mild_swearing": 32.82572221725193
+      },
+      "boilerplate_keyword_lines": 0.005234864367482355,
+      "news_docs": {
+       "changed": 0.006768397735663303,
+       "critical": 0.019074575436869308,
+       "government": 0.009229633275904503,
+       "other": 0.0017228648781688408
+      },
+      "news_chars": {
+       "changed": 0.003270792810337809,
+       "critical": 0.01122879983854573,
+       "government": 0.0038834693937028954,
+       "other": 0.0011236129967160267
+      },
+      "cluster_size": {
+       "size_1": 0.2874723111001723,
+       "median": 3,
+       "p90": 12,
+       "max": 294
+      },
+      "score": {
+       "p10": 0.057,
+       "median": 0.082,
+       "p90": 0.124
+      },
+      "foreign_segment_share_mean": 0.04612911805197808,
+      "docs_with_pii_field": 0.02412010829436377
+     },
+     "sample": {
+      "documents": 1625,
+      "hunspell_accepted_tokens": 0.980743099397822,
+      "hunspell_accepted_tokens_all_words": 0.9613773333599616,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9742547425474255,
+       "p25": 0.9856115107913669,
+       "median": 0.9922630560928434
+      },
+      "docs_below_80_percent": 0.003076923076923077,
+      "low_acceptance_line_chars": 0.0006890055627365865,
+      "repeated_line_chars": 0.002863257913941863
+     }
+    },
+    "none": {
+     "all": {
+      "documents": 7746,
+      "characters": 168184786,
+      "words": 22127940,
+      "chars_per_doc": {
+       "mean": 21712.46914536535,
+       "p10": 5581,
+       "median": 10827,
+       "p90": 48383
+      },
+      "docs_with": {
+       "latin1_o_u": 0.12019106635682933,
+       "latin1_o_u_dominant": 0.03911696359411309,
+       "circumflex_o": 0.06261296152853085,
+       "circumflex_o_dominant": 0.012135295636457526,
+       "mojibake": 0.0,
+       "replacement_char": 0.009553317841466564,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0034856700232378003,
+       "strong_swearing": 0.011360702297960238,
+       "slur": 0.009682416731216111,
+       "mild_swearing": 0.027498063516653758,
+       "email": 0.03356571133488252,
+       "phone": 0.015104570100697134
+      },
+      "per_million_words": {
+       "strong_swearing": 17.308434495032074,
+       "slur": 5.603775136772786,
+       "mild_swearing": 12.472918852816846
+      },
+      "boilerplate_keyword_lines": 0.008400355940069229,
+      "news_docs": {
+       "changed": 0.007616834495223341,
+       "critical": 0.010457010069713401,
+       "government": 0.0037438678027368966,
+       "other": 0.0028401755744900596,
+       "public": 0.0002581977794990963
+      },
+      "news_chars": {
+       "changed": 0.003351973822412213,
+       "critical": 0.004625049735473695,
+       "government": 0.0015902686941017363,
+       "other": 0.001141946335145915,
+       "public": 0.0002527220268306552
+      },
+      "cluster_size": {
+       "size_1": 0.34366124451329716,
+       "median": 2,
+       "p90": 8,
+       "max": 248
+      },
+      "score": {
+       "p10": 0.044,
+       "median": 0.072,
+       "p90": 0.407
+      },
+      "foreign_segment_share_mean": 0.029018186337155586,
+      "docs_with_pii_field": 0.04169894138910405
+     },
+     "sample": {
+      "documents": 1537,
+      "hunspell_accepted_tokens": 0.9706696694986915,
+      "hunspell_accepted_tokens_all_words": 0.9493395679662803,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9451219512195121,
+       "p25": 0.9745042492917847,
+       "median": 0.9881093935790726
+      },
+      "docs_below_80_percent": 0.001951854261548471,
+      "low_acceptance_line_chars": 0.001473937229888445,
+      "repeated_line_chars": 0.0013284888173657214
+     }
+    },
+    "HI": {
+     "all": {
+      "documents": 1559,
+      "characters": 23723521,
+      "words": 3140278,
+      "chars_per_doc": {
+       "mean": 15217.139833226427,
+       "p10": 5378,
+       "median": 7939,
+       "p90": 30126
+      },
+      "docs_with": {
+       "latin1_o_u": 0.05195638229634381,
+       "latin1_o_u_dominant": 0.012828736369467608,
+       "circumflex_o": 0.015394483643361129,
+       "circumflex_o_dominant": 0.003848620910840282,
+       "mojibake": 0.0,
+       "replacement_char": 0.021167415009621552,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0,
+       "strong_swearing": 0.001924310455420141,
+       "slur": 0.0006414368184733803,
+       "mild_swearing": 0.004490057729313663,
+       "email": 0.03399615137908916,
+       "phone": 0.01731879409878127
+      },
+      "per_million_words": {
+       "strong_swearing": 2.2291020094399285,
+       "slur": 0.3184431442057041,
+       "mild_swearing": 2.2291020094399285
+      },
+      "boilerplate_keyword_lines": 0.02221960738169481,
+      "news_docs": {
+       "changed": 0.001924310455420141,
+       "critical": 0.0006414368184733803,
+       "government": 0.0012828736369467607
+      },
+      "news_chars": {
+       "changed": 0.0007440716746894358,
+       "critical": 0.00019309949817314219,
+       "government": 0.0005036351897342726
+      },
+      "cluster_size": {
+       "size_1": 0.45349583066067994,
+       "median": 2,
+       "p90": 8,
+       "max": 283
+      },
+      "score": {
+       "p10": 0.076,
+       "median": 0.123,
+       "p90": 0.333
+      },
+      "foreign_segment_share_mean": 0.024694357812583827,
+      "docs_with_pii_field": 0.046183450930083386
+     },
+     "sample": {
+      "documents": 281,
+      "hunspell_accepted_tokens": 0.9761834883586573,
+      "hunspell_accepted_tokens_all_words": 0.9517963662123762,
+      "hunspell_doc_acceptance": {
+       "p10": 0.952443857331572,
+       "p25": 0.9766109785202864,
+       "median": 0.9882352941176471
+      },
+      "docs_below_80_percent": 0.0,
+      "low_acceptance_line_chars": 0.00031264528459312675,
+      "repeated_line_chars": 0.0
+     }
+    },
+    "ID": {
+     "all": {
+      "documents": 467,
+      "characters": 5732454,
+      "words": 782973,
+      "chars_per_doc": {
+       "mean": 12275.06209850107,
+       "p10": 5701,
+       "median": 9019,
+       "p90": 22864
+      },
+      "docs_with": {
+       "latin1_o_u": 0.14346895074946467,
+       "latin1_o_u_dominant": 0.008565310492505354,
+       "circumflex_o": 0.023554603854389723,
+       "circumflex_o_dominant": 0.0,
+       "mojibake": 0.0,
+       "replacement_char": 0.11563169164882227,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.010706638115631691,
+       "strong_swearing": 0.027837259100642397,
+       "slur": 0.004282655246252677,
+       "mild_swearing": 0.06209850107066381,
+       "email": 0.019271948608137045,
+       "phone": 0.03854389721627409
+      },
+      "per_million_words": {
+       "strong_swearing": 25.543664979507597,
+       "slur": 2.5543664979507597,
+       "mild_swearing": 57.47324620389209
+      },
+      "boilerplate_keyword_lines": 0.011974161020954782,
+      "news_docs": {},
+      "news_chars": {},
+      "cluster_size": {
+       "size_1": 0.5717344753747323,
+       "median": 1,
+       "p90": 4,
+       "max": 741
+      },
+      "score": {
+       "p10": 0.073,
+       "median": 0.112,
+       "p90": 0.333
+      },
+      "foreign_segment_share_mean": 0.024989423078408422,
+      "docs_with_pii_field": 0.044967880085653104
+     },
+     "sample": {
+      "documents": 88,
+      "hunspell_accepted_tokens": 0.9627368404228965,
+      "hunspell_accepted_tokens_all_words": 0.9465365409511887,
+      "hunspell_doc_acceptance": {
+       "p10": 0.9160220994475138,
+       "p25": 0.9501025290498974,
+       "median": 0.9775070290534208
+      },
+      "docs_below_80_percent": 0.045454545454545456,
+      "low_acceptance_line_chars": 0.003022446055048935,
+      "repeated_line_chars": 0.0
+     }
+    },
+    "MT": {
+     "all": {
+      "documents": 18877,
+      "characters": 168069308,
+      "words": 22021545,
+      "chars_per_doc": {
+       "mean": 8903.390793028553,
+       "p10": 5225,
+       "median": 6942,
+       "p90": 14529
+      },
+      "docs_with": {
+       "latin1_o_u": 0.11548445197859829,
+       "latin1_o_u_dominant": 0.00047677067330613974,
+       "circumflex_o": 0.01626317741166499,
+       "circumflex_o_dominant": 5.297451925623775e-05,
+       "mojibake": 0.0,
+       "replacement_char": 0.0021719552895057477,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.00015892355776871324,
+       "strong_swearing": 0.025268845685225406,
+       "slur": 0.0009535413466122795,
+       "mild_swearing": 0.02563966732001907,
+       "email": 0.002542776924299412,
+       "phone": 0.0013773375006621816
+      },
+      "per_million_words": {
+       "strong_swearing": 70.4310256160501,
+       "slur": 0.9990216399439731,
+       "mild_swearing": 27.291454800287628
+      },
+      "boilerplate_keyword_lines": 0.007897796746261,
+      "news_docs": {},
+      "news_chars": {},
+      "cluster_size": {
+       "size_1": 0.3260581660221433,
+       "median": 2,
+       "p90": 4,
+       "max": 4167
+      },
+      "score": {
+       "p10": 0.615,
+       "median": 0.809,
+       "p90": 0.856
+      },
+      "foreign_segment_share_mean": 0.016431590293749222,
+      "docs_with_pii_field": 0.004396885098267733
+     },
+     "sample": {
+      "documents": 3787,
+      "hunspell_accepted_tokens": 0.9462532230891784,
+      "hunspell_accepted_tokens_all_words": 0.9241919588964611,
+      "hunspell_doc_acceptance": {
+       "p10": 0.8940809968847352,
+       "p25": 0.9318706697459584,
+       "median": 0.9594272076372315
+      },
+      "docs_below_80_percent": 0.026142064959070503,
+      "low_acceptance_line_chars": 0.000880936526422826,
+      "repeated_line_chars": 0.006954215178117452
+     }
+    },
+    "LY": {
+     "all": {
+      "documents": 12,
+      "characters": 481254,
+      "words": 63897,
+      "chars_per_doc": {
+       "mean": 40104.5,
+       "p10": 14772,
+       "median": 38368,
+       "p90": 55107
+      },
+      "docs_with": {
+       "latin1_o_u": 0.5,
+       "latin1_o_u_dominant": 0.25,
+       "circumflex_o": 0.3333333333333333,
+       "circumflex_o_dominant": 0.08333333333333333,
+       "mojibake": 0.0,
+       "replacement_char": 0.0,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.0,
+       "strong_swearing": 0.0,
+       "slur": 0.0,
+       "mild_swearing": 0.08333333333333333,
+       "email": 0.08333333333333333,
+       "phone": 0.0
+      },
+      "per_million_words": {
+       "strong_swearing": 0.0,
+       "slur": 0.0,
+       "mild_swearing": 15.650187019734886
+      },
+      "boilerplate_keyword_lines": 0.011848341232227487,
+      "news_docs": {},
+      "news_chars": {},
+      "cluster_size": {
+       "size_1": 0.25,
+       "median": 2,
+       "p90": 6,
+       "max": 7
+      },
+      "score": {
+       "p10": 0.076,
+       "median": 0.107,
+       "p90": 0.167
+      },
+      "foreign_segment_share_mean": 0.06111197287826207,
+      "docs_with_pii_field": 0.08333333333333333
+     },
+     "sample": {
+      "documents": 2,
+      "hunspell_accepted_tokens": 0.9512943824823493,
+      "hunspell_accepted_tokens_all_words": 0.923842455933204,
+      "hunspell_doc_acceptance": {
+       "p10": 0.906008884732289,
+       "p25": 0.906008884732289,
+       "median": 0.9865356622998545
+      },
+      "docs_below_80_percent": 0.0,
+      "low_acceptance_line_chars": 0.0,
+      "repeated_line_chars": 0.0
+     }
+    }
+   },
+   "top_hosts": [
+    [
+     "docplayer.hu",
+     22339,
+     ""
+    ],
+    [
+     "doksi.net",
+     764,
+     ""
+    ],
+    [
+     "affirmations-media.com",
+     506,
+     ""
+    ],
+    [
+     "clubsforyou.net",
+     475,
+     ""
+    ],
+    [
+     "lexikon.uni-nke.hu",
+     385,
+     ""
+    ],
+    [
+     "magyarnarancs.hu",
+     354,
+     ""
+    ],
+    [
+     "satorosunnep.info",
+     331,
+     ""
+    ],
+    [
+     "bloginet.stream",
+     316,
+     ""
+    ],
+    [
+     "nepszava.hu",
+     272,
+     "critical"
+    ],
+    [
+     "amiotthonunk.hu",
+     262,
+     ""
+    ],
+    [
+     "umeyopy.projecthopeinaction.org",
+     257,
+     ""
+    ],
+    [
+     "slideplayer.hu",
+     255,
+     ""
+    ],
+    [
+     "origo.hu",
+     233,
+     "changed"
+    ],
+    [
+     "jogaszvilag.hu",
+     232,
+     ""
+    ],
+    [
+     "beszelo.c3.hu",
+     228,
+     ""
+    ],
+    [
+     "liverhope-h2020.eu",
+     197,
+     ""
+    ],
+    [
+     "hirek.prim.hu",
+     195,
+     ""
+    ],
+    [
+     "epa.oszk.hu",
+     194,
+     ""
+    ],
+    [
+     "penzcentrum.hu",
+     191,
+     ""
+    ],
+    [
+     "gondola.hu",
+     189,
+     ""
+    ],
+    [
+     "24.hu",
+     186,
+     "critical"
+    ],
+    [
+     "balk.hu",
+     173,
+     ""
+    ],
+    [
+     "portfolio.hu",
+     168,
+     "other"
+    ],
+    [
+     "mek.niif.hu",
+     166,
+     ""
+    ],
+    [
+     "demokrata.hu",
+     166,
+     ""
+    ]
+   ],
+   "top_repeated_lines": [
+    [
+     126,
+     "tartalmi kivonat"
+    ],
+    [
+     89,
+     "tartalomjegyzék"
+    ],
+    [
+     81,
+     "hozzászólások"
+    ],
+    [
+     80,
+     "további a témáról."
+    ],
+    [
+     76,
+     "0 thoughts on “ - ”"
+    ],
+    [
+     76,
+     "lehet, hogy érdekel."
+    ],
+    [
+     74,
+     "dobbantó program tematikus füzetek gaskó krisztina gönczöl enikő horváth h. atti"
+    ],
+    [
+     65,
+     "fontos információk."
+    ],
+    [
+     65,
+     "olvassa el is."
+    ],
+    [
+     64,
+     "a kormány ifjúságpolitikai keretprogramja 2012 a kormány ifjúságpolitikai keretp"
+    ],
+    [
+     63,
+     "megjegyzés küldése"
+    ],
+    [
+     60,
+     "kapcsolódó cikkek"
+    ],
+    [
+     60,
+     "mutatás kezdődik a ... oldaltól:"
+    ],
+    [
+     52,
+     "szlovénia-magyarország-horvátország szomszédsági program 2004-2006 keretében meg"
+    ],
+    [
+     48,
+     "együttműködés és partnerség tanulmány budapest, 2010. június tartalomjegyzék 1. "
+    ]
+   ]
+  },
+  "wikipedia": {
+   "all": {
+    "documents": 20000,
+    "characters": 50831456,
+    "words": 6517435,
+    "chars_per_doc": {
+     "mean": 2541.5728,
+     "p10": 160,
+     "median": 1057,
+     "p90": 5765
+    },
+    "docs_with": {
+     "latin1_o_u": 0.00395,
+     "latin1_o_u_dominant": 0.0002,
+     "circumflex_o": 0.01415,
+     "circumflex_o_dominant": 0.00795,
+     "mojibake": 0.0,
+     "replacement_char": 0.0,
+     "non_nfc": 0.0,
+     "cz_frequent": 0.01645,
+     "strong_swearing": 0.0007,
+     "slur": 0.00125,
+     "mild_swearing": 0.0015,
+     "email": 0.00045,
+     "phone": 0.0001
+    },
+    "per_million_words": {
+     "strong_swearing": 2.608388115876875,
+     "slur": 5.063341636702169,
+     "mild_swearing": 5.21677623175375
+    },
+    "boilerplate_keyword_lines": 0.0002584259551954,
+    "news_docs": {},
+    "news_chars": {}
+   },
+   "sample": {
+    "documents": 20000,
+    "hunspell_accepted_tokens": 0.9572844575962639,
+    "hunspell_accepted_tokens_all_words": 0.840309598277918,
+    "hunspell_doc_acceptance": {
+     "p10": 0.8705035971223022,
+     "p25": 0.9473684210526315,
+     "median": 0.9865771812080537
+    },
+    "docs_below_80_percent": 0.055502632238656306,
+    "low_acceptance_line_chars": 0.013972588154862218,
+    "repeated_line_chars": 0.02059307527999985
+   },
+   "groups": {
+    "all": {
+     "all": {
+      "documents": 20000,
+      "characters": 50831456,
+      "words": 6517435,
+      "chars_per_doc": {
+       "mean": 2541.5728,
+       "p10": 160,
+       "median": 1057,
+       "p90": 5765
+      },
+      "docs_with": {
+       "latin1_o_u": 0.00395,
+       "latin1_o_u_dominant": 0.0002,
+       "circumflex_o": 0.01415,
+       "circumflex_o_dominant": 0.00795,
+       "mojibake": 0.0,
+       "replacement_char": 0.0,
+       "non_nfc": 0.0,
+       "cz_frequent": 0.01645,
+       "strong_swearing": 0.0007,
+       "slur": 0.00125,
+       "mild_swearing": 0.0015,
+       "email": 0.00045,
+       "phone": 0.0001
+      },
+      "per_million_words": {
+       "strong_swearing": 2.608388115876875,
+       "slur": 5.063341636702169,
+       "mild_swearing": 5.21677623175375
+      },
+      "boilerplate_keyword_lines": 0.0002584259551954,
+      "news_docs": {},
+      "news_chars": {}
+     },
+     "sample": {
+      "documents": 20000,
+      "hunspell_accepted_tokens": 0.9572844575962639,
+      "hunspell_accepted_tokens_all_words": 0.840309598277918,
+      "hunspell_doc_acceptance": {
+       "p10": 0.8705035971223022,
+       "p25": 0.9473684210526315,
+       "median": 0.9865771812080537
+      },
+      "docs_below_80_percent": 0.055502632238656306,
+      "low_acceptance_line_chars": 0.013972588154862218,
+      "repeated_line_chars": 0.02059307527999985
+     }
+    }
+   },
+   "top_hosts": [],
+   "top_repeated_lines": [
+    [
+     8628,
+     "további információk"
+    ],
+    [
+     2568,
+     "kapcsolódó szócikkek"
+    ],
+    [
+     1533,
+     "a település népességének változása:"
+    ],
+    [
+     1241,
+     "pályafutása"
+    ],
+    [
+     990,
+     "külső hivatkozások"
+    ],
+    [
+     655,
+     "életpályája"
+    ],
+    [
+     630,
+     "sikerei, díjai"
+    ],
+    [
+     628,
+     "a település népessége az elmúlt években az alábbi módon változott:"
+    ],
+    [
+     579,
+     "megjelenése"
+    ],
+    [
+     477,
+     "előfordulása"
+    ],
+    [
+     433,
+     "a válogatottban"
+    ],
+    [
+     432,
+     "cselekmény"
+    ],
+    [
+     407,
+     "nevezetességei"
+    ],
+    [
+     368,
+     "diszkográfia"
+    ],
+    [
+     340,
+     "kapcsolódó állomások"
+    ]
+   ]
+  }
+ },
+ "bpe": {
+  "vocab_size": 32000,
+  "train_documents": 40000,
+  "train_chars_per_doc_cap": 5000,
+  "train_chars": 111559662,
+  "by_source": {
+   "fineweb2": {
+    "documents": 10000,
+    "tokens_per_word": 1.7330000609279224,
+    "chars_per_token": 4.3074645333028405
+   },
+   "fineweb2_hq": {
+    "documents": 10000,
+    "tokens_per_word": 1.7353928382252342,
+    "chars_per_token": 4.246492159124374
+   },
+   "hplt3_bin10": {
+    "documents": 10000,
+    "tokens_per_word": 1.6352448042227354,
+    "chars_per_token": 4.794972447552151
+   },
+   "wikipedia": {
+    "documents": 10000,
+    "tokens_per_word": 2.024005249038958,
+    "chars_per_token": 3.863998151122472
+   }
+  }
+ },
+ "extrapolation": {
+  "fineweb2": "30.9B words (FineWeb's word count) × 1.73 ≈ 53.6B tokens",
+  "fineweb2_hq": "2.34B words ≈ 4.1B tokens",
+  "hplt3 (all bins)": "296B characters / 4.79 ≈ 62B tokens if all bins tokenize like bin 10",
+  "hplt3 bin 10 (this file)": "2.11B characters ≈ 0.44B tokens",
+  "wikipedia": "577,098 articles, 3.77B wikitext characters × 0.39 plain-text ratio ≈ 1.48B characters ≈ 0.38B tokens"
+ }
+}

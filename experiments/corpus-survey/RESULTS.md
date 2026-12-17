@@ -171,3 +171,59 @@ elsewhere in the shard, and leaving the sites out roughly halves the measured go
 share. They stay in the
 list. Even with them, government-aligned sites are a quarter of the size of the critical ones by
 documents (0.63% against 2.30%), before the changed-sides sites are split by date (4.6).
+
+## Run 2026-12-17-105445: fixed measures
+
+- **Question:** what do the swearing and spelling numbers look like once the two measurement flaws
+  found in the first run are fixed?
+- **Changes**, everything else as run 2026-12-17-103247:
+  - `profanity.tsv`: patterns that ended in `\w*` now list their endings, so names and compounds that
+    share a stem no longer match (*Baszileiosz, Baszra, Rábaszentandrás, basszista, faszén,
+    faszerkezet, faszobor, Buzinkay, Buziásfürdő, Cigoli, Kurve, Gecinulus, Segger, köcsögduda*,
+    *Négerfalva*). *pina* and *franc* match only in lower case, which leaves out the names *Pina* and
+    *Franc*. A scratch test of 56 innocent and 42 offensive words passed. The tiers and the
+    commented-out patterns are unchanged. In the whole Wikipedia dump the pages with strong swearing
+    went from 0.70% to 0.14% (wikitext, scratch scan); the one ambiguous word left is *Baszta* (32
+    hits).
+  - Hunspell: the measure now judges lower-case words only. It leaves out capitalised words (mostly
+    names) and words hyphenated to what precedes them (*1990-ben, II-ben, EU-ban, Rákóczi-féle*).
+    A word followed by a period also counts as accepted when Hunspell accepts it with the period: the
+    dictionary knows *stb., kb., szerk., II.* The old all-words measure stays as its own row.
+  - Wikipedia conversion: tables are dropped, as `<ref>` and galleries already were. The survey
+    measures prose; whether tables belong in the corpus is for 4.3.
+- **Runtime:** 342 seconds.
+
+### Compared with run 2026-12-17-103247
+
+| Measure | FineWeb-2 | FineWeb2-HQ | HPLT bin 10 | Wikipedia |
+|---|---|---|---|---|
+| Hunspell, all words (old) | 91.97% | 91.26% | 95.07% | 80.31% → 84.03% |
+| Hunspell, new measure | 95.11% | 96.18% | 97.24% | 95.73% |
+| Document median, old → new | 95.3 → 98.8% | 93.3 → 99.0% | 96.5 → 98.7% | 83.3 → 98.7% |
+| Documents under 80%, old → new | 6.07 → 3.26% | 7.38 → 1.90% | 1.01 → 0.80% | 39.92 → 5.55% |
+| Strong swearing, documents | 1.70 → 1.39% | 0.75 → 0.44% | 1.75 → 1.00% | 0.48 → 0.07% |
+| Strong swearing per million words | 1,444 → 1,366 | 32 → 22 | 17.5 → 12.2 | 23.1 → 2.6 |
+| Slurs, documents | 0.60 → 0.56% | 0.23 → 0.19% | 0.58 → 0.45% | 0.19 → 0.12% |
+
+The web sources keep their numbers in the old row, because their text did not change; Wikipedia's
+old row moves because its tables are gone. Dropping them also shrank the Wikipedia sample by 13% of
+its characters (58.2M → 50.8M), lowered its tokens per word from 2.20 to 2.02, and lowered the
+Wikipedia estimate from 0.46B to 0.38B tokens. Everything else matches run 2026-12-17-103247.
+
+### Conclusions
+
+- **Spelling.** With names and suffixes out of the way, all four sources sit at 95–97% accepted
+  words and a document median near 99%, and the measure now separates documents: Wikipedia's
+  documents under 80% fell from 40% to 5.6%. The rest of Wikipedia's rejections, in a check of
+  1,500 articles, are mostly what they should be: English and Latin words, URL fragments, 19th-century
+  spelling (*mellynek, mértföldnyire*) and a few table leftovers. The measure is fit to use as a
+  filter signal in 4.3. HPLT's MT-labelled documents have the lowest spelling of its groups (94.6%).
+- **Spam stays.** With the fixed list, 14,447 FineWeb-2 documents (0.58%) have 30 or more strong
+  hits; they hold 52.3 million words (4.1% of the shard) and 97% of all strong hits. The finding of
+  the first run stands.
+- **Swearing outside spam is rare.** In FineWeb2-HQ 0.44% of documents, in Wikipedia 0.07%, mostly
+  quotations and titles. In HPLT the MT-labelled documents swear most (2.53%).
+- **Blind reading.** The same 90 documents were drawn again; four Wikipedia excerpts are shorter
+  because their tables are gone. Score the excerpts of this run:
+  `~/data/hubor/work/corpus-survey/2026-12-17-105445/blind.md`, into
+  `results/2026-12-17-105445/scores.md`.

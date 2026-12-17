@@ -66,8 +66,10 @@ TOTALS = {
 }
 
 WORD_RE = re.compile(r"[^\W\d_]+")
-# Words Hunspell can judge: Latin letters, including accented ones. Anything else counts as not Hungarian.
-LATIN_WORD_RE = re.compile(r"^[A-Za-zÀ-ɏ]+$")
+# Words Hunspell can judge: Latin letters, including accented ones, and an optional final period for
+# abbreviations (the dictionary knows "stb.", "kb.", "II."). Anything else counts as not Hungarian.
+LATIN_WORD_RE = re.compile(r"^[A-Za-zÀ-ɏ]+\.?$")
+HYPHENS = "-–"
 LATIN1_RE = re.compile(r"[õûÕÛ]")
 CIRCUMFLEX_RE = re.compile(r"[ôÔ]")
 DOUBLE_ACUTE_RE = re.compile(r"[őűŐŰ]")
@@ -310,7 +312,7 @@ def iter_wiki_pages(path: Path, limit: int | None) -> Iterator[tuple[str, str]]:
 
 
 WIKI_DROP_LINKS = ("fájl:", "kép:", "file:", "image:", "kategória:", "category:", "média:", "media:")
-WIKI_DROP_TAGS = {"ref", "gallery", "references", "math", "timeline", "imagemap", "score"}
+WIKI_DROP_TAGS = {"ref", "gallery", "references", "math", "timeline", "imagemap", "score", "table"}
 
 
 def wiki_to_text(item: tuple[str, str]) -> tuple[str, str, int]:
@@ -372,10 +374,31 @@ def reservoir(it: Iterable, k: int, rng: random.Random, sink: list) -> Iterator:
 # ------------------------------------------------------------------------------- sample analysis
 
 
+def judged_words(line: str) -> list[tuple[str, bool]]:
+    """The words the spelling measure judges, each with whether a period follows it.
+
+    Left out: words of one letter; capitalised words, which are mostly names; and words hyphenated to
+    what comes before them (1990-ben, II-ben, EU-ban, Rákóczi-féle), which are suffixes or compound
+    tails that Hunspell cannot judge alone. A word followed by a period also counts as accepted when
+    Hunspell accepts it with the period, as it does abbreviations.
+    """
+    out = []
+    for m in WORD_RE.finditer(line):
+        w, start, end = m.group(), m.start(), m.end()
+        if len(w) < 2 or w[0].isupper():
+            continue
+        if start >= 2 and line[start - 1] in HYPHENS and not line[start - 2].isspace():
+            continue
+        out.append((w, line[end:end + 1] == "."))
+    return out
+
+
 def words_task(texts: list[str]) -> collections.Counter:
     c: collections.Counter = collections.Counter()
     for t in texts:
         c.update(w for w in WORD_RE.findall(t) if len(w) >= 2)
+        for line in t.split("\n"):
+            c.update(w + "." for w, dot in judged_words(line) if dot)
     return c
 
 
@@ -407,12 +430,15 @@ def sample_task(texts: list[str]):
     rejected = _W["rejected"]
     out = []
     for text in texts:
-        total = accepted = 0
+        total = accepted = raw_total = raw_accepted = 0
         low_chars = 0
         keys = []
         for line in text.split("\n"):
-            ws = [w for w in WORD_RE.findall(line) if len(w) >= 2]
-            ok = sum(1 for w in ws if w not in rejected)
+            raw = [w for w in WORD_RE.findall(line) if len(w) >= 2]
+            raw_total += len(raw)
+            raw_accepted += sum(1 for w in raw if w not in rejected)
+            ws = judged_words(line)
+            ok = sum(1 for w, dot in ws if w not in rejected or (dot and w + "." not in rejected))
             total += len(ws)
             accepted += ok
             if len(ws) >= LOW_ACCEPTANCE_LINE_WORDS and ok / len(ws) < LOW_ACCEPTANCE:
@@ -421,7 +447,8 @@ def sample_task(texts: list[str]):
             if len(key) >= 10:
                 h = hashlib.blake2b(key.encode(), digest_size=8).hexdigest()
                 keys.append((h, len(line), key[:120]))
-        out.append({"tokens": total, "accepted": accepted, "low_chars": low_chars, "lines": keys})
+        out.append({"tokens": total, "accepted": accepted, "raw_tokens": raw_total, "raw_accepted": raw_accepted,
+                    "low_chars": low_chars, "lines": keys})
     return out
 
 
@@ -509,6 +536,8 @@ def sample_stats(rows: list[dict]) -> dict:
     return {
         "documents": len(rows),
         "hunspell_accepted_tokens": share(sum(r["accepted"] for r in rows), tokens),
+        "hunspell_accepted_tokens_all_words": share(sum(r["raw_accepted"] for r in rows),
+                                                    sum(r["raw_tokens"] for r in rows)),
         "hunspell_doc_acceptance": {"p10": pct(acc, 0.1), "p25": pct(acc, 0.25), "median": pct(acc, 0.5)},
         "docs_below_80_percent": share(sum(a < 0.8 for a in acc), len(acc)),
         "low_acceptance_line_chars": share(sum(r["low_chars"] for r in rows), chars),
@@ -591,7 +620,11 @@ def write_summary(path: Path, run: dict, stats: dict) -> None:
         row("Characters per token", lambda c: fmt(_get(stats, ("bpe", "by_source", c, "chars_per_token")), 2)),
     ]), ""]
     pr = lambda c, *ks: fmt(g(c, *ks), 2, percent=True)
-    md += ["## Encoding and spelling", "", table(["Measure"] + cols, [
+    md += ["## Encoding and spelling", "",
+           "Hunspell judges lower-case words; capitalised words (mostly names) and suffixes hyphenated to a "
+           "number or abbreviation (1990-ben) are left out, and abbreviations count with their period. The "
+           "first runs counted every word; that measure stays as its own row.", "",
+           table(["Measure"] + cols, [
         row("Any õ or û", lambda c: pr(c, "all", "docs_with", "latin1_o_u")),
         row("More õ, û than ő, ű (broken encoding)", lambda c: pr(c, "all", "docs_with", "latin1_o_u_dominant")),
         row("Any ô", lambda c: pr(c, "all", "docs_with", "circumflex_o")),
@@ -601,6 +634,8 @@ def write_summary(path: Path, run: dict, stats: dict) -> None:
         row("Not NFC", lambda c: pr(c, "all", "docs_with", "non_nfc")),
         row("1%+ of words with cz (old spelling?)", lambda c: pr(c, "all", "docs_with", "cz_frequent")),
         row("Hunspell: accepted word tokens", lambda c: pr(c, "sample", "hunspell_accepted_tokens")),
+        row("Hunspell: accepted, all words (first measure)",
+            lambda c: pr(c, "sample", "hunspell_accepted_tokens_all_words")),
         row("Hunspell: document median", lambda c: pr(c, "sample", "hunspell_doc_acceptance", "median")),
         row("Hunspell: document p10", lambda c: pr(c, "sample", "hunspell_doc_acceptance", "p10")),
         row("Documents under 80% accepted", lambda c: pr(c, "sample", "docs_below_80_percent")),
