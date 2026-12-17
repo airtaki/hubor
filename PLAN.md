@@ -92,7 +92,8 @@ long before HUBOR exists.
   - **v1**, about 3 to 8B tokens, from the best-scored web text, Wikipedia and ParlaMint. It feeds the
     tokenizer (phase 5) and the 125M pilot, so the whole road can be tried early. After steps 3 to 6 it
     holds 12.6B characters, about 2.7B tokens by estimate: under the plan, but above the pilot's 2.5B.
-    After the held-out sets (step 7) train holds 12.5B characters, still about 2.7B tokens.
+    After the held-out sets (step 7) train holds 12.5B characters, still about 2.7B tokens. Built as
+    `corpus-v1` on 2026-12-17.
   - **v2**, at least 14B distinct tokens if the 702M model is to be trained on new text, from the
     larger web sources with our own selection. If v2 stays well below that, the next size is 336M.
   Tokens are counted with our own tokenizer, which comes after v1. Until then sizes are recorded in
@@ -155,6 +156,9 @@ long before HUBOR exists.
      `experiments/corpus-split/RESULTS.md`.
   8. **Mix and version:** source weights, sharded Parquet files and a `MANIFEST.json` with every count
      and filter setting. This is `corpus-v1`; v2 follows the same road with the larger sources.
+     Built 2026-12-17 (`~/data/hubor/corpus/v1/`, manifest in `corpus/manifests/corpus-v1.json`):
+     12.50B characters and 1.72B words of train, weights web 1, Wikipedia 2, ParlaMint 1. Results in
+     `experiments/corpus-build/RESULTS.md`.
 
 ### 5. Tokenizer
 

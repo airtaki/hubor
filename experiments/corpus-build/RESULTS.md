@@ -47,3 +47,47 @@ each shard's slice back) failed the same way, because a slice keeps its offsets 
 separately, which gives a compact column that casts back to `string`. A full check build with the fix
 (uncommitted code, to a scratch folder, deleted afterwards) ran in 88 s and gave the counts expected;
 the real build runs after the fix is committed.
+
+## Build 2026-12-17-205704: corpus-v1
+
+Commit `a9f57c6` (clean tree), 88 s. Output `~/data/hubor/corpus/v1/` (5.9 GB, 33 shards), manifest
+copied to `corpus/manifests/corpus-v1.json`.
+
+| Split | Source | Documents | Words | Characters | Shards |
+|---|---|---|---|---|---|
+| train | fineweb2_hq | 3,545,521 | 1,511,766,282 | 10,927,044,633 | 22 |
+| train | wikipedia | 394,553 | 179,409,248 | 1,347,195,241 | 3 |
+| train | parlamint | 565 | 30,074,930 | 223,896,000 | 1 |
+| validation | fineweb2_hq | 3,643 | 1,574,039 | 11,325,252 | 1 |
+| validation | wikipedia | 1,984 | 863,178 | 6,468,838 | 1 |
+| validation | parlamint | 8 | 394,034 | 2,940,604 | 1 |
+| test | fineweb2_hq | 3,560 | 1,335,544 | 9,675,186 | 1 |
+| test | wikipedia | 1,988 | 878,577 | 6,555,977 | 1 |
+| test | parlamint | 6 | 359,678 | 2,693,640 | 1 |
+| fresh | wikipedia | 3,549 | 2,021,692 | 15,406,794 | 1 |
+
+Against the expectations:
+
+- **Train documents and characters: as expected**, 3,940,639 and 12.50B (ParlaMint 26,095 characters
+  longer for the added spaces).
+- **Words: missed.** 1.72B, not 1.9B. Web text has 7.2 characters per word with its space, not 6.5; the
+  6.5 was a guess, not a measurement.
+- **ParlaMint: 26,946 spaces added**, 26,095 in train as measured before and 851 in validation and test.
+- **Shards and mix: as expected.** 22, 3 and 1 train shards. Weighted characters 13.85B: web 78.9%,
+  Wikipedia 19.5%, ParlaMint 1.6%, about 3.0B tokens by estimate.
+- **Size and time:** 5.9 GB in 88 s; the estimate was 7 GB in a few minutes.
+
+**Checks after the build:**
+
+- All 33 shard checksums match the manifest.
+- None of the 14,738 held-out ids is in train.
+- Validation, test and fresh hold exactly the ids of the held-out list.
+- No glued sentence end is left in ParlaMint train.
+- The first web shard spans all crawl years (2013 to 2024), as a random sample should.
+
+## Conclusion
+
+`corpus-v1` is built and recorded: 12.50B characters and 1.72B words of train, about 2.7B tokens by
+estimate (3.0B weighted), with fixed validation, test and fresh sets. Phase 5 (tokenizer) reads it
+from `~/data/hubor/corpus/v1/`; its first shards are a random sample of each source. The real token
+count comes with the tokenizer.

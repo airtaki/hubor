@@ -1,0 +1,456 @@
+{
+  "name": "corpus-v1",
+  "built": "2026-12-17T20:57:04",
+  "run": "2026-12-17-205704",
+  "label": "corpus-v1: the v1 split in hash order, Wikipedia weight 2, ParlaMint sentence spaces",
+  "builder": "corpus/hubor_corpus/build.py",
+  "git": {
+    "commit": "a9f57c6fe13a4d81ae9fc8cb9a8b848d447cf01e",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "input": "/Users/taki/data/hubor/work/split/v1",
+  "pipeline": [
+    {
+      "step": "clean",
+      "experiment": "experiments/corpus-clean",
+      "run": "2026-12-17-133039"
+    },
+    {
+      "step": "quality measurement",
+      "experiment": "experiments/corpus-quality",
+      "run": "2026-12-17-134258"
+    },
+    {
+      "step": "quality selection",
+      "experiment": "experiments/corpus-quality",
+      "run": "2026-12-17-151219"
+    },
+    {
+      "step": "dedup measurement",
+      "experiment": "experiments/corpus-dedup",
+      "run": "2026-12-17-151259"
+    },
+    {
+      "step": "dedup",
+      "experiment": "experiments/corpus-dedup",
+      "run": "2026-12-17-151746"
+    },
+    {
+      "step": "politics measurement",
+      "experiment": "experiments/corpus-politics",
+      "run": "2026-12-17-154336"
+    },
+    {
+      "step": "politics selection",
+      "experiment": "experiments/corpus-politics",
+      "run": "2026-12-17-155817"
+    },
+    {
+      "step": "split",
+      "experiment": "experiments/corpus-split",
+      "run": "2026-12-17-201208"
+    }
+  ],
+  "held_out_ids": "experiments/corpus-split/results/2026-12-17-201208/held-out-ids.tsv",
+  "order": "ascending blake2b-64 of 'order:' + id, within each split and source",
+  "schema": {
+    "id": "source document id",
+    "source": "fineweb2_hq, wikipedia or parlamint",
+    "url": "page URL",
+    "date": "crawl date (web) or sitting day (ParlaMint)",
+    "text": "document text",
+    "chars": "Unicode characters of text",
+    "words": "whitespace-separated tokens of text",
+    "quality_score": "FineWeb2-HQ classifier score (web only)"
+  },
+  "text_changes": {
+    "parlamint_sentence_spaces_added": 26946
+  },
+  "sources": {
+    "fineweb2_hq": {
+      "name": "FineWeb2-HQ hun_Latn",
+      "licence": "ODC-By 1.0 (collection); text by its authors, used under the EU text and data mining exception",
+      "revision": "epfml/FineWeb2-HQ@c0c06e94fd3a44ae9e802b2b0fc533817601eb5e",
+      "weight": 1
+    },
+    "wikipedia": {
+      "name": "Hungarian Wikipedia",
+      "licence": "CC BY-SA 4.0, the Wikipedia contributors",
+      "revision": "huwiki-20261201-pages-articles.xml.bz2",
+      "weight": 2
+    },
+    "parlamint": {
+      "name": "ParlaMint-HU 4.1",
+      "licence": "CC BY 4.0",
+      "revision": "http://hdl.handle.net/11356/1912",
+      "weight": 1
+    }
+  },
+  "train_mix": {
+    "fineweb2_hq": {
+      "weight": 1,
+      "chars": 10927044633,
+      "share_of_mix": 0.7892
+    },
+    "wikipedia": {
+      "weight": 2,
+      "chars": 1347195241,
+      "share_of_mix": 0.1946
+    },
+    "parlamint": {
+      "weight": 1,
+      "chars": 223896000,
+      "share_of_mix": 0.0162
+    },
+    "weighted_chars": 13845331115
+  },
+  "splits": {
+    "train": {
+      "fineweb2_hq": {
+        "docs": 3545521,
+        "chars": 10927044633,
+        "words": 1511766282,
+        "shards": [
+          {
+            "file": "train/fineweb2_hq/shard-00000.parquet",
+            "docs": 164223,
+            "chars": 499999341,
+            "words": 69203516,
+            "bytes": 255609229,
+            "sha256": "1b51f6c29964be4579da873f88b8989f7bee6dab56d3b869d433c7af7ffbc7dd"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00001.parquet",
+            "docs": 161980,
+            "chars": 499956231,
+            "words": 69161807,
+            "bytes": 254806399,
+            "sha256": "e38b74d3c6d948214357b7c9e2931a60433e8610a120f80f3130d4610926d44f"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00002.parquet",
+            "docs": 162587,
+            "chars": 499999094,
+            "words": 69171715,
+            "bytes": 255196831,
+            "sha256": "03401fccb5f1780f9fad50f0b0afbddd912cbd36f4f618b2c0208fbaf48b9c8e"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00003.parquet",
+            "docs": 161800,
+            "chars": 499937760,
+            "words": 69183419,
+            "bytes": 255127883,
+            "sha256": "a8e0907827985ec7fb7736d24a58b33569524e426b8732afef02f51bf65ca84b"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00004.parquet",
+            "docs": 162195,
+            "chars": 499999712,
+            "words": 69179556,
+            "bytes": 255379236,
+            "sha256": "d1386d3a917a8372400553cb24dfdcb3084ce04203b3a3a37bcbe680cccad10c"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00005.parquet",
+            "docs": 162644,
+            "chars": 499999982,
+            "words": 69207521,
+            "bytes": 255443259,
+            "sha256": "dd7946e00d3fbbaa6f03d74ac0f5b967608b07e9f75cf48a56d5313ec9a4e992"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00006.parquet",
+            "docs": 163696,
+            "chars": 499998550,
+            "words": 69115347,
+            "bytes": 255459941,
+            "sha256": "81c321415cdd9d25e9530819c2a0540c7af2c0044b877ccf874891ffa066416d"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00007.parquet",
+            "docs": 161285,
+            "chars": 499995905,
+            "words": 69206696,
+            "bytes": 254771234,
+            "sha256": "51008387a1975ba4bb531c1c4c9d507d7f9bc174bb07eb17393a77731a3c26a3"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00008.parquet",
+            "docs": 163598,
+            "chars": 499999228,
+            "words": 69149576,
+            "bytes": 255441494,
+            "sha256": "abe82298abc987534838d2b9fbcbeeb15620be4b5fd331cdd6cb6d25fbad162e"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00009.parquet",
+            "docs": 159898,
+            "chars": 499998963,
+            "words": 69108230,
+            "bytes": 254402600,
+            "sha256": "620c390af1664bf2aee61ad16a8c7b1e090442164e52874228727d48791e3f98"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00010.parquet",
+            "docs": 161677,
+            "chars": 499999248,
+            "words": 69171405,
+            "bytes": 254880453,
+            "sha256": "8ed17027cdd3b6b098187ebe4b3dfc2e79471c465fc5d49c421151c55a328fbe"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00011.parquet",
+            "docs": 162387,
+            "chars": 499993234,
+            "words": 69108518,
+            "bytes": 254790551,
+            "sha256": "dc6c860f2b48b35c16b0c43cd00bc5a4c16192d141fb34991c852e5e1911c299"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00012.parquet",
+            "docs": 161937,
+            "chars": 499999343,
+            "words": 69187092,
+            "bytes": 255096396,
+            "sha256": "74d5ba86bba347cbc3ed236a938e59d7d2c1632f323f07ce5ade9d73cb4426dc"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00013.parquet",
+            "docs": 161061,
+            "chars": 499999709,
+            "words": 69166193,
+            "bytes": 254777107,
+            "sha256": "10afc1e2a48393b0f5b153ab9ba767751c45e8febfe24c1a959edc4748915b67"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00014.parquet",
+            "docs": 160995,
+            "chars": 499999467,
+            "words": 69162725,
+            "bytes": 254906968,
+            "sha256": "2c0248387018ee4503841e0cd65c2c637517d06310baa254341376305b826e06"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00015.parquet",
+            "docs": 162679,
+            "chars": 499997856,
+            "words": 69216021,
+            "bytes": 255358779,
+            "sha256": "2f02a1682f80d78ab29522517ca3922d09f24dbae56367a2c4fa3d2e89b2bf9e"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00016.parquet",
+            "docs": 162817,
+            "chars": 499993737,
+            "words": 69214974,
+            "bytes": 255528138,
+            "sha256": "8156b6f80ec9f9af3979835716c88800106ac235804d2e71fe28b59482baa3a7"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00017.parquet",
+            "docs": 162238,
+            "chars": 499993277,
+            "words": 69236607,
+            "bytes": 255427445,
+            "sha256": "a753ed9eb59151d2a57a0e8fa24238b678de0d4a0fc2a13184bd5439f8f66bf7"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00018.parquet",
+            "docs": 164664,
+            "chars": 499998438,
+            "words": 69174537,
+            "bytes": 255701535,
+            "sha256": "723508165daff3cde448c83b63de507ef0f0267ef4d5b642ab06306aa4450485"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00019.parquet",
+            "docs": 161387,
+            "chars": 499997821,
+            "words": 69155040,
+            "bytes": 254700653,
+            "sha256": "a102be45132ffbb05827c2afffa8b185f1606e6c8ed2870109d8da5637e3ac1b"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00020.parquet",
+            "docs": 163392,
+            "chars": 499997521,
+            "words": 69196661,
+            "bytes": 255569246,
+            "sha256": "800a8707a2e2723144269af1d5069c86598cb1d905fcd85c2523cf0a44266a5a"
+          },
+          {
+            "file": "train/fineweb2_hq/shard-00021.parquet",
+            "docs": 136381,
+            "chars": 427190216,
+            "words": 59089126,
+            "bytes": 217386863,
+            "sha256": "e5ca81e67516cdd2f46dfbe20aed223877d0f4fc5ba9227e5efa284490ddfa3d"
+          }
+        ]
+      },
+      "wikipedia": {
+        "docs": 394553,
+        "chars": 1347195241,
+        "words": 179409248,
+        "shards": [
+          {
+            "file": "train/wikipedia/shard-00000.parquet",
+            "docs": 146975,
+            "chars": 499997704,
+            "words": 66607483,
+            "bytes": 252486845,
+            "sha256": "d1d6dd4ebd97d94b9129c0a8a33a1eb3005dbf6fa3ed945b135baf2a8a1fda95"
+          },
+          {
+            "file": "train/wikipedia/shard-00001.parquet",
+            "docs": 146095,
+            "chars": 499995661,
+            "words": 66532876,
+            "bytes": 252035387,
+            "sha256": "f0b8fd6fa6c81aae7b324e4d16d4d1713b156648b6a52f9e8316db368f005ce9"
+          },
+          {
+            "file": "train/wikipedia/shard-00002.parquet",
+            "docs": 101483,
+            "chars": 347201876,
+            "words": 46268889,
+            "bytes": 175270559,
+            "sha256": "02207a6ecff749cdc21db7ba95f1f17d9c0f6c7ad4c4aae9b603ac28bd2303ca"
+          }
+        ]
+      },
+      "parlamint": {
+        "docs": 565,
+        "chars": 223896000,
+        "words": 30074930,
+        "shards": [
+          {
+            "file": "train/parlamint/shard-00000.parquet",
+            "docs": 565,
+            "chars": 223896000,
+            "words": 30074930,
+            "bytes": 86804782,
+            "sha256": "ea61f6705f7a710bc573646a01c7fdf1e7f653885ad2d47bdcafffdf8039b811"
+          }
+        ]
+      }
+    },
+    "validation": {
+      "fineweb2_hq": {
+        "docs": 3643,
+        "chars": 11325252,
+        "words": 1574039,
+        "shards": [
+          {
+            "file": "validation/fineweb2_hq/shard-00000.parquet",
+            "docs": 3643,
+            "chars": 11325252,
+            "words": 1574039,
+            "bytes": 5829349,
+            "sha256": "648bdaab51a432c8fe1459dd4f5fef0c3977c97f6733cb6e6da3c59776c08ca0"
+          }
+        ]
+      },
+      "wikipedia": {
+        "docs": 1984,
+        "chars": 6468838,
+        "words": 863178,
+        "shards": [
+          {
+            "file": "validation/wikipedia/shard-00000.parquet",
+            "docs": 1984,
+            "chars": 6468838,
+            "words": 863178,
+            "bytes": 3331388,
+            "sha256": "d12a1702191b106629cc97bf191b3389251ea9d1f82bf28558cd4ac4fe62c10e"
+          }
+        ]
+      },
+      "parlamint": {
+        "docs": 8,
+        "chars": 2940604,
+        "words": 394034,
+        "shards": [
+          {
+            "file": "validation/parlamint/shard-00000.parquet",
+            "docs": 8,
+            "chars": 2940604,
+            "words": 394034,
+            "bytes": 1136413,
+            "sha256": "67d079ca856a415f359625f500e471a7fb5c8540714347d3d354040dd224e201"
+          }
+        ]
+      }
+    },
+    "test": {
+      "fineweb2_hq": {
+        "docs": 3560,
+        "chars": 9675186,
+        "words": 1335544,
+        "shards": [
+          {
+            "file": "test/fineweb2_hq/shard-00000.parquet",
+            "docs": 3560,
+            "chars": 9675186,
+            "words": 1335544,
+            "bytes": 5024146,
+            "sha256": "74094a4044bd6458b0fc13a866e6c6bcfe77a3ee0eeb6b2761b8abdee64319de"
+          }
+        ]
+      },
+      "wikipedia": {
+        "docs": 1988,
+        "chars": 6555977,
+        "words": 878577,
+        "shards": [
+          {
+            "file": "test/wikipedia/shard-00000.parquet",
+            "docs": 1988,
+            "chars": 6555977,
+            "words": 878577,
+            "bytes": 3327652,
+            "sha256": "02840563f12acbfa6e92829056120f2936bddd37fc173a6eca540459aa5a84cb"
+          }
+        ]
+      },
+      "parlamint": {
+        "docs": 6,
+        "chars": 2693640,
+        "words": 359678,
+        "shards": [
+          {
+            "file": "test/parlamint/shard-00000.parquet",
+            "docs": 6,
+            "chars": 2693640,
+            "words": 359678,
+            "bytes": 1023549,
+            "sha256": "70d58a6da806f3fed0910a9380debf3acfd2e2bfc370373533221f4275c1e13c"
+          }
+        ]
+      }
+    },
+    "fresh": {
+      "wikipedia": {
+        "docs": 3549,
+        "chars": 15406794,
+        "words": 2021692,
+        "shards": [
+          {
+            "file": "fresh/wikipedia/shard-00000.parquet",
+            "docs": 3549,
+            "chars": 15406794,
+            "words": 2021692,
+            "bytes": 7090265,
+            "sha256": "75a01392fd2570ee82329fbf47376a6cc2219a1cd3c888adce5bfcf2c4f9857a"
+          }
+        ]
+      }
+    }
+  }
+}
