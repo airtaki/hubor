@@ -137,8 +137,16 @@ def load_host_list(path: Path) -> dict[str, str]:
     return out
 
 
+# A page that says itself that it was machine translated (Microsoft support, Tripadvisor reviews, …).
+# Found while reading the repeated paragraphs of step 4.5; see experiments/corpus-dedup/RESULTS.md.
+MT_NOTICE_RE = re.compile(
+    r"gépi fordítással (?:lett|készült)|gépi fordítás jognyilatkozata|értékelések gépi fordításai"
+    r"|által készített fordításokat tartalmazhat|automatikusan (?:lett )?lefordít|gépi fordítást használ",
+    re.IGNORECASE)
+
+
 def drop_reason(decision: str | None, suspect: bool, judged: int, acceptance: float | None,
-                old_spelling: bool, min_acceptance: float) -> str | None:
+                old_spelling: bool, min_acceptance: float, mt_notice: bool = False) -> str | None:
     """Why a FineWeb2-HQ document is dropped, or None to keep it. Host reasons come first.
 
     A listed decision wins; a suspect host that is not listed as keep is dropped as suspected machine
@@ -148,6 +156,8 @@ def drop_reason(decision: str | None, suspect: bool, judged: int, acceptance: fl
         return {"mt": "mt", "wiki-copy": "wiki-copy", "drop": "host-drop"}[decision]
     if suspect and decision != "keep":
         return "mt-suspect"
+    if mt_notice:
+        return "mt-notice"
     if judged >= MIN_JUDGED and acceptance is not None and acceptance < min_acceptance:
         return "spelling"
     if old_spelling:
@@ -163,7 +173,7 @@ def blind_excerpt(text: str) -> str:
 
 
 def stratum_of(reason: str | None) -> str:
-    if reason in ("mt", "mt-suspect"):
+    if reason in ("mt", "mt-suspect", "mt-notice"):
         return "dropped-mt"
     if reason == "spelling":
         return "dropped-spelling"
@@ -264,7 +274,7 @@ def select_task(path: str) -> dict:
     blind: dict[str, list] = collections.defaultdict(list)
     for i, host in enumerate(hosts):
         reason = drop_reason(_W["host_list"].get(host), host in _W["suspects"], judged[i], acc[i], old[i],
-                             _W["min_acceptance"])
+                             _W["min_acceptance"], MT_NOTICE_RE.search(texts[i]) is not None)
         c = counts[reason or "kept"]
         c[0] += 1
         c[1] += chars[i]
@@ -575,7 +585,8 @@ def select(args: argparse.Namespace) -> None:
 
 
 REASONS = [("kept", "Kept"), ("mt", "Host list: machine translation"),
-           ("mt-suspect", "Suspect host, not listed as keep"), ("wiki-copy", "Host list: Wikipedia copy"),
+           ("mt-suspect", "Suspect host, not listed as keep"),
+           ("mt-notice", "The page says it is machine translated"), ("wiki-copy", "Host list: Wikipedia copy"),
            ("host-drop", "Host list: other"), ("spelling", "Spelling acceptance under the threshold"),
            ("old-spelling", "Old spelling")]
 

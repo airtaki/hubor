@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-17-151219",
+  "label": "4.4 selection v1, rerun with the mt-notice rule from step 4.5",
+  "startedAt": "2026-12-17T15:12:19",
+  "finishedAt": "2026-12-17T15:12:53",
+  "input": "/Users/taki/data/hubor/work/clean/v1",
+  "measurement": "2026-12-17-134258",
+  "output": "/Users/taki/data/hubor/work/quality/v1/fineweb2_hq",
+  "workDir": "/Users/taki/data/hubor/work/quality/2026-12-17-151219",
+  "files": 4562,
+  "timingsSeconds": {
+    "select": 33.9
+  },
+  "settings": {
+    "min_acceptance": 0.6,
+    "min_judged": 20,
+    "blind_per_stratum": 20
+  },
+  "hostList": {
+    "path": "corpus/lists/hosts.tsv",
+    "sha256": "f148a2c52753416760d8f69cc509980f0ecf6aeb4cff02fe15be2a987ae6e316",
+    "hosts": 314,
+    "not_suspect": []
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "ff265ee014946f5efc479557536481e13126066b",
+    "dirty": true
+  }
+}

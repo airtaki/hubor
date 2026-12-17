@@ -1,0 +1,77 @@
+{
+  "plan": {
+    "paragraph_copies_removed": 4192520,
+    "exact_copy_documents": 21103
+  },
+  "protected_ngrams": 11071,
+  "sources": {
+    "wikipedia": {
+      "docs_in": 402074,
+      "chars_in": 1375626850,
+      "docs_out": 402074,
+      "chars_out": 1375626850,
+      "para": {},
+      "drop_docs": {},
+      "drop_chars": {},
+      "align_in": {
+        "": 1375626850
+      },
+      "align_out": {
+        "": 1375626850
+      }
+    },
+    "parlamint": {
+      "docs_in": 579,
+      "chars_in": 229503298,
+      "docs_out": 579,
+      "chars_out": 229503298,
+      "para": {},
+      "drop_docs": {},
+      "drop_chars": {},
+      "align_in": {
+        "": 229503298
+      },
+      "align_out": {
+        "": 229503298
+      }
+    },
+    "fineweb2_hq": {
+      "docs_in": 3914171,
+      "chars_in": 12496658914,
+      "docs_out": 3571043,
+      "chars_out": 11046297039,
+      "para": {
+        "copy": 1150689323,
+        "boilerplate": 77695342,
+        "repeat": 12574049,
+        "edited-copy": 11820418
+      },
+      "drop_docs": {
+        "mostly-removed": 320841,
+        "too-short": 1184,
+        "exact-copy": 21103
+      },
+      "drop_chars": {
+        "mostly-removed": 952069074,
+        "too-short": 404094,
+        "exact-copy": 124919161
+      },
+      "align_in": {
+        "": 11008191235,
+        "changed": 507911484,
+        "government": 91140873,
+        "critical": 730425993,
+        "other": 149595059,
+        "public": 9394270
+      },
+      "align_out": {
+        "": 9919901895,
+        "changed": 433587375,
+        "government": 65961211,
+        "critical": 487600090,
+        "other": 130603599,
+        "public": 8642869
+      }
+    }
+  }
+}

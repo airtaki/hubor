@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-17-150116",
+  "label": "4.5 measurement: selected HQ v1, Wikipedia and ParlaMint from clean v1",
+  "startedAt": "2026-12-17T15:01:16",
+  "finishedAt": "2026-12-17T15:02:25",
+  "inputs": {
+    "wikipedia": "/Users/taki/data/hubor/work/clean/v1/wikipedia",
+    "parlamint": "/Users/taki/data/hubor/work/clean/v1/parlamint",
+    "fineweb2_hq": "/Users/taki/data/hubor/work/quality/v1/fineweb2_hq"
+  },
+  "files": 6575,
+  "workDir": "/Users/taki/data/hubor/work/dedup/2026-12-17-150116",
+  "settings": {
+    "min_paragraph_chars": 100,
+    "thresholds": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "priority": {
+      "wikipedia": 0,
+      "parlamint": 1,
+      "fineweb2_hq": 2
+    }
+  },
+  "timingsSeconds": {
+    "keys": 38.9,
+    "aggregate": 4.1,
+    "examples": 20.9
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "ff265ee014946f5efc479557536481e13126066b",
+    "dirty": true
+  }
+}

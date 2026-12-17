@@ -133,8 +133,11 @@ long before HUBOR exists.
      suspect rule, a Hunspell threshold against foreign-language pages, and the old-spelling flag;
      the FineWeb2-HQ score is kept for weighting. HPLT scores and register labels, and a quality
      classifier for fluent junk, are for v2. Results in `experiments/corpus-quality/RESULTS.md`.
-  5. **Deduplication across sources** (MinHash and exact matches), including Wikipedia copies on the
-     web, and decontamination against the dialogues, the character test and the held-out sets.
+  5. **Deduplication across sources:** for v1 by paragraph (100+ characters) and whole document across
+     FineWeb2-HQ, Wikipedia and ParlaMint: boilerplate in 100+ documents removed, one copy of the rest
+     kept in the most original holder, web copies of Wikipedia removed, near-copies dropped; and
+     decontamination (13 words in a row) against the dialogues, `personality.md` and `phrases.md`;
+     the character test and the held-out sets join the check once they exist. MinHash is for v2. Results in `experiments/corpus-dedup/RESULTS.md`.
   6. **Political balance:** decided from the survey's numbers, either a quota per side or leaving daily
      political news out.
   7. **Held-out sets:** validation and test per source, chosen by a hash of the document id, plus one

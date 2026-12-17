@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-17-151746",
+  "label": "4.5 deduplication v1: boilerplate at 100, keeper by lowest repeated share, 13-word decontamination",
+  "startedAt": "2026-12-17T15:17:46",
+  "finishedAt": "2026-12-17T15:19:24",
+  "inputs": {
+    "wikipedia": "/Users/taki/data/hubor/work/clean/v1/wikipedia",
+    "parlamint": "/Users/taki/data/hubor/work/clean/v1/parlamint",
+    "fineweb2_hq": "/Users/taki/data/hubor/work/quality/v1/fineweb2_hq"
+  },
+  "output": "/Users/taki/data/hubor/work/dedup/v1",
+  "files": 6575,
+  "workDir": "/Users/taki/data/hubor/work/dedup/2026-12-17-151746",
+  "settings": {
+    "min_paragraph_chars": 100,
+    "boilerplate_docs": 100,
+    "max_removed_share": 0.5,
+    "min_doc_chars": 200,
+    "ngram": 13,
+    "protected": [
+      "sources/dialogues.md",
+      "sources/personality.md",
+      "sources/phrases.md"
+    ],
+    "priority": {
+      "wikipedia": 0,
+      "parlamint": 1,
+      "fineweb2_hq": 2
+    }
+  },
+  "timingsSeconds": {
+    "keys": 39.6,
+    "plan": 5.3,
+    "run": 53.5
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "ff265ee014946f5efc479557536481e13126066b",
+    "dirty": true
+  }
+}

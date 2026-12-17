@@ -224,3 +224,24 @@ v1 FineWeb2-HQ is 12.5B characters (68.6% of the cleaned text). Machine translat
 dominant problem of the Hungarian web text and a reviewed host list removes most of it with high
 precision; Hunspell acceptance finds pages in other languages, not bad Hungarian. Fluent junk that
 passes both remains, as in the survey, and needs a classifier (v2).
+
+## Rule added in step 4.5: pages that say they are machine translated
+
+Reading the repeated paragraphs in step 4.5 ([corpus-dedup](../corpus-dedup/RESULTS.md)) showed
+notices such as "Ez az oldal gépi fordítással lett lefordítva" (Microsoft support) and "A
+szolgáltatás a Google által készített fordításokat tartalmazhat" (Tripadvisor) on kept pages. The
+developer approved a new reason, `mt-notice`: a document whose text matches `MT_NOTICE_RE` in
+`quality.py` is dropped. It is checked after the host reasons and before spelling. The output of run
+2026-12-17-143831 was moved to `~/data/hubor/work/quality/2026-12-17-143831/fineweb2_hq`, and the
+selection was run again with the same measurement, host list and threshold.
+
+Expectations, written before the run: `mt-notice` drops about 10,200 documents and 30M characters
+(0.24%), the 10,218 documents and 30.2M characters a scan of the kept output found; kept falls by as
+much; the host reasons are unchanged to the document; spelling and old spelling fall by a few
+documents at most. The blind sample of this run is not read again: the only change is one rule.
+
+Run 2026-12-17-151219 ([`summary.md`](results/2026-12-17-151219/summary.md)), 34 s: `mt-notice`
+dropped 10,220 documents and 30,206,579 characters (0.24% of what run 2026-12-17-143831 kept, 0.17%
+of the input), as expected. Kept: 3,914,171 documents, 12,496,658,914 characters. The host reasons are
+unchanged to the document; two documents moved from spelling or old spelling to `mt-notice`. This
+run's output in `~/data/hubor/work/quality/v1/fineweb2_hq` is the input of step 4.5.

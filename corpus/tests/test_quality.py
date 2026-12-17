@@ -34,6 +34,15 @@ def test_drop_reason():
     assert drop_reason(None, False, 19, 0.10, False, 0.6) is None
     assert drop_reason(None, False, 100, None, True, 0.6) == "old-spelling"
     assert drop_reason(None, False, 100, 0.99, False, 0.6) is None
+    assert drop_reason(None, False, 100, 0.99, False, 0.6, True) == "mt-notice"
+    assert drop_reason("mt", False, 100, 0.99, False, 0.6, True) == "mt"
+
+
+def test_mt_notice():
+    from hubor_corpus.quality import MT_NOTICE_RE
+    assert MT_NOTICE_RE.search("Megjegyzés: Ez az oldal gépi fordítással lett lefordítva, ezért hibás lehet.")
+    assert MT_NOTICE_RE.search("A szolgáltatás a Google által készített fordításokat tartalmazhat.")
+    assert not MT_NOTICE_RE.search("A gépi fordítás minősége sokat javult az elmúlt években.")
 
 
 def test_load_host_list(tmp_path):

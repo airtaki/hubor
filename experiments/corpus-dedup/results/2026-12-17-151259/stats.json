@@ -1,0 +1,88 @@
+{
+  "sources": {
+    "wikipedia": {
+      "docs": 402074,
+      "chars": 1375626850,
+      "paragraphs": 3146408,
+      "paragraph_chars": 1163189917,
+      "intra_doc_repeat_chars": 302548
+    },
+    "parlamint": {
+      "docs": 579,
+      "chars": 229503298,
+      "paragraphs": 99740,
+      "paragraph_chars": 228275062,
+      "intra_doc_repeat_chars": 52909
+    },
+    "fineweb2_hq": {
+      "docs": 3914171,
+      "chars": 12496658914,
+      "paragraphs": 34150441,
+      "paragraph_chars": 11279993097,
+      "intra_doc_repeat_chars": 17631708
+    }
+  },
+  "distinct_paragraphs": 33160024,
+  "repeated_paragraphs": 2037045,
+  "buckets": {
+    "5-9": {
+      "paragraphs": 156348,
+      "web_chars": 293649927,
+      "web_extra_copy_chars": 246937178
+    },
+    "2": {
+      "paragraphs": 1393456,
+      "web_chars": 825768599,
+      "web_extra_copy_chars": 417456980
+    },
+    "20-49": {
+      "paragraphs": 7756,
+      "web_chars": 57749091,
+      "web_extra_copy_chars": 55727358
+    },
+    "3-4": {
+      "paragraphs": 442438,
+      "web_chars": 418374274,
+      "web_extra_copy_chars": 291615149
+    },
+    "10-19": {
+      "paragraphs": 34483,
+      "web_chars": 131900106,
+      "web_extra_copy_chars": 121210886
+    },
+    "100+": {
+      "paragraphs": 1050,
+      "web_chars": 75682946,
+      "web_extra_copy_chars": 75410691
+    },
+    "50-99": {
+      "paragraphs": 1514,
+      "web_chars": 26899857,
+      "web_extra_copy_chars": 26516927
+    }
+  },
+  "projection_web_chars_removed": {
+    "5": 1294954056,
+    "10": 1248241307,
+    "20": 1237552087,
+    "50": 1235530354,
+    "100": 1235147424
+  },
+  "cross_source": {
+    "wiki_web": {
+      "paragraphs": 29023,
+      "web_chars": 11821322
+    },
+    "parla_web": {
+      "paragraphs": 0,
+      "web_chars": 0
+    }
+  },
+  "exact_documents": {
+    "2:docs": 21079,
+    "2:chars": 124902684,
+    "0:docs": 1,
+    "0:chars": 1184,
+    "web_also_edited": 24
+  }
+}
