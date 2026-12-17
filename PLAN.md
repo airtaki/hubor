@@ -92,6 +92,7 @@ long before HUBOR exists.
   - **v1**, about 3 to 8B tokens, from the best-scored web text, Wikipedia and ParlaMint. It feeds the
     tokenizer (phase 5) and the 125M pilot, so the whole road can be tried early. After steps 3 to 6 it
     holds 12.6B characters, about 2.7B tokens by estimate: under the plan, but above the pilot's 2.5B.
+    After the held-out sets (step 7) train holds 12.5B characters, still about 2.7B tokens.
   - **v2**, at least 14B distinct tokens if the 702M model is to be trained on new text, from the
     larger web sources with our own selection. If v2 stays well below that, the next size is 336M.
   Tokens are counted with our own tokenizer, which comes after v1. Until then sizes are recorded in
@@ -113,8 +114,8 @@ long before HUBOR exists.
 - **Licence of web text.** ODC-By and CC0 cover the packaging of the web corpora; the text itself
   belongs to its authors. Using it rests on the EU text and data mining exception (DSM Directive
   Article 4, Hungarian Copyright Act 35/A §), which allows mining unless the rights holder opted out in
-  a machine-readable way; Common Crawl honours `robots.txt`. To be decided and recorded in
-  `sources/notes.md` before v1, together with whether the weights may ever be published.
+  a machine-readable way; Common Crawl honours `robots.txt`. Decided 2026-12-17 (`sources/notes.md`):
+  used on that basis for this private project; the weights are not published for now.
 - **Output of other models stays out**, as the ground rules say: FinePDFs only from its Docling branch
   (text extracted directly), not from its RolmOCR branch (read by a vision language model); HPLT
   documents labelled as machine translation are dropped. Quality scores from other models may be used
@@ -143,10 +144,15 @@ long before HUBOR exists.
      (decided 2026-12-17); political knowledge comes from ParlaMint and Wikipedia. A reviewed term list
      (`corpus/lists/politics-terms.tsv`) flags documents, and a blind reading checks the rule on both
      sides. Results in `experiments/corpus-politics/RESULTS.md`.
-  7. **Held-out sets:** validation and test per source, chosen by a hash of the document id, plus one
-     fixed text for comparing bits per character. For the comparison with other models (phase 10)
-     also a fresh text that no web crawl can hold, since the large models may have read our held-out
-     web documents.
+  7. **Held-out sets:** validation and test per source, chosen by a hash of the document id (web 0.1%,
+     Wikipedia 0.5%, ParlaMint 1% each, whole sessions); the test sets are the fixed text for
+     comparing bits per character. For the comparison with other models (phase 10) a fresh set:
+     Wikipedia articles created after the newest compared model was published (from 2026-08-14,
+     3,549 articles), since the large models may have read our held-out web documents. Web train
+     documents that hold half of a held-out web document (near copies; boilerplate and site templates
+     do not count) are dropped from train; every new source of v2 goes through the same rule. No
+     held-out document enters tokenizer training. Ids, overlap and decisions:
+     `experiments/corpus-split/RESULTS.md`.
   8. **Mix and version:** source weights, sharded Parquet files and a `MANIFEST.json` with every count
      and filter setting. This is `corpus-v1`; v2 follows the same road with the larger sources.
 
@@ -252,8 +258,6 @@ long before HUBOR exists.
 
 - 336M or 702M after the 125M pilot (phases 4 and 8).
 - Which sources make up the corpus, and how large it can get (phase 4).
-- Whether the web text's licence situation is accepted, and whether the weights may be published
-  (phase 4).
 - How political news is balanced: a quota per side, or daily political news left out (phase 4).
 - The tool-call format and the chat template's exact tokens (phases 5, 6, 9).
 - How Hubi recognises its developer without that being easy to fake (phase 6).

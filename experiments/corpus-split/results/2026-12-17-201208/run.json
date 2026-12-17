@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-17-201208",
+  "label": "4.7 split v1, fourth run: copy rule without boilerplate and site-template sequences",
+  "startedAt": "2026-12-17T20:12:08",
+  "finishedAt": "2026-12-17T20:13:57",
+  "input": "/Users/taki/data/hubor/work/politics/v1",
+  "output": "/Users/taki/data/hubor/work/split/v1",
+  "created": "/Users/taki/data/hubor/work/split/wiki-created-20261201.parquet",
+  "settings": {
+    "shares": {
+      "fineweb2_hq": [
+        0.001,
+        0.001
+      ],
+      "wikipedia": [
+        0.005,
+        0.005
+      ],
+      "parlamint": [
+        0.01,
+        0.01
+      ]
+    },
+    "fresh_from": "2026-08-14T00:00:00Z",
+    "hash": "blake2b-64 of 'split:' + id",
+    "ngram": 13,
+    "copy_share": 0.5,
+    "copy_sources": [
+      "fineweb2_hq"
+    ],
+    "copy_splits": [
+      "validation",
+      "test"
+    ],
+    "drop_from": [
+      "fineweb2_hq"
+    ],
+    "boilerplate_docs": 100,
+    "site_template_pages": 3,
+    "min_held_sequences": 20
+  },
+  "timingsSeconds": {
+    "pass1": 2.1,
+    "pass2": 55.9,
+    "pass3": 51.0
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "1db29d8249c97aaae37c2e6f62a45be5545befd8",
+    "dirty": true
+  }
+}

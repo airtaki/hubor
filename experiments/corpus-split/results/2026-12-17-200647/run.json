@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-17-200647",
+  "label": "4.7 split v1, second run: near copies of held-out web documents dropped from train",
+  "startedAt": "2026-12-17T20:06:47",
+  "finishedAt": "2026-12-17T20:07:49",
+  "input": "/Users/taki/data/hubor/work/politics/v1",
+  "output": "/Users/taki/data/hubor/work/split/v1",
+  "created": "/Users/taki/data/hubor/work/split/wiki-created-20261201.parquet",
+  "settings": {
+    "shares": {
+      "fineweb2_hq": [
+        0.001,
+        0.001
+      ],
+      "wikipedia": [
+        0.005,
+        0.005
+      ],
+      "parlamint": [
+        0.01,
+        0.01
+      ]
+    },
+    "fresh_from": "2026-08-14T00:00:00Z",
+    "hash": "blake2b-64 of 'split:' + id",
+    "ngram": 13,
+    "copy_share": 0.5,
+    "copy_sources": [
+      "fineweb2_hq"
+    ],
+    "copy_splits": [
+      "validation",
+      "test"
+    ]
+  },
+  "timingsSeconds": {
+    "pass1": 2.2,
+    "pass2": 60.1
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "1db29d8249c97aaae37c2e6f62a45be5545befd8",
+    "dirty": true
+  }
+}

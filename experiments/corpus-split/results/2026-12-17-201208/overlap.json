@@ -1,0 +1,53 @@
+{
+  "run": {
+    "split": "2026-12-17-201208",
+    "startedAt": "2026-12-17T20:14:24",
+    "finishedAt": "2026-12-17T20:15:17",
+    "train_files": 6575,
+    "ngram": 13,
+    "timingsSeconds": {
+      "overlap": 53.6
+    },
+    "git": {
+      "commit": "1db29d8249c97aaae37c2e6f62a45be5545befd8",
+      "dirty": true
+    }
+  },
+  "stats": {
+    "fresh|wikipedia|docs": 3549,
+    "fresh|wikipedia|docs_any": 841,
+    "fresh|wikipedia|docs_half": 32,
+    "fresh|wikipedia|grams": 2044426,
+    "fresh|wikipedia|hits": 67833,
+    "test|fineweb2_hq|docs": 3560,
+    "test|fineweb2_hq|docs_any": 1238,
+    "test|fineweb2_hq|docs_half": 130,
+    "test|fineweb2_hq|grams": 1307990,
+    "test|fineweb2_hq|hits": 132154,
+    "test|parlamint|docs": 6,
+    "test|parlamint|docs_any": 6,
+    "test|parlamint|docs_half": 0,
+    "test|parlamint|grams": 358743,
+    "test|parlamint|hits": 11104,
+    "test|wikipedia|docs": 1988,
+    "test|wikipedia|docs_any": 894,
+    "test|wikipedia|docs_half": 86,
+    "test|wikipedia|grams": 885021,
+    "test|wikipedia|hits": 69804,
+    "validation|fineweb2_hq|docs": 3643,
+    "validation|fineweb2_hq|docs_any": 1266,
+    "validation|fineweb2_hq|docs_half": 129,
+    "validation|fineweb2_hq|grams": 1543589,
+    "validation|fineweb2_hq|hits": 137481,
+    "validation|parlamint|docs": 8,
+    "validation|parlamint|docs_any": 8,
+    "validation|parlamint|docs_half": 0,
+    "validation|parlamint|grams": 395544,
+    "validation|parlamint|hits": 12044,
+    "validation|wikipedia|docs": 1984,
+    "validation|wikipedia|docs_any": 857,
+    "validation|wikipedia|docs_half": 71,
+    "validation|wikipedia|grams": 868641,
+    "validation|wikipedia|hits": 51747
+  }
+}

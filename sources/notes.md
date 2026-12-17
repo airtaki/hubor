@@ -39,3 +39,10 @@
     mondatokhoz használható; szabad íráshoz nem.
 
   A mérések: `experiments/augmentation-model/RESULTS.md`.
+- **2026-12-17 – A korpusz licence és a súlyok közzététele.** A `corpus-v1` magáncélú, tanulási
+  projekthez készül, a webes szöveget az EU szövegbányászati kivétele alapján használjuk (DSM-irányelv
+  4. cikk, Szjt. 35/A. §). A Common Crawl a letöltéskor betartotta a `robots.txt`-t; azt nem ellenőriztük,
+  hogy egy oldal később vagy a felhasználási feltételeiben megtiltotta-e a bányászatot. A Wikipédia
+  (CC BY-SA 4.0) és a ParlaMint (CC BY 4.0) forrásmegjelölését a `corpus/SOURCES.md` tartalmazza.
+  A webes szövegen tanított súlyokat egyelőre nem tesszük közzé. Ha később közzétennénk őket, a webes
+  rész alapján újra döntünk, és a modellkártya felsorolja a forrásokat.
