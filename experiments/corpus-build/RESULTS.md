@@ -35,3 +35,15 @@ is kept in `corpus/manifests/corpus-v1.json`.
 - Web 22 shards, Wikipedia 3, ParlaMint 1; held-out sets one shard each. About 7 GB, a few minutes.
 - Train mix: web 10.93B ×1, Wikipedia 1.35B ×2, ParlaMint 0.22B ×1 = 13.85B weighted characters
   (web 78.9%, Wikipedia 19.5%, ParlaMint 1.6%), about 3.0B tokens by estimate.
+
+## First build attempt, 2026-12-17: failed before writing anything
+
+The build at commit `28fecf6` stopped on the web train split: reordering a table concatenates each
+column, and the web text (about 13 GB of UTF-8) is over the 2 GB a pyarrow `string` column holds in one
+piece (`offset overflow while concatenating arrays`). A first fix (reorder as `large_string`, then cast
+each shard's slice back) failed the same way, because a slice keeps its offsets into the large buffer.
+
+**Fix:** the table is held as `large_string` in one chunk, and each shard's rows are taken out of it
+separately, which gives a compact column that casts back to `string`. A full check build with the fix
+(uncommitted code, to a scratch folder, deleted afterwards) ran in 88 s and gave the counts expected;
+the real build runs after the fix is committed.

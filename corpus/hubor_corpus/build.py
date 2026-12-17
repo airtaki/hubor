@@ -128,11 +128,18 @@ def build_one(t: pa.Table, source: str, out: Path, stats: dict) -> list[dict]:
     if t.schema.field("date").type != pa.string():
         t = t.set_column(t.schema.get_field_index("date"), "date", t["date"].cast(pa.string()))
     keys = pa.array([order_key(i) for i in t["id"].to_pylist()], pa.uint64())
-    t = t.take(pc.sort_indices(keys)).select(list(COLUMNS))
+    # The web text is over the 2 GB a `string` column can hold in one piece: hold it as `large_string`
+    # in one chunk, and take each shard's rows out of it on their own, back as `string`.
+    t = t.select(list(COLUMNS))
+    small = t.schema
+    big = pa.schema([f.with_type(pa.large_string()) if f.type == pa.string() else f for f in small])
+    t = t.cast(big).combine_chunks()
+    order = pc.sort_indices(keys)
+    chars = pc.take(t["chars"], order).to_pylist()
     out.mkdir(parents=True, exist_ok=True)
     shards = []
-    for n, (a, b) in enumerate(shard_bounds(t["chars"].to_pylist(), SHARD_CHARS)):
-        part = t.slice(a, b - a)
+    for n, (a, b) in enumerate(shard_bounds(chars, SHARD_CHARS)):
+        part = t.take(order.slice(a, b - a)).cast(small)
         path = out / f"shard-{n:05d}.parquet"
         pq.write_table(part, path, compression="zstd", row_group_size=10_000)
         shards.append({"file": str(path.relative_to(out.parents[1])), "docs": part.num_rows,
