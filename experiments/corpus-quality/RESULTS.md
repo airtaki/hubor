@@ -232,8 +232,9 @@ notices such as "Ez az oldal gépi fordítással lett lefordítva" (Microsoft su
 szolgáltatás a Google által készített fordításokat tartalmazhat" (Tripadvisor) on kept pages. The
 developer approved a new reason, `mt-notice`: a document whose text matches `MT_NOTICE_RE` in
 `quality.py` is dropped. It is checked after the host reasons and before spelling. The output of run
-2026-12-17-143831 was moved to `~/data/hubor/work/quality/2026-12-17-143831/fineweb2_hq`, and the
-selection was run again with the same measurement, host list and threshold.
+2026-12-17-143831 was moved to `~/data/hubor/work/quality/2026-12-17-143831/fineweb2_hq` (deleted
+later that day with the developer's approval, 6.0 GB), and the selection was run again with the same
+measurement, host list and threshold.
 
 Expectations, written before the run: `mt-notice` drops about 10,200 documents and 30M characters
 (0.24%), the 10,218 documents and 30.2M characters a scan of the kept output found; kept falls by as

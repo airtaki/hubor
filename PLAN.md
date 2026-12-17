@@ -138,8 +138,10 @@ long before HUBOR exists.
      kept in the most original holder, web copies of Wikipedia removed, near-copies dropped; and
      decontamination (13 words in a row) against the dialogues, `personality.md` and `phrases.md`;
      the character test and the held-out sets join the check once they exist. MinHash is for v2. Results in `experiments/corpus-dedup/RESULTS.md`.
-  6. **Political balance:** decided from the survey's numbers, either a quota per side or leaving daily
-     political news out.
+  6. **Political balance:** daily domestic political text leaves the web part, whichever side it is on
+     (decided 2026-12-17); political knowledge comes from ParlaMint and Wikipedia. A reviewed term list
+     (`corpus/lists/politics-terms.tsv`) flags documents, and a blind reading checks the rule on both
+     sides. Results in `experiments/corpus-politics/RESULTS.md`.
   7. **Held-out sets:** validation and test per source, chosen by a hash of the document id, plus one
      fixed text for comparing bits per character. For the comparison with other models (phase 10)
      also a fresh text that no web crawl can hold, since the large models may have read our held-out

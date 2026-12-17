@@ -1,0 +1,348 @@
+{
+  "grid": {
+    "-|all": 9919901895,
+    "changed|all": 433587375,
+    "government|all": 65961211,
+    "-|3/0.25": 49884353,
+    "-|3/0.5": 32533953,
+    "-|5/0.5": 25167071,
+    "critical|all": 487600090,
+    "other|all": 130603599,
+    "-|3/1.0": 15559602,
+    "-|3/2.0": 5528613,
+    "other|3/0.25": 1426149,
+    "other|3/0.5": 1202904,
+    "other|3/1.0": 755209,
+    "other|5/0.5": 731636,
+    "changed|3/0.25": 5496809,
+    "changed|3/0.5": 4424486,
+    "changed|5/0.5": 2984101,
+    "changed|10/0.5": 1585651,
+    "critical|3/0.25": 64114189,
+    "critical|3/0.5": 55047329,
+    "critical|3/1.0": 37750976,
+    "critical|3/2.0": 19753060,
+    "critical|5/0.5": 45582864,
+    "critical|10/0.5": 27043761,
+    "changed|3/1.0": 2931563,
+    "changed|3/2.0": 1515958,
+    "public|all": 8642869,
+    "government|3/0.25": 2004480,
+    "government|3/0.5": 1564185,
+    "government|5/0.5": 876540,
+    "government|10/0.5": 350436,
+    "government|3/1.0": 855700,
+    "government|3/2.0": 292457,
+    "-|10/0.5": 17409399,
+    "other|10/0.5": 358643,
+    "other|3/2.0": 318608,
+    "public|3/0.25": 78807,
+    "public|3/0.5": 59629,
+    "public|3/1.0": 29769,
+    "public|3/2.0": 26659,
+    "public|5/0.5": 48947,
+    "public|10/0.5": 13435
+  },
+  "terms": {
+    "Fidesz": {
+      "docs": 727,
+      "hits": 1944
+    },
+    "fidesz": {
+      "docs": 302,
+      "hits": 541
+    },
+    "jobbikos": {
+      "docs": 85,
+      "hits": 137
+    },
+    "momentumos": {
+      "docs": 21,
+      "hits": 28
+    },
+    "KDNP": {
+      "docs": 123,
+      "hits": 181
+    },
+    "MSZP": {
+      "docs": 320,
+      "hits": 800
+    },
+    "Jobbik": {
+      "docs": 238,
+      "hits": 649
+    },
+    "LMP": {
+      "docs": 140,
+      "hits": 358
+    },
+    "Lehet Más a Politika": {
+      "docs": 7,
+      "hits": 7
+    },
+    "Momentum Mozgalom": {
+      "docs": 12,
+      "hits": 15
+    },
+    "Momentum-": {
+      "docs": 5,
+      "hits": 6
+    },
+    "Párbeszéd Magyarországért": {
+      "docs": 9,
+      "hits": 14
+    },
+    "Mi Hazánk": {
+      "docs": 18,
+      "hits": 28
+    },
+    "DK": {
+      "docs": 214,
+      "hits": 369
+    },
+    "Demokratikus Koalíció": {
+      "docs": 60,
+      "hits": 71
+    },
+    "SZDSZ": {
+      "docs": 105,
+      "hits": 234
+    },
+    "MDF": {
+      "docs": 98,
+      "hits": 218
+    },
+    "Együtt-PM": {
+      "docs": 16,
+      "hits": 44
+    },
+    "Kétfarkú Kutya Párt": {
+      "docs": 9,
+      "hits": 14
+    },
+    "Tisza Párt": {
+      "docs": 0,
+      "hits": 0
+    },
+    "TISZA": {
+      "docs": 4,
+      "hits": 4
+    },
+    "Orbán Viktor": {
+      "docs": 933,
+      "hits": 1658
+    },
+    "Orbán-kormány": {
+      "docs": 161,
+      "hits": 221
+    },
+    "Gyurcsány Ferenc": {
+      "docs": 189,
+      "hits": 338
+    },
+    "Gyurcsány-kormány": {
+      "docs": 34,
+      "hits": 37
+    },
+    "Bajnai Gordon": {
+      "docs": 42,
+      "hits": 74
+    },
+    "Bajnai-kormány": {
+      "docs": 15,
+      "hits": 17
+    },
+    "Medgyessy Péter": {
+      "docs": 30,
+      "hits": 48
+    },
+    "Mesterházy Attila": {
+      "docs": 27,
+      "hits": 38
+    },
+    "Vona Gábor": {
+      "docs": 35,
+      "hits": 58
+    },
+    "Toroczkai László": {
+      "docs": 10,
+      "hits": 12
+    },
+    "Jakab Péter": {
+      "docs": 14,
+      "hits": 17
+    },
+    "Karácsony Gergely": {
+      "docs": 80,
+      "hits": 126
+    },
+    "Márki-Zay Péter": {
+      "docs": 26,
+      "hits": 55
+    },
+    "Magyar Péter": {
+      "docs": 8,
+      "hits": 19
+    },
+    "Dobrev Klára": {
+      "docs": 15,
+      "hits": 35
+    },
+    "Hadházy Ákos": {
+      "docs": 21,
+      "hits": 25
+    },
+    "Szél Bernadett": {
+      "docs": 24,
+      "hits": 37
+    },
+    "Fekete-Győr András": {
+      "docs": 14,
+      "hits": 16
+    },
+    "Tóth Bertalan": {
+      "docs": 7,
+      "hits": 7
+    },
+    "Kunhalmi Ágnes": {
+      "docs": 6,
+      "hits": 8
+    },
+    "Schiffer András": {
+      "docs": 20,
+      "hits": 27
+    },
+    "Novák Katalin": {
+      "docs": 38,
+      "hits": 47
+    },
+    "Áder János": {
+      "docs": 78,
+      "hits": 115
+    },
+    "Sólyom László": {
+      "docs": 36,
+      "hits": 58
+    },
+    "Schmitt Pál": {
+      "docs": 50,
+      "hits": 120
+    },
+    "Sulyok Tamás": {
+      "docs": 1,
+      "hits": 1
+    },
+    "Kövér László": {
+      "docs": 71,
+      "hits": 96
+    },
+    "Lázár János": {
+      "docs": 86,
+      "hits": 153
+    },
+    "Rogán Antal": {
+      "docs": 45,
+      "hits": 72
+    },
+    "Szijjártó Péter": {
+      "docs": 155,
+      "hits": 217
+    },
+    "Gulyás Gergely": {
+      "docs": 62,
+      "hits": 82
+    },
+    "Varga Mihály": {
+      "docs": 58,
+      "hits": 92
+    },
+    "Matolcsy György": {
+      "docs": 57,
+      "hits": 96
+    },
+    "Semjén Zsolt": {
+      "docs": 44,
+      "hits": 69
+    },
+    "Pintér Sándor": {
+      "docs": 31,
+      "hits": 42
+    },
+    "Kósa Lajos": {
+      "docs": 44,
+      "hits": 73
+    },
+    "Navracsics Tibor": {
+      "docs": 34,
+      "hits": 59
+    },
+    "Németh Szilárd": {
+      "docs": 26,
+      "hits": 43
+    },
+    "Kocsis Máté": {
+      "docs": 19,
+      "hits": 28
+    },
+    "Polt Péter": {
+      "docs": 18,
+      "hits": 28
+    },
+    "Kásler Miklós": {
+      "docs": 22,
+      "hits": 29
+    },
+    "Palkovics László": {
+      "docs": 23,
+      "hits": 37
+    },
+    "Tarlós István": {
+      "docs": 64,
+      "hits": 84
+    },
+    "Demszky Gábor": {
+      "docs": 29,
+      "hits": 31
+    },
+    "Mészáros Lőrinc": {
+      "docs": 60,
+      "hits": 108
+    },
+    "Simicska Lajos": {
+      "docs": 25,
+      "hits": 45
+    },
+    "Habony Árpád": {
+      "docs": 18,
+      "hits": 21
+    },
+    "Országgyűlés": {
+      "docs": 371,
+      "hits": 570
+    },
+    "Alkotmánybíróság": {
+      "docs": 175,
+      "hits": 334
+    },
+    "Sándor-palota": {
+      "docs": 10,
+      "hits": 10
+    },
+    "Karmelita": {
+      "docs": 13,
+      "hits": 18
+    },
+    "Nemzeti Választási": {
+      "docs": 24,
+      "hits": 29
+    },
+    "Kormányinfó": {
+      "docs": 14,
+      "hits": 16
+    },
+    "nemzeti konzultáció": {
+      "docs": 42,
+      "hits": 55
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "2026-12-17-154336",
+  "label": "4.6 measurement 2: list with lower-case party adjectives, without Kúria",
+  "startedAt": "2026-12-17T15:43:36",
+  "finishedAt": "2026-12-17T15:44:51",
+  "input": "/Users/taki/data/hubor/work/dedup/v1/fineweb2_hq",
+  "files": 4562,
+  "workDir": "/Users/taki/data/hubor/work/politics/2026-12-17-154336",
+  "terms": {
+    "path": "/Users/taki/dev/hubor/corpus/lists/politics-terms.tsv",
+    "count": 75,
+    "sha256": "e744fc3fe230f7ba7bea7377e7082daa9df151bcb423f84ea55360aa6a53ed51"
+  },
+  "settings": {
+    "default": [
+      3,
+      0.5
+    ],
+    "grid": [
+      [
+        3,
+        0.25
+      ],
+      [
+        3,
+        0.5
+      ],
+      [
+        3,
+        1.0
+      ],
+      [
+        3,
+        2.0
+      ],
+      [
+        5,
+        0.5
+      ],
+      [
+        10,
+        0.5
+      ]
+    ],
+    "term_sample_every": 20
+  },
+  "timingsSeconds": {
+    "measure": 74.8
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1"
+  },
+  "git": {
+    "commit": "8b34367ad5319d1871c1b80a5e7e4f2d9e4b83a1",
+    "dirty": true
+  }
+}

@@ -1,0 +1,92 @@
+# Terms that mark Hungarian domestic politics (phase 4.6). A web document with enough of them, dense
+# enough, counts as daily domestic political text and leaves the corpus, whichever side it is on.
+# Political knowledge then comes from ParlaMint (both sides, first hand) and Wikipedia.
+# A draft by Claude: the developer reviews it before the selection runs. After the first blind reading
+# (measurement 2026-12-17-154033) the lower-case party adjectives were added and Kúria taken out: it
+# flagged court news, and the judiciary is not daily politics.
+#
+# Only names that point at Hungarian politics: parties, national politicians of 2002 to 2024, and
+# institutions. Generic words (government, prime minister, opposition) are left out on purpose, so
+# that foreign politics and local news do not count.
+#
+# Columns, tab-separated: term, match, kind, note. Matching is case-sensitive and starts at a word
+# start. match "prefix": any ending may follow (Fidesz, Fideszes, Fidesznek). match "word": the term
+# itself, or with a hyphenated ending (DK, DK-s), but not as the start of a longer word (DKV).
+# Lines starting with # are ignored.
+#
+# term	match	kind	note
+Fidesz	prefix	party
+fidesz	prefix	party	lower case: fideszes, fideszesek (added after the first blind reading)
+jobbikos	prefix	party	added after the first blind reading
+momentumos	prefix	party	added after the first blind reading
+KDNP	word	party
+MSZP	word	party
+Jobbik	prefix	party
+LMP	word	party
+Lehet Más a Politika	prefix	party
+Momentum Mozgalom	prefix	party	the bare word "momentum" is too general
+Momentum-	prefix	party	Momentum-os, Momentum-frakció
+Párbeszéd Magyarországért	prefix	party
+Mi Hazánk	prefix	party
+DK	word	party	Demokratikus Koalíció
+Demokratikus Koalíció	prefix	party
+SZDSZ	word	party
+MDF	word	party
+Együtt-PM	prefix	party
+Kétfarkú Kutya Párt	prefix	party
+Tisza Párt	prefix	party
+TISZA	word	party
+Orbán Viktor	prefix	person
+Orbán-kormány	prefix	government
+Gyurcsány Ferenc	prefix	person
+Gyurcsány-kormány	prefix	government
+Bajnai Gordon	prefix	person
+Bajnai-kormány	prefix	government
+Medgyessy Péter	prefix	person
+Mesterházy Attila	prefix	person
+Vona Gábor	prefix	person
+Toroczkai László	prefix	person
+Jakab Péter	prefix	person
+Karácsony Gergely	prefix	person
+Márki-Zay Péter	prefix	person
+Magyar Péter	prefix	person	a common name too; the count and density threshold guard it
+Dobrev Klára	prefix	person
+Hadházy Ákos	prefix	person
+Szél Bernadett	prefix	person
+Fekete-Győr András	prefix	person
+Tóth Bertalan	prefix	person
+Kunhalmi Ágnes	prefix	person
+Schiffer András	prefix	person
+Novák Katalin	prefix	person
+Áder János	prefix	person
+Sólyom László	prefix	person
+Schmitt Pál	prefix	person
+Sulyok Tamás	prefix	person
+Kövér László	prefix	person
+Lázár János	prefix	person
+Rogán Antal	prefix	person
+Szijjártó Péter	prefix	person
+Gulyás Gergely	prefix	person
+Varga Mihály	prefix	person
+Matolcsy György	prefix	person
+Semjén Zsolt	prefix	person
+Pintér Sándor	prefix	person
+Kósa Lajos	prefix	person
+Navracsics Tibor	prefix	person
+Németh Szilárd	prefix	person
+Kocsis Máté	prefix	person
+Polt Péter	prefix	person
+Kásler Miklós	prefix	person
+Palkovics László	prefix	person
+Tarlós István	prefix	person
+Demszky Gábor	prefix	person
+Mészáros Lőrinc	prefix	person	businessman close to the government
+Simicska Lajos	prefix	person
+Habony Árpád	prefix	person
+Országgyűlés	prefix	institution
+Alkotmánybíróság	prefix	institution
+Sándor-palota	prefix	institution	the president's office
+Karmelita	prefix	institution	the prime minister's office from 2019
+Nemzeti Választási	prefix	institution	Nemzeti Választási Bizottság, Iroda
+Kormányinfó	prefix	institution	the government's weekly press briefing
+nemzeti konzultáció	prefix	institution

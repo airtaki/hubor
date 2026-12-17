@@ -246,5 +246,5 @@ a handful of lines.
 | A few hundred more documents under 200 characters | 4 ✗: the hvg.hu articles are long enough without their JSON line; 11 documents fewer in all (4,517,834 kept) |
 | Wikipedia and ParlaMint unchanged | identical ✓ |
 
-The output of run 130058 was moved to `~/data/hubor/work/clean/2026-12-17-130058/` and is no longer
-needed.
+The output of run 130058 was moved to `~/data/hubor/work/clean/2026-12-17-130058/` and deleted on
+2026-12-17 with the developer's approval (9.3 GB); its counts stay in the repo.
