@@ -165,3 +165,59 @@ the Estonian *õ*.
   removed by cross-source deduplication in 4.5.
 - Waiting on the developer's review of the boilerplate list; then one run over all 75 FineWeb2-HQ
   files, Wikipedia and ParlaMint, written to `~/data/hubor/work/clean/v1/`.
+
+## Full v1 run: expectations, written before the run
+
+The developer reviewed the boilerplate list on 2026-12-17 and kept it as drafted (SHA-256
+`baf75516…ca39ee`, as in run 3). Inputs: all 75 FineWeb2-HQ files, Wikipedia and ParlaMint-HU, with
+the rules of run 3; output to `~/data/hubor/work/clean/v1/`.
+
+- **FineWeb2-HQ:** 4,527,332 documents in, about 17.2B characters (file 0's 3,800 characters a
+  document). Out: 0.2 to 0.4% of documents and 0.2 to 0.4% of characters removed, as in file 0.
+  Boilerplate lines a little under file 0's 0.16% of characters, 0.10 to 0.16%, since the list was
+  built from files 0 to 2. Encoding repaired in 0.8 to 1.0% of documents.
+- **Wikipedia and ParlaMint:** the same figures as run 3, to the document, since the inputs and
+  rules are the same.
+- **Time:** FineWeb2-HQ 5 to 10 minutes (file 0 took 4 seconds from the disk cache; the other files
+  are read from disk, text columns only), Wikipedia about 6 minutes, ParlaMint seconds.
+- **Output size:** about 10 GB of Parquet (128 MB for file 0).
+
+## Full v1 run 2026-12-17-130058
+
+Output: `~/data/hubor/work/clean/v1/` (FineWeb2-HQ 8.5 GB in 4,562 Parquet files, Wikipedia 649 MB,
+ParlaMint 88 MB). Took 9 minutes 47 seconds: FineWeb2-HQ 216 s, Wikipedia 369 s, ParlaMint 3 s.
+
+| | FineWeb2-HQ | Wikipedia | ParlaMint-HU |
+|---|---|---|---|
+| Documents in | 4,527,332 | 402,075 | 579 |
+| Documents out | 4,517,845 (99.79%) | 402,074 | 579 |
+| Characters in | 19,106,372,547 | 1,375,669,537 | 229,503,325 |
+| Characters out | 19,041,640,470 (99.66%) | 1,375,626,850 | 229,503,298 |
+| Dropped: short / mojibake / U+FFFD / swearing | 8,173 / 68 / 401 / 845 | 0 / 1 / 0 / – | 0 |
+| Boilerplate lines removed | 1,249,285 lines, 47.7M characters (0.25%) | 83 lines | 0 |
+| Wikipedia edit links cut | 126,463 | 10 | 0 |
+| Encoding repaired | 36,909 documents (0.82%) | – | – |
+| E-mail addresses / phone numbers masked | 16,650 / 7,721 | 210 / 79 | 6 / 5 |
+| Old spelling flagged | 7,817 | 7,343 | 0 |
+| News sites (share of kept documents) | changed 6.15%, critical 5.41%, other 2.05%, government 0.94%, public 0.11% | – | – |
+
+Wikipedia and ParlaMint match run 3 exactly, count for count.
+
+| Expectation | Result |
+|---|---|
+| FineWeb2-HQ: about 17.2B characters in | 19.1B ✗: documents in the other files are longer than in file 0 (4,220 against 3,800 characters) |
+| FineWeb2-HQ: 0.2 to 0.4% of documents removed | 0.21% ✓ |
+| FineWeb2-HQ: 0.2 to 0.4% of characters removed | 0.34% ✓ |
+| FineWeb2-HQ: boilerplate 0.10 to 0.16% of characters | 0.25% ✗, higher: the other files hold more of the listed lines than file 0, which was among the three the list was built from |
+| FineWeb2-HQ: encoding repaired in 0.8 to 1.0% | 0.82% ✓ |
+| Wikipedia and ParlaMint as in run 3 | identical ✓ |
+| Time: about 15 minutes | 10 minutes ✓ (FineWeb2-HQ faster than expected) |
+| Output: about 10 GB | 9.2 GB ✓ |
+
+**Size of corpus v1 after cleaning:** 20.65B characters. At the survey's ratios (FineWeb2-HQ 2.34B
+words ≈ 4.1B tokens; Wikipedia 3.89 characters a token; ParlaMint 30.6M words × 1.7) about 4.1B +
+0.35B + 0.05B ≈ **4.5B tokens**, before deduplication across sources (4.5), which will take out the
+Wikipedia copies in FineWeb2-HQ (126,463 edit links point to many thousands of them).
+
+**Conclusion:** step 4.3 is done. The cleaned v1 sources go on to quality selection (4.4). The three
+tuning outputs under `~/data/hubor/work/clean/2026-12-17-*` (2.6 GB) are no longer needed.
