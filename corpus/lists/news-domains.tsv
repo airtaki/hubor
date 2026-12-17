@@ -1,0 +1,69 @@
+# Hungarian news sites by political alignment. Used to measure (phase 4.2) and later to balance
+# (phase 4.6) political news in the corpus. A draft: the developer reviews it before the first run.
+#
+# Columns, tab-separated: domain, alignment, changed, note. A domain matches itself and its
+# subdomains, except forum. and blog. subdomains, which hold readers' text rather than the editors'.
+# Alignments:
+#   government   editorially close to the governing parties, usually through ownership
+#   critical     critical of the government: independent or opposition-aligned
+#   public       public service media (MTVA) and the state news agency
+#   other        news without a clear political line: business, tabloid, aggregator, regional
+#
+# Alignment is not fixed in time, and the corpus spans 2013 to 2024. Where a site changed sides, the
+# changed column gives the years and the alignment column the latest one; the measurement reports
+# these sites as "changed", separately, before any decision.
+# The list is meant to be mirrored: the largest sites on each side, about as many on each.
+#
+# domain	alignment	changed	note
+magyarnemzet.hu	government	2015, 2019	government-aligned until 2015, critical 2015–2018 (also mno.hu), government-aligned from 2019
+mno.hu	critical	2015	Magyar Nemzet Online until 2018: government-aligned until 2015, critical 2015–2018
+origo.hu	government	2014–2015	independent before
+mandiner.hu	government	
+pestisracok.hu	government	
+888.hu	government	
+hirtv.hu	government	2015, 2018	critical 2015–2018, government-aligned before and after
+metropol.hu	government	
+ripost.hu	government	
+figyelo.hu	government	2016	independent business weekly before
+vg.hu	government		Világgazdaság, Mediaworks from 2018
+magyaridok.hu	government		2015–2018, merged into Magyar Nemzet
+index.hu	government	2020	independent before
+telex.hu	critical		from 2020
+444.hu	critical	
+24.hu	critical	
+hvg.hu	critical	
+nepszava.hu	critical	
+magyarhang.org	critical	
+atlatszo.hu	critical	
+merce.hu	critical	
+168.hu	critical	
+valaszonline.hu	critical	
+rtl.hu	critical	
+nepszabadsag.hu	critical		closed 2016
+alfahir.hu	critical		Jobbik-aligned, right-wing opposition
+hirado.hu	public	
+mtva.hu	public	
+mti.hu	public		state news agency
+portfolio.hu	other		business
+napi.hu	other		business
+blikk.hu	other		tabloid
+borsonline.hu	other		tabloid, Mediaworks
+hirstart.hu	other		aggregator
+baon.hu	other		regional (Bács-Kiskun), Mediaworks from 2016–2018
+beol.hu	other		regional (Békés), Mediaworks
+boon.hu	other		regional (Borsod), Mediaworks
+delmagyar.hu	other		regional (Csongrád), Mediaworks
+duol.hu	other		regional (Dunaújváros), Mediaworks
+feol.hu	other		regional (Fejér), Mediaworks
+haon.hu	other		regional (Hajdú-Bihar), Mediaworks
+heol.hu	other		regional (Heves), Mediaworks
+kemma.hu	other		regional (Komárom-Esztergom), Mediaworks
+kisalfold.hu	other		regional (Győr-Moson-Sopron), Mediaworks
+nool.hu	other		regional (Nógrád), Mediaworks
+sonline.hu	other		regional (Somogy), Mediaworks
+szoljon.hu	other		regional (Szolnok), Mediaworks
+szon.hu	other		regional (Szabolcs), Mediaworks
+teol.hu	other		regional (Tolna), Mediaworks
+vaol.hu	other		regional (Vas), Mediaworks
+veol.hu	other		regional (Veszprém), Mediaworks
+zaol.hu	other		regional (Zala), Mediaworks

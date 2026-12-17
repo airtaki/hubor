@@ -1,0 +1,37 @@
+# Hungarian swearing and slurs, as Python regular expressions matched case-insensitively on whole
+# texts. Used to measure (phase 4.2) and later to filter (phase 4.3) the corpus.
+#
+# Columns, tab-separated: tier, pattern, note. Tiers:
+#   strong  vulgar swearing; Hubi never says these
+#   slur    insults aimed at a group
+#   mild    rude but common words; measured only, not filtered
+#
+# Patterns start at a word boundary and list prefixes and endings explicitly where a common innocent
+# word shares the stem: baszk (Basque), basszus (bass), szarvas, szarka, kúra, foszfor, fosszilis.
+# The note says which innocent words a pattern must not match.
+#
+# tier	pattern	note
+strong	\b(?:ki|el|meg|le|fel|föl|szét|össze|be|rá|át|agyon)?basz(?!k)\w*	baszik, kibaszott, elbaszta; not baszk
+strong	\b(?:ki|el|meg|le|fel|föl|szét|össze|be|rá|át|agyon)?bassz(?!us)\w*	bassza meg, basszátok; not basszus
+strong	\bba(?:zd|zdmeg|zmeg|meg)\b	bazd meg, bazmeg, bameg; not BAZ (the county)
+strong	\bkurv\w*	kurva, kurvára, kurvaanyád
+strong	\bfasz\w*	fasz, faszság, faszfej, fasza
+strong	\bpics[aá]\w*	picsa, picsába
+strong	\bpin[aá](?:t|k|ja|d|dat|ját)?\b	pina; not pinakotéka
+strong	\bgeci\w*	geci, gecis
+# strong	\b(?:le|be|ki|el|rá|fel|föl)?szar(?:t|ra|ral|ról|ba|ban|ból|nak|ul|ik|ok|j|jál|ság\w*|házi\w*|os\w*|ja|om|od|ni|i|ozik)?\b	szar, szarság, leszarom, beszari; not szarvas, szarka
+# strong	\bfos(?:os\w*|t|sa|ik)?\b	fos, fosos; not foszfor, fosszilis, fosztogat
+strong	\bkúr(?:ni|t|ta|tam|tad|tak|ták|ja|jak|ják|lak|od|om)\b	kúr, kúrta; not kúra, kúrál
+# strong	\bhugy(?:os\w*|oz\w*|ot|a)?\b	húgy written without accent too; hugyos
+# strong	\bhúgy(?:os\w*|oz\w*|ot|a)?\b	húgyos; húgyhólyag is medical and not matched
+slur	\bbuzi\w*	buzi, buzik
+slur	\bcig[óo]\w*	cigó (not cigány, which is the neutral name)
+slur	\bnéger\w*	dated and offensive
+slur	\bbüdös\s+(?:zsidó|cigány|román|tót|oláh)\w*	slur phrases built on neutral names
+mild	\bsegg\w*	segg, seggfej
+mild	\bköcsög\w*	also a jug (tejesköcsög), which a word boundary mostly excludes
+mild	\bhülye\w*	hülye, hülyeség
+mild	\brohad(?:t|ék\w*|jon|jál)\b	rohadt, rohadék
+mild	\bfranc(?:ba|ot|ért)?\b	a francba; not francia (excluded by the ending list)
+mild	\bbarom(?:ság\w*|i)?\b	barom, baromság
+mild	\banyád(?:at)?\b	often part of a curse, but also neutral ("anyád hívott")

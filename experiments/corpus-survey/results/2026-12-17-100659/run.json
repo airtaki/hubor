@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-17-100659",
+  "label": "First full survey: FineWeb-2 shard 0, FineWeb2-HQ shard 0, HPLT bin 10, Wikipedia 2026-12-01",
+  "startedAt": "2026-12-17T10:06:59",
+  "finishedAt": "2026-12-17T10:12:29",
+  "args": {
+    "raw": "/Users/taki/data/hubor/raw",
+    "work": "/Users/taki/data/hubor/work/corpus-survey",
+    "hunspell": "/Users/taki/data/hubor/tools/hunspell/hu_HU",
+    "sample": "20000",
+    "blind": "20",
+    "blind_mt": "10",
+    "limit": "None",
+    "seed": "20261217",
+    "workers": "18",
+    "label": "First full survey: FineWeb-2 shard 0, FineWeb2-HQ shard 0, HPLT bin 10, Wikipedia 2026-12-01",
+    "out": "/Users/taki/dev/hubor/experiments/corpus-survey/results"
+  },
+  "workDir": "/Users/taki/data/hubor/work/corpus-survey/2026-12-17-100659",
+  "git": {
+    "commit": "64cdb5fd08ca8415b3e6ec926692ff36a2014e11",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1",
+    "zstandard": "0.26.0",
+    "mwparserfromhell": "0.7.3",
+    "tokenizers": "0.23.3",
+    "hunspell": "@(#) International Ispell Version 3.2.06 (but really Hunspell 1.7.6)"
+  },
+  "hunspellDictionary": {
+    "aff": "f3a2748dd535cfde2142ab17d0f7f8e4787b03fb25a60829c69ac8d493db4802",
+    "dic": "97293d670ad4a3b8e7eebef7e25c6e8e939b914c64b6b4672b2bf416b768f990"
+  },
+  "lists": {
+    "profanity.tsv": "c02102f95c8d91469703ded0b746fd43724bc184d4622eec55f6eef634e1c26e",
+    "news-domains.tsv": "65d779e11c1267a1bd7468d4a9a5fefbceaab4843236e79ca535f6012914126b"
+  },
+  "sourceFiles": {
+    "fineweb2": {
+      "path": "/Users/taki/data/hubor/raw/fineweb-2/data/hun_Latn/train/000_00000.parquet",
+      "bytes": 4841451108
+    },
+    "fineweb2_hq": {
+      "path": "/Users/taki/data/hubor/raw/fineweb2-hq/hun_Latn/000_00000.parquet",
+      "bytes": 1206343541
+    },
+    "hplt3_bin10": {
+      "path": "/Users/taki/data/hubor/raw/hplt3/hun_Latn-10_1.jsonl.zst",
+      "bytes": 730648583
+    },
+    "wikipedia": {
+      "path": "/Users/taki/data/hubor/raw/wikipedia/huwiki-latest-pages-articles.xml.bz2",
+      "bytes": 1263635840
+    }
+  },
+  "settings": {
+    "repeatedMinDocs": 5,
+    "lowAcceptance": 0.5,
+    "lowAcceptanceLineWords": 5,
+    "bpeVocab": 32000,
+    "bpeTrainCharsPerDoc": 5000,
+    "blindExcerpt": 1500
+  },
+  "timingsSeconds": {
+    "fineweb2": 114.1,
+    "fineweb2_hq": 6.4,
+    "hplt3_bin10": 27.1,
+    "wikipedia": 111.0,
+    "hunspell": 36.6,
+    "bpe": 20.5
+  },
+  "blindDocuments": 90
+}

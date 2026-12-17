@@ -42,7 +42,7 @@ publishes, and all match.
   | File under `raw/fineweb-2/` | Bytes | SHA-256 |
   |---|---|---|
   | `data/hun_Latn/train/000_00000.parquet` | 4,841,451,108 | `f124e7b39990d97455c3a6d25a9a93748ab599f2895003b20add1b65d1f08e8c` |
-  | `data/hun_Latn/test/000_00000.parquet` | 69,992,198 | `1ce674bbeb341070eb1214bb31c72ddaab7602f915bcf7c224d535c123cdfa81` (not downloaded yet) |
+  | `data/hun_Latn/test/000_00000.parquet` | 69,992,198 | `1ce674bbeb341070eb1214bb31c72ddaab7602f915bcf7c224d535c123cdfa81` |
 
 - **Command:** `hf download` takes file names as positional arguments; with them, `--include` is
   ignored.

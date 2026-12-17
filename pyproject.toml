@@ -5,4 +5,8 @@ description = "A small Hungarian language model trained from scratch (learning p
 requires-python = ">=3.14"
 dependencies = [
     "mlx>=0.32.5",
+    "mwparserfromhell>=0.7.3",
+    "pyarrow>=26.0.1",
+    "tokenizers>=0.22,<1",
+    "zstandard>=0.26.0",
 ]
