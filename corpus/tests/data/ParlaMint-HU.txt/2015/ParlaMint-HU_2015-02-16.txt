@@ -1,0 +1,3 @@
+u1	[[Taps.]] Tisztelt Országgyűlés! Megnyitom az ülést.
+u2	Sehr geehrte Damen und Herren!
+u3	Köszönöm a szót. [[Derültség.]] Ez egy második felszólalás.

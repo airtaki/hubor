@@ -1,0 +1,167 @@
+# Corpus cleaning: results
+
+Phase 4.3 of `PLAN.md`. The cleaning code is the package `corpus/hubor_corpus/` (reused for corpus
+v2); this file records how its rules were tuned and what each run removed. Each run keeps a folder
+under `results/` with `run.json` (settings, versions, git state, list hashes), `stats.json` (counts per
+rule and source) and `summary.md`. Samples of removed lines and dropped documents hold third-party
+text, so they go outside the repo, to `~/data/hubor/work/corpus-clean/<run>/`.
+
+Scope: the sources of corpus v1 (FineWeb2-HQ, Wikipedia, ParlaMint-HU). Quality selection (4.4) and
+deduplication across sources (4.5) come later; cleaning repairs text inside documents and drops only
+documents that are plainly broken.
+
+## Method
+
+Decided with the developer on 2026-12-17.
+
+### Rules for every source, in order
+
+1. **Unicode:** NFC; control and zero-width characters removed (line breaks and tabs kept, tabs
+   turned into spaces); non-breaking and other spaces made plain; spaces collapsed, line ends
+   stripped, runs of blank lines cut to one. Documents with 3 or more replacement characters (U+FFFD)
+   or mojibake sequences (*Ã©, Å‘*) are dropped: they were 0.01 to 0.06% in the survey.
+2. **Encoding repair:** *õ, û* (and capitals) become *ő, ű* only in documents where they outnumber
+   *ő, ű*. *ô* is left alone: the survey found it in French and Slovak names in Wikipedia.
+3. **Boilerplate lines:** lines whose normalised form is on a reviewed list,
+   `corpus/lists/boilerplate-lines.tsv`, are removed. The list starts from the lines repeated most
+   often across documents and hosts in a sample of FineWeb2-HQ, each marked keep or drop by hand.
+4. **Personal data:** e-mail addresses become `email@example.com`, as FineWeb already does;
+   Hungarian phone numbers (with *+36*, *0036* or *06*) become `06 XX XXX XXXX`, which reads like a
+   number but cannot be dialled. Numbers without a country or trunk prefix are left alone, since
+   they cannot be told apart from other numbers.
+5. **Swearing density:** a document is dropped when its strong swearing and slurs together reach a
+   count and a share of its words to be set on the samples (starting point: at least 5 hits and 1%
+   of words). This aims at spam, not at literature or quotations. Mild swearing is not filtered.
+6. **Flags, not removal:** old spelling (*cz* in at least max(3, 1%) of words); news site, alignment
+   and year, for the political balance step (4.6).
+7. **Length:** documents under 200 characters after cleaning are dropped.
+
+Rules 2 and 5 apply to web text only (decided after tuning run 2, below): Wikipedia and ParlaMint
+are edited UTF-8 text, where *õ* is Estonian and swear words come from titles, names and history.
+
+### Wikipedia extraction
+
+Its own extraction from wikitext, replacing the survey's quick one:
+
+- main-namespace articles only, no redirects, no disambiguation pages;
+- tables, references, galleries, maths, files, categories and templates removed;
+- closing sections removed with their content: *Jegyzetek, Források, További információk, Kapcsolódó
+  szócikkek, Külső hivatkozások, Irodalom, Fordítás, Lásd még, Megjegyzések* and the like;
+- headings kept only above sections that still have text;
+- pages with under 300 characters of text outside headings are dropped (the stubs whose content was
+  in tables, as the blind reading showed).
+
+### ParlaMint-HU
+
+One document per sitting day from the plain-text files, speeches as paragraphs, without speaker
+names. Transcribers' notes in double brackets are removed (*Taps a kormánypártok soraiban.*,
+*Szavazás.*); they also hold the passages spoken in other languages, so these go with them. (The
+metadata's `Lang` column marks every speech of release 4.1 as Hungarian, so it cannot be used.)
+
+### Tuning
+
+The rules are tuned on FineWeb2-HQ shard `000_00000` (71,324 documents, the survey's sample), the
+whole Wikipedia dump and the whole of ParlaMint-HU. For each run: documents and characters removed per
+rule and source, samples of removed lines and dropped documents for reading, and 30 documents read
+before and after cleaning. Then one run over all of corpus v1's sources.
+
+## Expectations, written before the first run
+
+- **FineWeb2-HQ:**
+  - dropped for Unicode or mojibake: under 0.1% of documents;
+  - encoding repaired: about 0.9% of documents (the survey's 0.87%);
+  - dropped for swearing density: under 0.1%, since the survey found strong swearing in only 0.44%
+    of its documents and little dense spam;
+  - boilerplate lines: 0.5 to 2% of characters;
+  - phone numbers masked: in 0.1 to 0.2% of documents;
+  - in all, under 1% of documents and 1 to 3% of characters removed.
+- **Wikipedia:** 15 to 30% fewer pages than the dump's 577,098 articles (disambiguation pages and
+  stubs left nearly empty), but under 10% fewer characters than the survey's extraction gave.
+- **ParlaMint-HU:** 27 to 33 million words; no sitting day dropped; transcribers' notes and the other
+  languages under 1% of characters.
+
+## Before the first run
+
+- A smoke test on small inputs (not kept) showed the mojibake pattern catching Scandinavian names
+  (*Årsta*, *Åbo*): moving the survey's pattern into `rules.py` had turned its non-breaking space
+  into a plain one, so the character range took in all of ASCII. The range is now written as code
+  points, with a test.
+- ParlaMint-HU 4.1 marks every speech `magyar` in the `Lang` metadata column. The passages spoken
+  in other languages sit inside the transcribers' double-bracket notes, so they go with the notes.
+  81 of 116,346 speeches keep a greeting in the advocate's language (German, Bulgarian, Rusyn)
+  outside the brackets, before the Hungarian text; under 0.1% of the characters, left in.
+- The boilerplate list (`corpus/lists/boilerplate-lines.tsv`) was drafted by Claude from the 600
+  most repeated lines of FineWeb2-HQ files 000_00000 to 000_00002: 245 `drop`, 355 `keep`. Not yet
+  reviewed by the developer.
+- A rule was added for Wikipedia copies on the web: the edit link at the end of a heading
+  (*Története[szerkesztés]*) is cut, the heading kept.
+
+## Tuning runs 2026-12-17-120529, -121659 and -122359
+
+Inputs: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01 and the whole of ParlaMint-HU
+4.1. Settings: at least 5 strong swear words or slurs and 1% of words; 200 characters at least. Each
+run took about 6 minutes, nearly all of it Wikipedia (wikitext parsing); FineWeb2-HQ took 4 seconds.
+
+- **Run 1 (120529)** dropped 8 Wikipedia articles for swearing, all real articles (*Tíz kicsi néger*,
+  *Minstrel show*, *Claver Szent Péter*, *Abbász el-Faszi*). The rule aims at web spam.
+- **Run 2 (121659)** applied the swearing rule to FineWeb2-HQ only. Reading the before and after
+  samples showed the encoding repair turning the Estonian *õ* of Wikipedia into *ő* (*Emajõgi*,
+  *Võrts-tó*): 63 articles.
+- **Run 3 (122359)** applies both web rules (encoding repair and swearing density) to FineWeb2-HQ
+  only. The figures below are from run 3.
+
+| | FineWeb2-HQ, file 0 | Wikipedia | ParlaMint-HU |
+|---|---|---|---|
+| Documents in | 71,324 | 577,098 pages; 402,075 after skips | 579 sitting days |
+| Documents out | 71,137 (99.74%) | 402,074 | 579 |
+| Characters in | 271,056,738 | 1,375,669,537 | 229,503,325 |
+| Characters out | 270,252,899 (99.70%) | 1,375,626,850 | 229,503,298 |
+| Dropped: short / mojibake / U+FFFD / swearing | 179 / 3 / 1 / 4 | 0 / 1 / 0 / – | 0 |
+| Boilerplate lines removed | 12,618 lines, 0.16% of characters | 83 lines | 0 |
+| Wikipedia edit links cut | 10,430 | 10 | 0 |
+| Encoding repaired | 624 documents (0.87%) | – | – |
+| E-mail addresses / phone numbers masked | 228 / 117 | 210 / 79 | 6 / 5 |
+| Old spelling flagged | 139 | 7,343 | 0 |
+
+Wikipedia: of the 577,098 articles, 36,806 (6.4%) are disambiguation pages and 138,217 (24.0%) have
+under 300 characters of prose once tables and closing sections are gone; a sample of these shows
+flag, year and small-region stubs and lists whose content is a table. The 1,376M characters kept
+compare with the survey's estimate of 1.48B for the whole dump (3.77B wikitext characters × the
+sample's 0.39 plain-text ratio): about 0.35B tokens at the survey's ratio.
+
+ParlaMint-HU: 30,639,658 words kept; the transcribers' notes removed were 4,883,411 characters (2.1%),
+mostly *Taps a kormánypártok soraiban.*, *Szavazás.*, *Jelzésre:* and the chair's bell.
+
+Before and after: the 30 changed FineWeb2-HQ documents in the review sample lost only page furniture
+(infobox rows of Wikipedia copies, *Навигация по записям*, *15%*, *hirdetés*, *További információk a
+képhez*) and edit links, and the *õ* to *ő* repairs read right (a Bible translation typed in
+Latin-1: *külsõ udvar* → *külső udvar*). In the 9 Wikipedia and 10 ParlaMint samples the only changes
+are non-breaking spaces in numbers (*36 863 hektár*), example e-mail addresses masked, and, in run 2,
+the Estonian *õ*.
+
+### Against the expectations
+
+| Expectation | Result |
+|---|---|
+| FineWeb2-HQ: Unicode or mojibake drops under 0.1% | 0.01% ✓ |
+| FineWeb2-HQ: encoding repaired in about 0.9% | 0.87% ✓ |
+| FineWeb2-HQ: swearing drops under 0.1% | 0.01% ✓ |
+| FineWeb2-HQ: boilerplate 0.5 to 2% of characters | 0.16% ✗, lower |
+| FineWeb2-HQ: phone numbers in 0.1 to 0.2% of documents | at most 117 documents, 0.16% ✓ |
+| FineWeb2-HQ: under 1% of documents and 1 to 3% of characters removed | 0.26% ✓ and 0.30% ✗, lower |
+| Wikipedia: 15 to 30% fewer pages | 30.3%, at the edge |
+| Wikipedia: under 10% fewer characters than the survey's extraction | 7% fewer ✓ |
+| ParlaMint: 27 to 33 million words | 30.6 million ✓ |
+| ParlaMint: no sitting day dropped | none ✓ |
+| ParlaMint: notes and other languages under 1% of characters | 2.1% ✗, higher |
+
+### Conclusions so far
+
+- FineWeb2-HQ needs little cleaning: its classifier had already passed over pages heavy with
+  furniture. Exact-line removal takes 0.16% of the characters; the rest of the page furniture is in
+  lines too varied to list, which the quality step (4.4) and deduplication (4.5) must handle.
+- 10,430 edit links in one file show how many Wikipedia copies FineWeb2-HQ holds (the survey found
+  hu.wikipedia.org the second largest host). These are duplicates of our own Wikipedia text, to be
+  removed by cross-source deduplication in 4.5.
+- Waiting on the developer's review of the boilerplate list; then one run over all 75 FineWeb2-HQ
+  files, Wikipedia and ParlaMint, written to `~/data/hubor/work/clean/v1/`.

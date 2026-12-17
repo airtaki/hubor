@@ -127,7 +127,8 @@ long before HUBOR exists.
      errors (*õ* and *û* for *ő* and *ű*), the share of words Hunspell knows, mixed languages,
      boilerplate, swearing, and the share of news sites by political leaning.
   3. **Cleaning:** Unicode NFC, encoding repair, line filters for menus and cookie banners, marking old
-     spelling, masking e-mail addresses and phone numbers, a filter on swearing density.
+     spelling, masking e-mail addresses and phone numbers, a filter on swearing density. Code in
+     `corpus/hubor_corpus/`; rules, tuning runs and results in `experiments/corpus-clean/RESULTS.md`.
   4. **Quality selection:** FineWeb2-HQ scores, HPLT quality scores and register labels, and our own
      Hunspell threshold.
   5. **Deduplication across sources** (MinHash and exact matches), including Wikipedia copies on the

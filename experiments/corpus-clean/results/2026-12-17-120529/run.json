@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-17-120529",
+  "label": "Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed by Claude, not yet reviewed",
+  "startedAt": "2026-12-17T12:05:29",
+  "finishedAt": "2026-12-17T12:11:30",
+  "args": {
+    "sources": "hq,wiki,parlamint",
+    "hq_files": "000_00000",
+    "wiki_limit": "None",
+    "label": "Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed by Claude, not yet reviewed",
+    "out": "None",
+    "workers": "None",
+    "swear_min_hits": "5",
+    "swear_share": "0.01",
+    "min_chars": "200"
+  },
+  "settings": {
+    "swear_min_hits": 5,
+    "swear_share": 0.01,
+    "min_chars": 200
+  },
+  "outDir": "/Users/taki/data/hubor/work/clean/2026-12-17-120529",
+  "reviewDir": "/Users/taki/data/hubor/work/corpus-clean/2026-12-17-120529",
+  "git": {
+    "commit": "009c3c97f781999e71016e3eb429f9c149917de9",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "pyarrow": "26.0.1",
+    "mwparserfromhell": "0.7.3"
+  },
+  "lists": {
+    "profanity.tsv": "3f432a1e41ef29a50e400f6392c3650d2e8cee229b9192e1d55584acd49be0d9",
+    "news-domains.tsv": "8ad72c4814a79b685a940d3adf218ea72b8dd211b980b56e05acd5a1373e92d4",
+    "boilerplate-lines.tsv": "baf75516aa9ac025f7fbe1465905da50473371fe6718123db168cfc666ca39ee"
+  },
+  "inputs": {
+    "fineweb2_hq": [
+      "000_00000.parquet"
+    ],
+    "wikipedia": "/Users/taki/data/hubor/raw/wikipedia/huwiki-latest-pages-articles.xml.bz2",
+    "parlamint": "/Users/taki/data/hubor/raw/parlamint/extracted"
+  },
+  "timingsSeconds": {
+    "fineweb2_hq": 3.9,
+    "wikipedia": 353.5,
+    "parlamint": 2.9
+  }
+}

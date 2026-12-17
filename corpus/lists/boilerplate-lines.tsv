@@ -1,0 +1,608 @@
+# Boilerplate lines (phase 4.3). Lines of a document whose normalised form (lower case, single
+# spaces) equals a line marked `drop` are removed; `keep` lines stay and are listed only to record the
+# review. Built from the 600 lines repeated in most documents of FineWeb2-HQ files 000_00000 to
+# 000_00002 (214,529 documents) by the `candidates` command of hubor_corpus/clean.py.
+# Kept: headings and recipe or list lines (Hozzávalók, Tünetek, 1 tojás), source lines (Forrás: MTI).
+# Dropped: newsletter, sharing, subscription and donation boxes, navigation, rating widgets, hotel
+# listing templates, maintenance notices and infobox rows of Wikipedia copies (lines between | marks).
+# Columns: decision, documents, hosts (capped at 20), line.
+keep	2805	21	tartalomjegyzék
+keep	2049	21	(mti)
+keep	1849	21	tartalom
+drop	1598	2	tovább a cikkre »
+keep	1323	21	hozzávalók:
+keep	1053	20	mti
+keep	1017	4	források[szerkesztés]
+keep	989	22	elkészítés:
+keep	927	21	forrás: mti
+keep	866	22	leírás
+keep	809	2	források[szerkesztés | forrásszöveg szerkesztése]
+drop	775	1	szeretne azonnal értesülni a legfontosabb hírekről?
+keep	734	5	jegyzetek[szerkesztés]
+drop	718	1	add meg az email címed, hogy minden reggel értesülhess a nap szaváról
+drop	707	1	|web dokumentumok|
+drop	622	20	hirdetés
+drop	559	1	köszönjük visszajelzését!
+drop	559	1	ha a jövőben szeretné bekapcsolni az értesítéseket, itt megteheti.
+keep	549	22	következtetés
+keep	541	20	elkészítés
+drop	529	1	köszönjük, üzenetét elküldük a címzettnek.
+drop	529	1	köszönjük, üzenetét elküldük a szerzőnek.
+drop	529	2	küldjön üzenetet
+drop	528	1	a cikk elküldése emailben
+keep	492	22	forrás:
+keep	490	19	szerző:
+keep	478	2	jegyzetek[szerkesztés | forrásszöveg szerkesztése]
+keep	469	26	szobák
+drop	468	4	|24hu||vissza a címlapra|
+keep	456	1	további információk[szerkesztés]
+drop	425	1	ez a program emailben elküldi a cikk címét és bevezetőjét, önnek csak a címzett e-mail címét kell megadnia. pár soros megjegyzést is mellékelhet az üzenethez a "megjegyzés" rovatban.
+keep	417	23	hozzávalók
+keep	416	11	– mti –
+drop	413	2	támogasd a szerkesztőségét!
+keep	403	2	mti-hír
+keep	403	3	forrás:mno.hu
+drop	402	3	következő cikk
+keep	397	20	- 1
+drop	396	1	nem működő játék jelentése
+drop	396	1	nem működő játék jelentésének visszavonása
+drop	396	1	előző cikk
+drop	390	3	|koordináták:|
+keep	382	3	története[szerkesztés]
+keep	365	20	szolgáltatások
+keep	364	10	korábban
+keep	359	1	fordítás[szerkesztés]
+keep	357	25	kezelés
+drop	346	2	legújabb számát?
+drop	346	2	az első 500 előfizetőnek.
+drop	346	2	történelmi magazin
+keep	336	20	tartalom:
+drop	332	2	a nyomtatott magazinra,
+drop	332	2	12 hónapra
+drop	332	2	előfizetés
+keep	328	20	étkezés
+drop	311	5	|elhelyezkedése|
+drop	308	1	még több f1 hír:
+keep	304	23	megelőzés
+keep	293	2	további információk[szerkesztés | forrásszöveg szerkesztése]
+drop	288	2	example:
+drop	287	1	definition:
+drop	287	1	prices shown in usd.
+keep	287	20	contents
+keep	287	22	diagnosztika
+keep	286	2	története[szerkesztés | forrásszöveg szerkesztése]
+keep	286	1	külső hivatkozások[szerkesztés | forrásszöveg szerkesztése]
+keep	285	22	bevezetés
+keep	282	22	tünetek
+drop	280	1	ujkelet.live
+drop	275	1	top definition
+keep	275	30	parkolás
+keep	274	31	internet
+keep	268	2	fordítás[szerkesztés | forrásszöveg szerkesztése]
+drop	263	1	erről a termékről még senki nem írt véleményt, legyen ön az első...
+drop	261	2	kedvezményes előfizetés 1 évre (5 szám)
+drop	261	2	az éves előfizetés már tartalmazza az őszi különszámot.
+keep	256	24	leírás és paraméterek
+keep	251	20	források:
+keep	251	20	leírás:
+keep	249	20	hírek
+keep	248	21	***
+keep	246	20	vélemények
+keep	244	20	pihenés
+drop	240	1	az emailek a email@example.com feladótól érkeznek. nem fogunk szemetet küldeni.
+drop	237	1	olvassa el egy másik nézőpontból!
+drop	237	1	all views
+keep	236	6	külső hivatkozások[szerkesztés]
+keep	228	1	élete[szerkesztés | forrásszöveg szerkesztése]
+keep	226	2	forrás[szerkesztés | forrásszöveg szerkesztése]
+drop	216	1	programkereső
+keep	215	11	forrás: medipress
+drop	209	1	kapcsolódó hírek, érdekességek
+keep	205	4	hvg.hu
+keep	204	5	jegyzetekszerkesztés
+keep	202	2	hír
+drop	200	1	az emailek a firstname.lastname@example.org feladótól érkeznek. nem fogunk szemetet küldeni.
+keep	200	20	jegyzetek
+keep	199	3	lásd még[szerkesztés | forrásszöveg szerkesztése]
+keep	198	20	áttekintés
+drop	198	1	15% megtakarítás
+keep	191	2	élete[szerkesztés]
+keep	187	3	forrásokszerkesztés
+keep	187	20	elkészítése:
+keep	187	2	forrás:kuruc.info
+drop	184	2	15%
+keep	182	20	eredmények:
+keep	182	20	ellenjavallatok
+drop	179	4	|életrajzi adatok|
+keep	179	20	okok
+keep	178	20	- só
+drop	169	20	kapcsolódó cikkek
+keep	168	5	(tasr)
+keep	166	7	lásd még[szerkesztés]
+keep	165	1	kapcsolódó szócikkek[szerkesztés]
+keep	165	20	1. lépés
+keep	164	20	* * *
+keep	160	20	történelem
+drop	159	25	we are searching data for your request:
+keep	158	20	háttér
+drop	158	1	az emailek a email@example.com feladótól érkeznek. nem fogunk szemetet küldeni.×
+keep	157	20	hozzászólások
+drop	157	4	|született||
+keep	157	7	4. lehetséges mellékhatások
+drop	152	2	additional tools
+keep	152	20	vagy
+drop	150	1	left navigation
+drop	149	4	animáció: házipatika.com
+keep	148	2	forrás:gondola.hu
+keep	145	21	megjegyzés:
+keep	145	21	összefoglaló
+keep	145	23	részletek
+drop	145	1	figyelem! minden fájl kerülnek engedélyével a szerzők vagy alkalmazások találhatók a nyilvánosság az interneten, ha néhány, a fájlok sérti a jogait, kérjük ossza meg velünk
+keep	145	20	felhasznált irodalom:
+keep	144	20	kommentek:
+keep	143	20	termékleírás
+drop	142	23	upon completion, a link will appear to access the found materials.
+keep	141	20	- fejfájás;
+keep	140	20	- részletek
+drop	139	23	díjmentes vezeték nélküli internet biztosított a szállás egész területén.
+keep	139	10	figyelmeztetések és óvintézkedések
+keep	138	1	tasr-hír
+drop	138	1	- kapcsolódó cikkeink:
+drop	138	2	ha fontos számodra a független sajtó fennmaradása, támogasd az indexet!
+drop	138	2	köszönjük, hogy olvasol minket!
+keep	138	8	a gyógyszer gyermekektől elzárva tartandó!
+drop	137	20	vissza
+drop	137	13	ez is érdekelhet:
+drop	136	20	a bejegyzés trackback címe:
+keep	136	7	6. a csomagolás tartalma és egyéb információk
+drop	135	2	|parancsnokok|
+keep	135	3	irodalom[szerkesztés]
+drop	135	2	bankkártyás fizetés esetén 10% kedvezménnyel.
+drop	134	3	a 4. lapszámot ajándékba adjuk.
+drop	132	1	||ez a szócikk szaklektorálásra, tartalmi javításokra szorul. a felmerült kifogásokat a szócikk vitalapja részletezi. ha nincs indoklás a vitalapon, bátran távolítsd el a sablont!|
+drop	132	1	automata fordítás
+keep	132	20	irodalom
+keep	131	20	...
+keep	130	2	forrás[szerkesztés]
+keep	130	2	forrás:hunhir.hu
+keep	130	22	- hányinger;
+keep	129	4	orientalista.hu – szíriai arab hadsereg
+keep	129	7	mellékhatások bejelentése
+keep	128	20	további információk
+keep	127	20	népi jogorvoslatok
+drop	127	9	oszd meg másokkal is!
+drop	126	2	bankkártyás fizetés esetén 18% kedvezménnyel.
+keep	125	21	jó étvágyat!
+keep	125	20	megelőző intézkedések
+drop	123	2	|született|
+drop	122	2	írjon saját értékelést, és ossza meg véleményét a többi vásárlóval!
+drop	122	1	mi pedig azt ígérjük, hogy továbbra is minden körülmények között a tőlünk telhető legtöbbet nyújtjuk a számotokra!
+drop	122	1	ezért kérünk titeket, olvasóinkat, hogy tartsatok ki mellettünk, támogassatok bennünket, csatlakozzatok pártolói tagságunkhoz, illetve újítsátok meg azt!
+drop	121	1	az emailek a firstname.lastname@example.org feladótól érkeznek. nem fogunk szemetet küldeni.×
+drop	120	14	advertisement
+keep	120	24	összegzés
+keep	117	1	irodalom[szerkesztés | forrásszöveg szerkesztése]
+drop	117	6	olvastad már?
+keep	117	4	betegtájékoztató
+drop	117	12	szűrők
+keep	116	20	története
+drop	116	2	|veszteségek|
+keep	116	20	- szédülés;
+keep	113	10	népszerű
+keep	112	2	forrás:alfahir.hu
+keep	112	20	forrás
+keep	111	20	válasz:
+keep	111	20	a tésztához:
+keep	111	1	fordításszerkesztés
+drop	110	1	|elhunyt|
+drop	110	1	ingyenes napi email
+drop	110	5	- 420k
+drop	110	5	- 870
+drop	110	5	- 1k
+keep	108	20	hivatkozások
+keep	108	20	általános információk
+drop	108	5	tetszett a cikk?
+drop	107	2	language selector
+drop	107	3	|elhunyt||
+drop	107	9	a szerző cikkei
+drop	106	2	service tools
+keep	106	20	gyakran ismételt kérdések
+drop	106	12	kapcsolódó tartalom
+keep	106	12	magyar kurír
+keep	106	12	terhesség és szoptatás
+drop	106	20	ezek érdekelhetnek még
+drop	105	1	- hirdetések -
+keep	105	25	általános információ
+keep	105	16	kérdés:
+keep	105	20	életrajz
+keep	105	20	1 tojás
+keep	105	15	európa
+keep	105	5	dia
+drop	104	1	accessibility tools
+drop	103	1	1 definition
+keep	103	20	sziasztok!
+keep	102	20	megjegyzés
+drop	102	3	|pályafutása|
+drop	101	1	„régóta olvasom a hvg-t és cikkei között mindennap találok érdekfeszítőt!”
+drop	101	1	csatlakozzon programunkhoz, támogassa munkánkat egyszeri hozzájárulással vagy fizessen elő a hetilapra!
+drop	101	1	h. szabolcs - támogatócsatlakozzon programunkhoz, támogassa munkánkat egyszeri hozzájárulással vagy fizessen elő a hetilapra!
+drop	101	1	érdekesnek találta cikkünket? legyen hvg pártoló tag!
+drop	101	1	„amikor annyira eluralkodik a mindennapi életünkön a virtualitás, üdítő igazi emberi kapcsolatokat építeni.” k. erna – pártoló tag
+keep	101	5	a készítmény hatásai a gépjárművezetéshez és a gépek kezeléséhez szükséges képességekre
+keep	101	20	összefoglalás
+drop	100	21	kapcsolódó cikkek:
+keep	100	2	forrás:korkep.sk
+keep	100	6	világ
+keep	100	16	forrás: hirado.hu
+keep	100	20	tudtad?
+drop	100	21	navigációs menü
+keep	99	20	megjegyzések:
+keep	99	20	előnyök
+keep	98	21	külföld
+drop	97	2	|adatok|
+keep	97	14	köszönjük!
+keep	97	7	mint minden gyógyszer, így ez a gyógyszer is okozhat mellékhatásokat, amelyek azonban nem mindenkinél jelentkeznek.
+keep	96	1	hivatkozások[szerkesztés]
+keep	96	20	a krémhez:
+keep	96	20	források
+drop	96	1	license: cc0 public domain
+drop	96	3	frissítve
+keep	95	20	értékelés
+keep	95	20	lásd még
+keep	95	2	forrás:mult-kor.hu
+keep	95	20	videó
+keep	94	1	hivatkozások[szerkesztés | forrásszöveg szerkesztése]
+drop	94	11	a wikipédiából, a szabad enciklopédiából
+drop	93	2	|szemben álló felek|
+drop	93	24	ingyenes, nyilvános parkoló található a szálláshelyen.
+drop	93	10	[-]
+drop	93	20	(via)
+drop	93	20	навигация по записям
+keep	92	21	megjegyzések
+keep	91	17	- angol
+keep	91	20	okai
+keep	90	20	- fejfájás
+keep	90	6	a mellékhatások bejelentésével ön is hozzájárulhat ahhoz, hogy minél több információ álljon rendelkezésre a gyógyszer biztonságos alkalmazásával kapcsolatban.
+keep	90	20	mellékhatások
+keep	89	3	kapcsolódó könyvek
+keep	88	1	előzmények[szerkesztés]
+keep	88	22	kontra
+drop	88	20	a tetejére:
+keep	88	20	korábban:
+keep	88	20	- terhesség
+keep	88	20	szövődmények
+keep	88	20	gyógyszerek
+keep	87	1	kapcsolódó szócikkek[szerkesztés | forrásszöveg szerkesztése]
+drop	87	1	© 1999-2015 urban dictionary ®
+keep	87	20	eredmények
+keep	86	20	franciaország
+keep	86	20	(forrás: mti)
+keep	86	20	forrás: wikipédia
+drop	86	1	kérjük, kulturáltan, mások személyiségi jogainak és jó hírnevének tiszteletben tartásával kommenteljenek!
+keep	86	6	történeteszerkesztés
+keep	86	20	sport
+drop	85	3	|foglalkozása||
+drop	85	2	|szemben álló erők|
+drop	85	1	kedvezményes előfizetés 1 évre (4 szám)
+keep	85	20	szereplők:
+drop	85	8	... [+]
+keep	85	20	- étvágytalanság;
+keep	84	3	zsigmond király biztosítja a nemeseknek
+keep	84	20	németország
+keep	84	23	pro
+keep	84	20	a töltelékhez:
+drop	83	3	cikk továbbküldése
+drop	83	2	a szolgáltatás eszközei
+drop	83	2	|földrajzi adatok|
+drop	83	1	side bar
+drop	83	21	ingyenes, privát parkoló található a szálláshelyen.
+drop	83	1	értékelje a cikket:
+drop	83	20	a beágyazáshoz másoljuk és illesszük ezt a kódot a honlapunkba
+keep	83	11	nem feltétlenül mindegyik kiszerelés kerül kereskedelmi forgalomba.
+drop	82	20	email@example.com
+drop	82	2	|ezt a szócikket át kellene olvasni, ellenőrizni a szöveg helyesírását és nyelvhelyességét, a tulajdonnevek átírását. esetleges további megjegyzések a vitalapon.|
+keep	82	21	-tól
+drop	82	1	bankkártyás fizetés esetén 25% kedvezménnyel.
+drop	82	2	avi/ujkelet.live
+keep	81	20	további információ
+drop	81	21	kattintson az ikonra, ha szeretné megtekinteni a szálláshely főoldalát.
+drop	81	21	húzza a kurzort az ikonok fölé a szálláshelyek fotóinak és részleteinek megtekintéséhez.
+keep	81	9	az intézmény az alábbi területeken kínál képzéseket:
+drop	81	20	keresés
+drop	81	1	további információk a képhez
+keep	80	20	tartalomjegyzék:
+keep	80	20	- gyengeség;
+drop	79	2	|közigazgatás|
+drop	79	1	cikk részletei:
+keep	79	15	műszaki adatok:
+keep	79	8	hozzászólás
+keep	79	21	- hányás;
+keep	78	20	meghatározás
+drop	78	1	semnalează o eroare
+drop	78	1	te rugăm să ne informezi completând formularul următor. îți mulțumim!
+drop	78	1	ai găsit ceva în neregulă la vreun capitol/verset/comentariu sau pe pagină?
+drop	78	1	introdu detaliile
+drop	78	1	formularul a fost trimis. această fereastră se va închide automat.
+keep	78	20	például:
+keep	78	20	hátrányok:
+keep	77	20	felhasznált irodalom
+keep	77	20	2. lépés
+keep	77	8	gyermekek és serdülők
+keep	77	20	a betegség okai
+keep	76	8	népszerű idézetek
+keep	76	20	előzmények
+keep	76	20	történet
+keep	76	14	kapcsolódó
+keep	76	6	ha bármilyen további kérdése van a gyógyszer alkalmazásával kapcsolatban, kérdezze meg kezelőorvosát vagy gyógyszerészét.
+keep	76	20	a szerzőről
+keep	76	20	index
+keep	75	5	mti/para
+keep	75	1	inter japán magazin
+keep	75	8	kiejtés
+keep	75	2	a szerkesztőség
+keep	75	3	magunkról
+drop	75	3	részletes tájékoztatást az indamedia csoport márkabiztonsági nyilatkozatában talál.
+drop	75	3	ebben a cikkben a téma érzékenysége miatt nem tartjuk etikusnak reklámok elhelyezését.
+drop	74	20	címkék:
+drop	74	22	a bejegyzés megtekintése az instagramon
+keep	74	1	"a képekhez tartozó információk a www.ilyenisvoltbudapest.hu honlapról származnak."
+keep	74	20	terhesség
+drop	73	2	|rendszertani besorolás|
+keep	73	2	a cikkben található információ a következő(k)re vonatkozik:
+keep	73	20	2 tojás
+keep	73	20	magyarország
+keep	73	20	ossza meg velünk a tapasztalatait!
+keep	73	3	átírás
+keep	73	21	bevezető
+keep	73	1	beköszöntő
+keep	72	2	terebess
+keep	72	20	3. lépés
+keep	72	20	kapcsolat
+drop	72	3	még több cikk
+keep	72	20	- magas vérnyomás;
+drop	71	20	tovább
+drop	71	2	nyelvválasztás
+drop	71	2	mennyire tetszett ez a műsor? szavazz!
+keep	71	20	diéta
+drop	71	20	megjegyzés küldése
+drop	70	1	« vissza a terebess online nyitólapjára
+keep	70	20	csipet só
+keep	70	9	költség
+drop	70	1	ha kommentelni, beszélgetni, vitatkozni szeretnél, vagy csak megosztanád a véleményedet másokkal, az nlc facebook-oldalán teheted meg.
+drop	69	2	|hivatkozások|
+keep	69	2	jogi aktus
+drop	69	1	do you have any questions? contact us.
+keep	69	20	lásd még:
+keep	69	2	* mérkőzések (gólok) száma
+keep	69	20	gyik
+drop	69	1	további híreink:
+keep	69	1	forrás: panthers.com
+drop	68	2	a kisegítő lehetőségek eszközei
+keep	68	20	válasz
+keep	68	21	jellemzők
+drop	67	21	firstname.lastname@example.org
+drop	67	6	h i r d e t é s
+drop	66	1	a nemzeti sport digitális formában - az e-újságért kattintson ide!
+keep	66	2	forrás:orientalista.hu
+keep	66	20	irodalom:
+keep	66	20	besorolás
+keep	65	6	európai bizottság
+keep	65	9	sajtóközlemény
+keep	65	20	- bors
+keep	65	2	fizikai jellemzők:
+drop	65	1	kövess minket facebookon, instragramon, twitteren és youtube-on is!
+keep	65	20	- diabetes mellitus;
+drop	65	1	ajánlott videó:
+drop	64	2	|népesség|
+drop	64	8	kategóriák:
+keep	64	1	forrás: asroma.com
+keep	64	1	konstrukció:
+keep	64	14	oldalak
+keep	64	21	miért?
+keep	64	20	- genetikai hajlam;
+keep	64	1	manutd.com
+keep	64	20	előnyök:
+keep	63	1	forrás:karpatinfo.net
+keep	63	1	atv.hu/mti
+keep	63	20	forrás: wikipedia
+keep	63	2	faith tabernacle of kremmling, ft111.com
+keep	63	20	gyógyszer
+drop	63	11	legutóbbi hozzászólások
+drop	63	1	iratkozzon fel, és értesüljön a legfrissebb hírekről és a nap legfontosabb eseményeiről.
+keep	62	3	előzmények[szerkesztés | forrásszöveg szerkesztése]
+keep	62	1	hatter.hu
+drop	62	3	|pályafutás|
+drop	62	18	további cikkek
+drop	62	1	|sorozat||forma-1|
+keep	62	2	teljesítmények:
+keep	62	2	segítő kérdések elmélkedéshez, beszélgetéshez:
+keep	62	20	- duzzanat;
+drop	62	3	kiemelt értékelések
+keep	61	1	guy verhofstadt
+keep	61	21	bulvár
+keep	61	1	bonyolultság
+keep	61	1	elkészítési idõ
+keep	61	1	hány személyre
+drop	61	1	kapcsolódó fotógaléria
+keep	61	20	a betegség tünetei
+drop	61	3	mindenki ezt nézi most!
+drop	60	20	bejelentkezés
+drop	60	1	értékeld a játékot:történet
+keep	60	1	knb
+keep	60	1	ruf
+keep	60	1	szit
+keep	60	14	amerikai egyesült államok
+drop	60	1	random idézet
+keep	60	1	prófétai áhítat
+drop	59	2	|ezt a szócikket némileg át kellene dolgozni a wiki jelölőnyelv szabályainak figyelembevételével, hogy megfeleljen a wikipédia alapvető stilisztikai és formai követelményeinek.|
+drop	59	1	előzetes: megnézem
+drop	59	1	milyen névnap van ma és holnap?
+keep	59	3	(forrás: noiportal.hu)
+keep	59	20	eredmény:
+keep	59	1	további információkszerkesztés
+drop	59	13	english
+keep	59	2	menetrend
+keep	58	20	mi ez?
+keep	58	20	igen.
+keep	58	20	olaszország
+drop	58	1	köszönjük a visszajelzést!
+keep	58	20	- hányinger
+drop	58	5	alultápláltságot jelent. mindenképp fordulj orvoshoz, hogy feltárd az okokat!
+keep	58	20	tünetegyüttes
+drop	57	1	tegye fel kérdéseit a
+keep	57	22	ii.
+keep	57	4	zsido.com
+drop	57	9	megosztás:
+drop	57	1	reméljük, hogy hasznosnak fogod találni az oldalunkat!
+drop	57	1	a fájl megnyitásához a windows rendszernek tudnia kell, hogy ön milyen programmal szeretné azt megnyitni.
+drop	57	1	a windows nem tudja megnyitni ezt a fájlt:
+keep	57	20	kábítószer-kezelés
+drop	57	21	account options
+drop	57	1	partnerünk:
+keep	57	20	bizonyság
+keep	56	16	1. cikk
+keep	56	20	bibliográfia
+drop	56	1	visszajelzés erről a témakörről
+keep	56	20	1 csipet só
+keep	56	20	bors
+keep	56	20	összetevők
+keep	56	20	- anémia;
+drop	55	2	|természetvédelmi státusz|
+keep	55	20	további információk:
+keep	55	21	következtetések
+keep	55	20	figyelem!
+keep	55	20	spanyolország
+keep	55	20	- hányás
+keep	55	3	– független hírügynökség –
+keep	55	20	használat
+keep	55	20	e-mail: email@example.com
+drop	55	2	fokozottan vagy kitéve az infarktusnak és más betegségeknek. csökkentened kell a testsúlyodat!
+keep	55	20	használata:
+drop	55	16	kapcsolódó anyagok:
+drop	55	1	könnyen megjegyezhető
+drop	55	1	külföldiek véleménye
+drop	55	1	profil fejlesztése érdekében.
+drop	55	1	angol kiejtés
+drop	55	1	könnyű leírni
+keep	55	1	forrás: morning star
+drop	55	1	állati cukiságok
+drop	55	1	ezt el kell olvasnod
+drop	55	1	adja meg születési időpontját!
+keep	55	3	orientalista.hu – sinoda
+drop	55	1	hasonló könyvek címkék alapján
+drop	55	1	a válasz az 1984 és 2015 között érvényes 11. helyesírási szabályzat alapján készült.
+keep	54	20	jellemzők:
+keep	54	3	történet[szerkesztés]
+keep	54	1	elkésztési idõ
+drop	54	2	reméljük, a cikk elnyerte a tetszésed és nem felejted el, hogy megoszd a barátaiddal és családtagjaiddal is. köszönjük.
+keep	54	14	- 2
+keep	54	1	fordította: latin-amerika társaság
+keep	54	20	megoldás
+drop	54	1	a testsúlyod ideális, törekedj a mostani alkatod megőrzésére.
+drop	54	1	veszélyeztetett kategóriába tartozol, mielőbb fogyókúrába kell kezdened!
+drop	54	1	az egészséged közvetlen veszélyben van. azonnal orvos által felügyelt diétába kell kezdened!
+drop	54	1	a te bmi-d:
+keep	54	20	- láz
+keep	54	20	előnyök és hátrányok
+keep	54	8	table of contents
+keep	54	20	ezek a következők:
+drop	54	9	rss
+drop	53	2	|világörökség|
+keep	53	16	2. cikk
+keep	53	20	egyesült királyság
+drop	53	4	a funkció használatához be kell jelentkezned!×
+keep	53	20	értékelés:
+drop	53	2	|iskolái||
+keep	53	20	kína
+keep	53	1	hvg-hír
+keep	53	20	3 tojás
+drop	53	1	|ajánlom|
+keep	53	20	- hasmenés;
+keep	53	21	- hányinger és hányás;
+drop	53	1	nem akarsz lemaradni a hírekről? iratkozz fel a hírlevélre, hogy mindig képben legyél!
+keep	53	20	- elhízás;
+keep	53	19	megoldás:
+keep	53	20	gyakori kérdések
+drop	52	3	|személyes adatok|
+keep	52	21	budapest
+drop	52	1	oszd meg kedvenceidet barátaiddal!
+drop	52	1	reklám vélemény
+drop	52	1	oszd meg értékelésed barátaiddal!
+keep	52	5	atv.hu
+keep	52	2	jean-claude juncker
+keep	52	19	(forrás: wikipédia)
+keep	52	20	példa:
+drop	52	1	🔴 megváltoztathatom a fájlok kiterjesztését?
+keep	52	20	- fertőző betegségek;
+keep	52	20	- cukorbetegség;
+keep	52	3	terhesség, szoptatás és termékenység
+keep	52	20	használati utasítások
+keep	52	20	kilátás
+drop	51	1	közösség fórumain.
+keep	51	1	ázsia lexikon
+drop	51	1	a b c d e f g h i j k l m n o p q r s t u ü v w x y z
+keep	51	21	---
+drop	51	2	|kronológia|
+keep	51	1	jeroen dijsselbloem
+keep	51	1	""az európai unió nem fogja újratárgyalni a párizsi megállapodást.""
+keep	51	1	""fel kell készítenünk görögországot a mentőprogram végére.""
+keep	51	1	az európai bizottság elnöke
+keep	51	1	az eurócsoport elnöke
+keep	51	20	- szédülés
+keep	51	21	1 csomag vaníliás cukor
+drop	51	7	kapcsolódó írások:
+keep	51	13	kérdés
+keep	51	4	forrás: football-italia.net
+keep	51	20	tippek
+drop	51	1	legfrissebb cikkeink
+drop	51	1	telefonszám számoló
+drop	50	19	vissza a tartalomjegyzékhez
+keep	50	20	- igen.
+keep	50	16	ahol
+keep	50	4	történelem[szerkesztés]
+keep	50	2	forrás:hirek.sk
+drop	50	4	|olvasta már a múlt-kor történelmi magazin legújabb számát?|
+keep	50	1	"nagyon fontos, hogy megszüntessük a bizonytalanságot az egyesült királyság, valamit az európai unió polgárai érdekében"
+keep	50	1	az európai parlament brexit-tárgyalója
+keep	50	20	só, bors
+keep	50	20	– mondta.
+keep	50	5	termék információk
+keep	50	15	3. cikk
+keep	50	20	a cikk tartalma
+keep	50	20	lehetséges szövődmények
+keep	50	20	diagnosztikai módszerek
+keep	50	20	- fáradtság;
+drop	50	2	találj és foglalj egyedi szálláshelyeket az airbnb-n
+drop	50	2	a vendégek egyetértenek: ezek a helyek kiváló értékelést kaptak többek között az elhelyezkedésükre és a tisztaságukra.
+drop	50	1	maradjon online a kislexikonnal mobilon és tableten is
+drop	50	1	támogasd adományoddal a manutdfanatics.hu működését!
+drop	50	1	ebben az esetben a körzetszám előtti 0 kimarad.
+keep	49	11	párizs
+drop	49	2	|ehhez a szócikkhez további forrásmegjelölés szükséges az ellenőrizhetőség érdekében.
+keep	49	20	további információ:
+keep	49	3	- .
+drop	49	16	kapcsolódó cikkeink:
+keep	49	10	(mti nyomán)
+drop	49	3	4776 ft
+drop	49	3	|kérdésem van az előfizetéssel kapcsolatban|
+drop	49	3	|előfizetek a magazinra|
+drop	49	3	banki átutalás, csekkes fizetés esetén 20% kedvezmény
+drop	49	3	5085 ft
+drop	49	3	6368 ft helyett
+drop	49	3	bankkártyás vásárlás esetén 25% kedvezmény
+drop	49	1	az alábbi hasonló fájlnévkiterjesztéseket találtuk az adatbázisunkban:
+drop	49	1	lehetséges, hogy a fájlnévkiterjesztése hibásan lett megadva?
+drop	49	1	a lapunkon indított keresések alapján, az elmúlt évben az alábbi elírások voltak a leggyakoribbak:
+drop	49	8	ugrás a navigációhoz ugrás a kereséshez
+keep	49	20	hasznos videó
+keep	49	20	- dohányzás;
+keep	49	7	a készítmény hatásai a gépjárművezetéshez és gépek kezeléséhez szükséges képességekre
+keep	49	20	- veseelégtelenség;
+drop	49	1	versenyközpont
+drop	48	3	|általános adatok|
+keep	48	20	10.
+drop	48	1	sélecteur de langues
+drop	48	1	ezek a tételek is érdekelhetnek:
+drop	48	1	javasoljuk, hogy regisztrálj itt, mert így ingyenesen pdf formátumban is le tudod tölteni a tételeket!
+keep	48	7	apróságokszerkesztés
+keep	48	3	no comment

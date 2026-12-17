@@ -62,16 +62,15 @@ publishes, and all match.
 - **URL:** <https://huggingface.co/datasets/epfml/FineWeb2-HQ>, subset `hun_Latn`
 - **Revision:** `c0c06e94fd3a44ae9e802b2b0fc533817601eb5e` (last modified 2025-02-19)
 - **Licence:** ODC-By 1.0, as FineWeb-2
-- **Files:**
-
-  | File under `raw/fineweb2-hq/` | Bytes | SHA-256 |
-  |---|---|---|
-  | `hun_Latn/000_00000.parquet` | 1,206,343,541 | `c375250014a33f665ade0f77fe95de7940cd64d090d5cbd256424256ea3e1835` |
-
+- **Files:** all 75 files of `hun_Latn/` (`000_00000.parquet` to `000_00074.parquet`), 83,793,490,300
+  bytes, downloaded 2026-12-17. Their SHA-256 sums are in `checksums/fineweb2-hq.sha256` and all match
+  the `lfs.oid` values of the Hugging Face tree API at the pinned revision. The first file,
+  `000_00000.parquet` (1,206,343,541 bytes), was downloaded earlier for the survey.
+- **Check:** `cd ~/data/hubor/raw/fineweb2-hq && shasum -a 256 -c ~/dev/hubor/corpus/checksums/fineweb2-hq.sha256`
 - **Command:**
 
   ```bash
-  hf download epfml/FineWeb2-HQ hun_Latn/000_00000.parquet --repo-type dataset --revision c0c06e94fd3a44ae9e802b2b0fc533817601eb5e --local-dir ~/data/hubor/raw/fineweb2-hq
+  hf download epfml/FineWeb2-HQ --repo-type dataset --revision c0c06e94fd3a44ae9e802b2b0fc533817601eb5e --include "hun_Latn/*" --local-dir ~/data/hubor/raw/fineweb2-hq
   ```
 
 ### HPLT 3.0, Hungarian
@@ -119,6 +118,32 @@ publishes, and all match.
   curl -L -o ~/data/hubor/raw/wikipedia/huwiki-20261201-pages-articles.xml.bz2 https://dumps.wikimedia.org/huwiki/20261201/huwiki-20261201-pages-articles.xml.bz2
   ```
 
+### ParlaMint-HU
+
+- **What:** the minutes of the Hungarian National Assembly, from the official transcripts on
+  parlament.hu, in the ParlaMint format: TEI XML and plain text, one file per sitting day, one speech
+  per line with a metadata table (date, speaker, role, party, language). The plain-text files are used.
+  Transcribers' notes are in double brackets (`[[A teremben lévők felállnak…]]`). The corpus README
+  names 213 speeches in other languages (German, Slovak, Serbian and others, by advocates of the
+  nationalities), marked in the metadata's `Lang` column.
+- **Hungarian part:** 579 sitting days in `ParlaMint-HU.txt/2014` to `2023`; the README (written for an
+  earlier release) gives 104,115 speeches and 27.5M words for 2014 to 2022.
+- **URL:** <https://www.clarin.si/repository/xmlui/handle/11356/1912> (ParlaMint 4.1, issued
+  2024-06-03)
+- **Licence:** CC BY 4.0
+- **Files:**
+
+  | File under `raw/parlamint/` | Bytes | MD5 |
+  |---|---|---|
+  | `ParlaMint-HU.tgz` | 177,940,447 | `fd2508739a9da655b600399854773e01` (matches the repository page) |
+
+  Unpacked into `raw/parlamint/extracted/` (2,372 entries, no links or paths outside it).
+- **Command:**
+
+  ```bash
+  curl -L -o ~/data/hubor/raw/parlamint/ParlaMint-HU.tgz "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/1912/ParlaMint-HU.tgz?sequence=17&isAllowed=y"
+  ```
+
 ## Candidates, not downloaded yet
 
 Sizes and licences here come from earlier research and are checked again before download.
@@ -126,6 +151,5 @@ Sizes and licences here come from earlier research and are checked again before 
 | Source | Hungarian part | Licence | Status |
 |---|---|---|---|
 | [FinePDFs](https://huggingface.co/datasets/HuggingFaceFW/finepdfs) `hun_Latn` | 3,145,494 documents, 37.48B tokens, 35.28 GB | ODC-By 1.0 | for v2; only documents from the Docling branch (`processor` field), since the RolmOCR branch is the output of a vision language model |
-| [ParlaMint-HU](https://www.clarin.si/repository/xmlui/handle/11356/1912) | about 30M tokens | CC BY 4.0 | for v1; political, weighed in the balance step |
 | [HunSum-1](https://huggingface.co/datasets/SZTAKI-HLT/HunSum-1) | 1.14M news articles | CC BY-NC-SA | left out of v1 for political balance |
 | [Webcorpus 2.0](https://hlt.bme.hu/en/resources/webcorpus2) | about 9B words | Common Crawl terms (web part) | not planned: built from Common Crawl around 2019, mostly overlaps FineWeb-2 and HPLT |
