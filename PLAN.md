@@ -167,6 +167,15 @@ long before HUBOR exists.
   with the same model and data, as Gaspar learned to measure). Add the chat template's special tokens.
 - **Done when:** a vocabulary size is chosen, and a tiny model with it passes the export check in
   phase 7.
+- **Chosen 2026-12-18: `tokenizer/hubor-v1/`**, byte-level BPE with 32,768 tokens, Llama 3's
+  pre-tokenizer, 64 special tokens (`<|endoftext|>`, `<|pad|>`, `<|im_start|>`, `<|im_end|>` and 60
+  reserved). 16k, 32k and 64k were compared by training the 125M shape for the same time: after one
+  hour 16k led by 0.015 bits per character and 64k was out; after four hours 16k and 32k were equal
+  within noise (0.002), and 32k won by the rule fixed before the run. corpus-v1 train is about 2.88B
+  tokens with it. Results in `experiments/tokenizer/RESULTS.md`.
+- **Moved here from phase 7:** the comparison needed a model, so the first version of the model code
+  (`model/hubor_model/`: the Llama-style model with Hugging Face names, token streams, the training loop
+  and the sliding-window evaluation) was written in this phase. Phase 7 builds on it.
 
 ### 6. Agent
 
@@ -184,6 +193,9 @@ long before HUBOR exists.
 - **How:** write the Llama-style model and training loop; train a tiny model for a few minutes; export
   it to Hugging Face format, convert to GGUF, load it in Ollama and in `mlx_lm.server`, and check that
   the logits match the MLX model within a small tolerance.
+- **Known step:** llama.cpp's converter recognises a pre-tokenizer by the hash of a test text's tokens,
+  which depends on the vocabulary, so it will not recognise `hubor-v1` by itself; it has to be mapped to
+  `llama-bpe` by hand. At run time llama.cpp knows this pre-tokenizer.
 - **Done when:** the tiny model answers through Ollama's OpenAI-compatible endpoint with the expected
   outputs. Which architectures Ollama imports directly changes between versions; the GGUF route is the
   safer one.

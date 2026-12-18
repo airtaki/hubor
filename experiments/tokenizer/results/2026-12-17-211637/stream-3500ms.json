@@ -1,0 +1,46 @@
+{
+  "bpe-16384": {
+    "train": {
+      "docs": 1099003,
+      "chars": 3500215463,
+      "tokens": 893647529
+    },
+    "validation-fineweb2_hq": {
+      "docs": 3643,
+      "chars": 11325252,
+      "tokens": 2857140
+    },
+    "validation-wikipedia": {
+      "docs": 1984,
+      "chars": 6468838,
+      "tokens": 1805166
+    },
+    "validation-parlamint": {
+      "docs": 8,
+      "chars": 2940604,
+      "tokens": 640616
+    }
+  },
+  "bpe-32768": {
+    "train": {
+      "docs": 1099003,
+      "chars": 3500215463,
+      "tokens": 810757851
+    },
+    "validation-fineweb2_hq": {
+      "docs": 3643,
+      "chars": 11325252,
+      "tokens": 2592949
+    },
+    "validation-wikipedia": {
+      "docs": 1984,
+      "chars": 6468838,
+      "tokens": 1636259
+    },
+    "validation-parlamint": {
+      "docs": 8,
+      "chars": 2940604,
+      "tokens": 586202
+    }
+  }
+}

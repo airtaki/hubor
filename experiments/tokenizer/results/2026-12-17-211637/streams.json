@@ -1,0 +1,68 @@
+{
+  "bpe-16384": {
+    "train": {
+      "docs": 283214,
+      "chars": 900136986,
+      "tokens": 229780228
+    },
+    "validation-fineweb2_hq": {
+      "docs": 3643,
+      "chars": 11325252,
+      "tokens": 2857140
+    },
+    "validation-wikipedia": {
+      "docs": 1984,
+      "chars": 6468838,
+      "tokens": 1805166
+    },
+    "validation-parlamint": {
+      "docs": 8,
+      "chars": 2940604,
+      "tokens": 640616
+    }
+  },
+  "bpe-32768": {
+    "train": {
+      "docs": 283214,
+      "chars": 900136986,
+      "tokens": 208432206
+    },
+    "validation-fineweb2_hq": {
+      "docs": 3643,
+      "chars": 11325252,
+      "tokens": 2592949
+    },
+    "validation-wikipedia": {
+      "docs": 1984,
+      "chars": 6468838,
+      "tokens": 1636259
+    },
+    "validation-parlamint": {
+      "docs": 8,
+      "chars": 2940604,
+      "tokens": 586202
+    }
+  },
+  "bpe-65536": {
+    "train": {
+      "docs": 283214,
+      "chars": 900136986,
+      "tokens": 192335880
+    },
+    "validation-fineweb2_hq": {
+      "docs": 3643,
+      "chars": 11325252,
+      "tokens": 2396435
+    },
+    "validation-wikipedia": {
+      "docs": 1984,
+      "chars": 6468838,
+      "tokens": 1506319
+    },
+    "validation-parlamint": {
+      "docs": 8,
+      "chars": 2940604,
+      "tokens": 548307
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-17-211637",
+  "label": "v1 candidates: 1B characters of corpus-v1 train in mix proportions",
+  "startedAt": "2026-12-17T21:16:37",
+  "finishedAt": "2026-12-17T21:18:11",
+  "corpus": "/Users/taki/data/hubor/corpus/v1",
+  "sample_chars": {
+    "fineweb2_hq": 789200000,
+    "wikipedia": 194600000,
+    "parlamint": 16200000
+  },
+  "vocab": [
+    16384,
+    32768,
+    65536
+  ],
+  "min_frequency": 2,
+  "special_tokens": 64,
+  "pre_tokenizer": "Llama 3 split pattern, then byte level",
+  "output": "/Users/taki/data/hubor/work/tokenizer/2026-12-17-211637",
+  "timingsSeconds": {
+    "16384": 29.2,
+    "32768": 30.3,
+    "65536": 33.7
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "tokenizers": "0.23.3"
+  },
+  "git": {
+    "commit": "dad836492e511e09f63ff3022cd3ab4feb99b904",
+    "dirty": true
+  }
+}

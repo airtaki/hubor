@@ -1,0 +1,36 @@
+{
+  "steps": 38956,
+  "last_step_planned": 38964,
+  "train_seconds": 14400.2,
+  "tokens_seen": 638255104,
+  "tokens_per_second": 44323,
+  "train_epochs_started": 0,
+  "validation": {
+    "fineweb2_hq": {
+      "tokens": 2592949,
+      "scored_tokens": 2589306,
+      "chars": 11325252,
+      "bits": 13248005.586341253,
+      "bits_per_char": 1.1697757883304718,
+      "nats_per_token": 3.546439748803287
+    },
+    "wikipedia": {
+      "tokens": 1636259,
+      "scored_tokens": 1634275,
+      "chars": 6468838,
+      "bits": 7457939.3761526225,
+      "bits_per_char": 1.1529024804999943,
+      "nats_per_token": 3.1631455240808233
+    },
+    "parlamint": {
+      "tokens": 586202,
+      "scored_tokens": 586194,
+      "chars": 2940604,
+      "bits": 2867007.14885637,
+      "bits_per_char": 0.974972199200018,
+      "nats_per_token": 3.39010280193076
+    }
+  },
+  "validation_bits_per_char": 1.1368844947193455,
+  "finishedAt": "2026-12-18T16:06:47"
+}

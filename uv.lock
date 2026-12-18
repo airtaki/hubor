@@ -2,6 +2,12 @@ version = 1
 revision = 5
 requires-python = ">=3.14"
 
+[manifest]
+members = [
+    "hubor",
+    "hubor-model",
+]
+
 [[package]]
 name = "anyio"
 version = "4.16.0"
@@ -127,6 +133,7 @@ name = "hubor"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "hubor-model" },
     { name = "mlx" },
     { name = "mwparserfromhell" },
     { name = "pyarrow" },
@@ -141,6 +148,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "hubor-model", editable = "model" },
     { name = "mlx", specifier = ">=0.32.5" },
     { name = "mwparserfromhell", specifier = ">=0.7.3" },
     { name = "pyarrow", specifier = ">=26.0.1" },
@@ -150,6 +158,23 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=9.2.0" }]
+
+[[package]]
+name = "hubor-model"
+version = "0.1.0"
+source = { editable = "model" }
+dependencies = [
+    { name = "mlx" },
+    { name = "pyarrow" },
+    { name = "tokenizers" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mlx", specifier = ">=0.32.5" },
+    { name = "pyarrow", specifier = ">=26.0.1" },
+    { name = "tokenizers", specifier = ">=0.22,<1" },
+]
 
 [[package]]
 name = "huggingface-hub"

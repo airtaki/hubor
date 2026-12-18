@@ -9,6 +9,7 @@ dependencies = [
     "pyarrow>=26.0.1",
     "tokenizers>=0.22,<1",
     "zstandard>=0.26.0",
+    "hubor-model",
 ]
 
 [build-system]
@@ -19,10 +20,16 @@ build-backend = "uv_build"
 module-name = "hubor_corpus"
 module-root = "corpus"
 
+[tool.uv.workspace]
+members = ["model"]
+
+[tool.uv.sources]
+hubor-model = { workspace = true }
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["corpus/tests"]
+testpaths = ["corpus/tests", "model/tests"]

@@ -1,0 +1,89 @@
+{
+  "16384": {
+    "fineweb2_hq": {
+      "chars": 11325252,
+      "words": 1574034,
+      "tokens": 2853497,
+      "chars_per_token": 3.969,
+      "tokens_per_word": 1.813,
+      "roundtrip_mismatches": 0
+    },
+    "wikipedia": {
+      "chars": 6468838,
+      "words": 863178,
+      "tokens": 1803182,
+      "chars_per_token": 3.587,
+      "tokens_per_word": 2.089,
+      "roundtrip_mismatches": 0
+    },
+    "parlamint": {
+      "chars": 2940604,
+      "words": 394034,
+      "tokens": 640608,
+      "chars_per_token": 4.59,
+      "tokens_per_word": 1.626,
+      "roundtrip_mismatches": 0
+    },
+    "single_token_words": 0.552,
+    "vocab_used_in_web_validation": 0.9889,
+    "train_tokens_estimate": 3177453901
+  },
+  "32768": {
+    "fineweb2_hq": {
+      "chars": 11325252,
+      "words": 1574034,
+      "tokens": 2589306,
+      "chars_per_token": 4.374,
+      "tokens_per_word": 1.645,
+      "roundtrip_mismatches": 0
+    },
+    "wikipedia": {
+      "chars": 6468838,
+      "words": 863178,
+      "tokens": 1634275,
+      "chars_per_token": 3.958,
+      "tokens_per_word": 1.893,
+      "roundtrip_mismatches": 0
+    },
+    "parlamint": {
+      "chars": 2940604,
+      "words": 394034,
+      "tokens": 586194,
+      "chars_per_token": 5.016,
+      "tokens_per_word": 1.488,
+      "roundtrip_mismatches": 0
+    },
+    "single_token_words": 0.6127,
+    "vocab_used_in_web_validation": 0.9859,
+    "train_tokens_estimate": 2883190302
+  },
+  "65536": {
+    "fineweb2_hq": {
+      "chars": 11325252,
+      "words": 1574034,
+      "tokens": 2392792,
+      "chars_per_token": 4.733,
+      "tokens_per_word": 1.52,
+      "roundtrip_mismatches": 0
+    },
+    "wikipedia": {
+      "chars": 6468838,
+      "words": 863178,
+      "tokens": 1504335,
+      "chars_per_token": 4.3,
+      "tokens_per_word": 1.743,
+      "roundtrip_mismatches": 0
+    },
+    "parlamint": {
+      "chars": 2940604,
+      "words": 394034,
+      "tokens": 548299,
+      "chars_per_token": 5.363,
+      "tokens_per_word": 1.392,
+      "roundtrip_mismatches": 0
+    },
+    "single_token_words": 0.6643,
+    "vocab_used_in_web_validation": 0.9553,
+    "train_tokens_estimate": 2663742634
+  }
+}
