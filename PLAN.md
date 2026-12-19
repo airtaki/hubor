@@ -207,15 +207,15 @@ long before HUBOR exists.
   master weights; AdamW with linear learning-rate warmup; context 1024 (2048 costs 14% speed); 4,096
   tokens per step, with gradient accumulation for a larger effective batch.
 - **Sizes, step by step:**
-  1. **125M pilot.** Trains on its compute-optimal 2.5B tokens in under a day. It goes through the
-     whole road: pretraining, a first fine-tuning on the dialogues, the character test, export to
-     Ollama. It shows whether the corpus, tokenizer, trainer and export work, and what a small HUBOR
-     can already do.
-  2. **Then 336M or 702M**, decided from the pilot and from the corpus. 336M reaches its
-     compute-optimal budget in about five days and can be trained well past it in two weeks. 702M
-     needs about 14B tokens and 16 days: it is the choice only if the pilot is healthy and the corpus
-     holds about 14B tokens of distinct text, since repeating a small corpus many times helps a large
-     model less.
+  1. **125M pilot: left out (decided 2026-12-18).** It was to show whether the corpus, tokenizer and
+     trainer work; the tokenizer comparison in phase 5 trained the 125M shape for one and four hours and
+     showed that. The rest of its road (fine-tuning, character test, export) goes with the 336M model.
+     **336M on corpus-v1** comes next: 6.7B tokens (corpus-v1 about 2.1 times), about 5 days, after
+     three two-hour learning-rate runs. The export check of phase 7 runs alongside, on the four-hour
+     125M model. Design and results in `experiments/pretrain-336m/RESULTS.md`.
+  2. **702M later**, if the 336M model and its fine-tuning show that size is the limit. It needs about
+     14B tokens of distinct text (corpus v2) and 16 days, since repeating a small corpus many times
+     helps a large model less. 336M can also be trained further from its decay-start checkpoint.
   3. **1.2B is set aside:** about 46 days for its budget.
 - **How:** for each size, a short run first to check learning rate, batch size and noise across seeds;
   then the full run with checkpoints, resumable after a stop. Evaluate on the held-out sets in bits per

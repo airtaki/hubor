@@ -1,0 +1,31 @@
+{
+  "step": 1786,
+  "tokens": 117047296,
+  "validation": {
+    "fineweb2_hq": {
+      "tokens": 2592949,
+      "scored_tokens": 2589306,
+      "chars": 11325252,
+      "bits": 14477227.8851535,
+      "bits_per_char": 1.2783139735127749,
+      "nats_per_token": 3.875497793971809
+    },
+    "wikipedia": {
+      "tokens": 1636259,
+      "scored_tokens": 1634275,
+      "chars": 6468838,
+      "bits": 8074551.569644774,
+      "bits_per_char": 1.248222875521813,
+      "nats_per_token": 3.424670055397749
+    },
+    "parlamint": {
+      "tokens": 586202,
+      "scored_tokens": 586194,
+      "chars": 2940604,
+      "bits": 3082706.5864714375,
+      "bits_per_char": 1.0483242852391677,
+      "nats_per_token": 3.6451573692433734
+    }
+  },
+  "validation_bits_per_char": 1.2363088667365774
+}

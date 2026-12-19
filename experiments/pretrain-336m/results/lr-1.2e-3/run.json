@@ -1,0 +1,105 @@
+{
+  "label": "learning-rate run, peak 1.2e-3, 2 hours",
+  "startedAt": "2026-12-18T22:30:40",
+  "streams_info": {
+    "tokenizer": "/Users/taki/dev/hubor/tokenizer/hubor-v1/tokenizer.json",
+    "tokenizer_sha256": "016294d7881f608d0cad6f69c72e0738d7572838a2df7caeed882aefa2cc7ec7",
+    "vocab_size": 32768,
+    "corpus": "/Users/taki/data/hubor/corpus/v1",
+    "corpus_name": "corpus-v1",
+    "weights": {
+      "fineweb2_hq": 1,
+      "wikipedia": 2,
+      "parlamint": 1
+    },
+    "streams": {
+      "train-fineweb2_hq": {
+        "docs": 3545521,
+        "chars": 10927044633,
+        "tokens": 2477506573,
+        "parts": [
+          "train-fineweb2_hq.part-00",
+          "train-fineweb2_hq.part-01",
+          "train-fineweb2_hq.part-02"
+        ]
+      },
+      "train-wikipedia": {
+        "docs": 394553,
+        "chars": 1347195241,
+        "tokens": 342616052
+      },
+      "train-parlamint": {
+        "docs": 565,
+        "chars": 223896000,
+        "tokens": 44996958
+      },
+      "validation-fineweb2_hq": {
+        "docs": 3643,
+        "chars": 11325252,
+        "tokens": 2592949
+      },
+      "validation-wikipedia": {
+        "docs": 1984,
+        "chars": 6468838,
+        "tokens": 1636259
+      },
+      "validation-parlamint": {
+        "docs": 8,
+        "chars": 2940604,
+        "tokens": 586202
+      }
+    }
+  },
+  "model": {
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "model_type": "llama",
+    "vocab_size": 32768,
+    "hidden_size": 1024,
+    "num_hidden_layers": 24,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 4,
+    "intermediate_size": 2816,
+    "max_position_embeddings": 1024,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-05,
+    "tie_word_embeddings": false,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "attention_bias": false,
+    "mlp_bias": false,
+    "torch_dtype": "bfloat16"
+  },
+  "params": 337691648,
+  "non_embedding_params": 304137216,
+  "settings": {
+    "out": "/Users/taki/data/hubor/work/pretrain/lr-1.2e-3",
+    "resume": false,
+    "streams": "/Users/taki/data/hubor/work/streams/corpus-v1-hubor-v1",
+    "shape": "336m",
+    "tokens": 117000000.0,
+    "lr": 0.0012,
+    "warmup": 500,
+    "decay": 0.15,
+    "seed": 0,
+    "context": 1024,
+    "micro": 4,
+    "accum": 16,
+    "checkpoint_hours": 100.0,
+    "keep": 2,
+    "snapshot_tokens": 1000000000.0,
+    "quick_minutes": 30,
+    "quick_chars": 1000000,
+    "label": "learning-rate run, peak 1.2e-3, 2 hours"
+  },
+  "tokens_per_step": 65536,
+  "total_steps": 1786,
+  "decay_start_step": 1518,
+  "train_windows_per_epoch": 2112057,
+  "versions": {
+    "python": "3.14.10",
+    "mlx": "0.32.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  }
+}
