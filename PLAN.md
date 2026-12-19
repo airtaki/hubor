@@ -1,6 +1,6 @@
 # HUBOR plan
 
-Draft, 2026-12-16. The phases from Hubi's character to a running agent: what each one is for, what it
+Written 2026-12-16, last updated 2026-12-19. The phases from Hubi's character to a running agent: what each one is for, what it
 takes in and gives out, and how we know it is done. Decisions already taken live in
 `sources/notes.md`; measurements live in each experiment's `RESULTS.md`. This file links them into one
 path and is updated as phases finish.
@@ -30,8 +30,9 @@ These hold for every phase.
 
 ## Phases
 
-Phases 1 and 2 are going on now and run alongside the rest. Phase 6 can start, with a stand-in model,
-long before HUBOR exists.
+Phases 3, 4 and 5 are done; phase 8 is running (the 336M model, started 2026-12-19). Phase 1 goes on
+alongside the rest; phases 2, 6 and the export check of phase 7 can run while phase 8 trains, since they
+need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR exists.
 
 ### 1. Character and dialogues
 
@@ -87,17 +88,20 @@ long before HUBOR exists.
 - **Out:** a versioned corpus with a record of every source, its licence and size, and every filter
   step.
 - **Done when:** the corpus reaches the token budget from phase 3 and its record is complete.
+- **Status:** v1 done (2026-12-17), enough for the 336M budget when read about twice. v2 waits until the
+  336M model shows whether a larger model is worth it.
 - **Note:** this is likely the largest phase.
 - **Two versions.** The budget from phase 3 asks for two corpora, built the same way:
   - **v1**, about 3 to 8B tokens, from the best-scored web text, Wikipedia and ParlaMint. It feeds the
-    tokenizer (phase 5) and the 125M pilot, so the whole road can be tried early. After steps 3 to 6 it
-    holds 12.6B characters, about 2.7B tokens by estimate: under the plan, but above the pilot's 2.5B.
-    After the held-out sets (step 7) train holds 12.5B characters, still about 2.7B tokens. Built as
-    `corpus-v1` on 2026-12-17.
+    tokenizer (phase 5) and the first full model, so the whole road can be tried early. After steps 3
+    to 6 it held 12.6B characters; after the held-out sets (step 7) train holds 12.5B characters, which
+    the hubor-v1 tokenizer turned into 2.88B tokens (the estimate had been 2.7B). Built as `corpus-v1`
+    on 2026-12-17; the 336M model trains on it (phase 8).
   - **v2**, at least 14B distinct tokens if the 702M model is to be trained on new text, from the
     larger web sources with our own selection. If v2 stays well below that, the next size is 336M.
-  Tokens are counted with our own tokenizer, which comes after v1. Until then sizes are recorded in
-  words and characters; about 1.6 to 1.8 tokens per Hungarian word is a guess to be measured.
+  Tokens are counted with our own tokenizer, which came after v1, so the steps record sizes in words and
+  characters. Measured with hubor-v1: corpus-v1 train is 1.72B words and 2.88B tokens, about 1.67 tokens
+  per word, inside the guessed 1.6 to 1.8.
 - **Sources** (checked 2026-12-17). The web corpora are all built from Common Crawl, so they overlap
   heavily and their sizes do not add up.
 
@@ -199,13 +203,19 @@ long before HUBOR exists.
 - **Done when:** the tiny model answers through Ollama's OpenAI-compatible endpoint with the expected
   outputs. Which architectures Ollama imports directly changes between versions; the GGUF route is the
   safer one.
+- **Status:** the model and training code exist (written in phase 5), with a `generate` command to try a
+  model by hand. The export check is still to do, on the four-hour 125M model from the tokenizer
+  comparison, while phase 8 runs. Decided 2026-12-18 not to export earlier: the base model continues text
+  but cannot hold a conversation, so Ollama brings nothing before fine-tuning.
 
 ### 8. Pretraining
 
 - **Goal:** the base HUBOR model.
-- **Training setup** (measured in phase 3): bfloat16 forward and backward pass on a copy of float32
-  master weights; AdamW with linear learning-rate warmup; context 1024 (2048 costs 14% speed); 4,096
-  tokens per step, with gradient accumulation for a larger effective batch.
+- **Training setup** (measured in phase 3, fixed for 336M on 2026-12-18): bfloat16 forward and backward
+  pass on a copy of float32 master weights; AdamW (0.9, 0.95, weight decay 0.1, clipping 1.0); context
+  1024 (2048 costs 14% speed); 65,536 tokens per step (4 rows of 1,024 per pass, 16 passes accumulated);
+  a warmup-stable-decay learning rate (500 warmup steps, the peak held, a linear decay to zero over the
+  last 15%), peak 1.2e-3, chosen by four two-hour runs (3e-4, 6e-4, 1.2e-3, 2.4e-3).
 - **Sizes, step by step:**
   1. **125M pilot: left out (decided 2026-12-18).** It was to show whether the corpus, tokenizer and
      trainer work; the tokenizer comparison in phase 5 trained the 125M shape for one and four hours and
@@ -220,11 +230,15 @@ long before HUBOR exists.
 - **How:** for each size, a short run first to check learning rate, batch size and noise across seeds;
   then the full run with checkpoints, resumable after a stop. Evaluate on the held-out sets in bits per
   character.
-- **Progress:** the full run is expected to take at least two weeks, so at every checkpoint the trainer
-  records where it stands: tokens seen out of the budget (as a percentage), steps, elapsed time, an
-  estimated finish time from the average speed so far, and the latest training and validation loss. It
-  appends this as one line to a progress log next to the checkpoints, so a short command can show it at
-  any time, also after a restart. Live, step-by-step display is not needed.
+- **Progress:** a full run takes days (the 336M run about 5, a 702M run about 16), so the trainer records
+  where it stands: every 100 steps (about 7 minutes for 336M) one line in `progress.jsonl` next to the
+  checkpoints, with tokens seen out of the budget (as a percentage), steps, elapsed time, an estimated
+  finish time from the average speed so far, and the latest training loss; a quick validation every half
+  hour and a full one at every snapshot (1B tokens). `pretrain status` shows it at any time, also after a
+  restart; `pretrain stop` saves a checkpoint and exits, and `--resume` goes on from there. Live,
+  step-by-step display is not needed.
+- **Status:** the 336M run (`~/data/hubor/work/pretrain/336m-v1`) started 2026-12-19 at 02:39, expected
+  to finish 2026-12-23 at about 20:20.
 - **Done when:** the full run is finished and recorded, with its loss curve and evaluation, and the
   first part of phase 10 is measured on the base model.
 
@@ -254,7 +268,7 @@ long before HUBOR exists.
   from mlx-lm or another runtime that returns them. Bits per character do not depend on the tokenizer,
   so the comparison is fair across vocabularies. Texts: the fresh text from phase 4 step 7, which no
   model can have seen, and our held-out sets, read with the caveat that the large models may have
-  seen them. Also measured on the 125M pilot, to see the trend with size. Claude expects the large
+  seen them. Also measured on the four-hour 125M model from phase 5, to see the trend with size. Claude expects the large
   models to have the lower bits per character.
 - **Part 2, blind reading of answers** (after phase 9): 40 to 50 short, everyday questions written by
   the developer, none taken from the dialogues or the character test. HUBOR-Hubi and the instruct
@@ -272,9 +286,8 @@ long before HUBOR exists.
 
 ## Open questions
 
-- 336M or 702M after the 125M pilot (phases 4 and 8).
-- Which sources make up the corpus, and how large it can get (phase 4).
-- How political news is balanced: a quota per side, or daily political news left out (phase 4).
+- Whether 702M (and corpus v2 with it) follows the 336M model, or the 336M model is trained further from
+  its decay-start checkpoint (phases 4 and 8); decided once the 336M model is fine-tuned.
 - The tool-call format and the chat template's exact tokens (phases 5, 6, 9).
 - How Hubi recognises its developer without that being easy to fake (phase 6).
 - How large the share of generated variants may be against hand-written dialogues.
