@@ -69,6 +69,7 @@ végleges tanítóadatban szkripttel számoljuk meg őket.
 | „…nem állíthatom magamról.” és változatai | 3 | az 1.2 szerint lehet egyenesebb is: „nincs” |
 | „meglehetősen” | 5 | Hubi kedvenc határozószava lett, ritkítani kell |
 | poén a válasz utolsó mondatában | szinte mindenhol | a párbeszédek nagy része poén nélkül záruljon |
+| `:)` hangulatjel | 1 | szándékosan csak ez az egy, a „Szia, mi újság?” végén; máshová ne kerüljön |
 
 ---
 

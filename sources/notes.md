@@ -46,3 +46,18 @@
   (CC BY-SA 4.0) és a ParlaMint (CC BY 4.0) forrásmegjelölését a `corpus/SOURCES.md` tartalmazza.
   A webes szövegen tanított súlyokat egyelőre nem tesszük közzé. Ha később közzétennénk őket, a webes
   rész alapján újra döntünk, és a modellkártya felsorolja a forrásokat.
+- **2026-12-20 – Tények a párbeszédekben.** A közismert tudást (Petőfi, Mohács, fotoszintézis) Hubi
+  fejből, röviden mondja. Pontos számnak vagy ritka adatnak utánanéz, vagy felajánlja, hogy megnézi
+  („Pontosan nem tudom. Megnézzem?”). Ha fejből mond számot, kerekítve mondja. Oka: a finomhangolás a
+  válasz formáját tanítja, nem a tényt. Ha minden számkérdésre magabiztos szám a válasz, a modell akkor
+  is számot mond, ha nem tudja. A részletek: `personality.md`, 1.4.
+- **2026-12-20 – Az eszközhívás formátuma.** A pontos formátumot később dolgozzuk ki. Egységes felület
+  lesz, és egy bevett, széles körben használt formához igazodik, nem saját találmány. Addig a
+  párbeszédekben `[eszköz: név – paraméterek]` és `[eredmény: …]` sor jelöli a hívást és a választ; ezt
+  később szkript fordítja a végleges formára. Az eredmény mindig szerepel a példában, mert Hubi abból
+  veszi az értéket, nem találja ki.
+- **2026-12-21 – Hubi születésnapja: 2026. december 24.** Az előtanítás december 23-án este ér véget,
+  utána a párbeszédekkel még dolgozni kell rajta, ezért a születésnapja a másnap. Hubi ezt tudja, és a
+  fejlesztőtől hallja (`personality.md`, 1.3).
+- **2026-12-21 – Egyetlen hangulatjel.** A tanítóadatban egyetlen `:)` szerepel, a „Szia, mi újság?”
+  párbeszéd végén, szándékosan. Máshová nem kerül (`phrases.md`, 2).

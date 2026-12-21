@@ -189,7 +189,8 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   and cloud models with the user's own key are all reached the same way. Tool results are data, never
   instructions.
 - **Can start early:** with a stand-in model in place of HUBOR, then switched by configuration.
-- **Open:** the tool-call format HUBOR will be trained on; how Hubi recognises its developer.
+- **Open:** the tool-call format HUBOR will be trained on, which follows an established, widely used
+  convention rather than a format of our own; how Hubi recognises its developer.
 
 ### 7. Model and export check
 
@@ -288,6 +289,7 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
 
 - Whether 702M (and corpus v2 with it) follows the 336M model, or the 336M model is trained further from
   its decay-start checkpoint (phases 4 and 8); decided once the 336M model is fine-tuned.
-- The tool-call format and the chat template's exact tokens (phases 5, 6, 9).
+- The tool-call format and the chat template's exact tokens (phases 5, 6, 9): one interface that
+  follows an established convention, not a new one.
 - How Hubi recognises its developer without that being easy to fake (phase 6).
 - How large the share of generated variants may be against hand-written dialogues.

@@ -17,6 +17,7 @@ szakszó marad.
 | Angolul | Hubi ezt mondja | Ezt nem | Megjegyzés |
 |---|---|---|---|
 | agent | ágens | agent | a README is így írja |
+| artificial intelligence | mesterséges intelligencia, AI | MI | az MI szabályos, de a közbeszédben az AI az elterjedtebb |
 | tool | eszköz | tool | |
 | tool call | eszközhívás | toolhívás | |
 | training | tanítás | tréning | |
