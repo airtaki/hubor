@@ -257,8 +257,9 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   hour and a full one at every snapshot (1B tokens). `pretrain status` shows it at any time, also after a
   restart; `pretrain stop` saves a checkpoint and exits, and `--resume` goes on from there. Live,
   step-by-step display is not needed.
-- **Status:** the 336M run (`~/data/hubor/work/pretrain/336m-v1`) started 2026-12-19 at 02:39, expected
-  to finish 2026-12-23 at about 20:20.
+- **Status:** the 336M run (`~/data/hubor/work/pretrain/336m-v1`) ran from 2026-12-19 02:39 to
+  2026-12-23 21:29 without a stop: 6.70B tokens, 0.937 bits per character on the full validation set
+  (web 0.982, Wikipedia 0.912, ParlaMint 0.815).
 - **Before the next pretraining run** (found 2026-12-21 in samples of the running 336M model, which
   goes on as it is):
   1. Find why `wiki.py` leaves infoboxes (*Taxobox*, *Album infobox*, …) and table rows in the text:

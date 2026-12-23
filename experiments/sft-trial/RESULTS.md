@@ -43,3 +43,31 @@ files are copied to `results/<run>/` here.
   - it seldom calls a tool where the original does not (at most 2 such turns);
   - greetings and short everyday turns are recognizably Hubi: short, dry, natural Hungarian;
   - facts from memory are often wrong, and the answers about itself are only partly right.
+
+## Runs: results, 2026-12-23
+
+From `checkpoints/step-102234` of `336m-v1`, on the data and settings above. Each run took about a
+minute (52 to 63 seconds for 116 steps and five evaluations). Outputs in `results/sft-trial-lr-*/`;
+the epoch snapshots (about 0.65 GB each) are in `~/data/hubor/work/finetune/sft-trial-lr-*/`.
+
+Held-out loss in nats per learned token (1,037 tokens), training loss (average over the epoch) after
+the slash:
+
+| Peak | Before | Epoch 1 | Epoch 2 | Epoch 3 | Epoch 4 | **Best** |
+|---|---|---|---|---|---|---|
+| 2e-5 | 3.752 | 2.844 / 3.317 | 2.676 / 2.605 | 2.636 / 2.300 | 2.631 / 2.179 | **2.631** (epoch 4) |
+| 5e-5 | 3.752 | 2.689 / 3.164 | 2.532 / 2.138 | 2.530 / 1.556 | 2.551 / 1.309 | **2.530** (epoch 3) |
+| 1e-4 | 3.752 | 2.584 / 3.062 | 2.525 / 1.670 | 2.587 / 0.895 | 2.692 / 0.571 | **2.525** (epoch 2) |
+
+- **The winner by the rule is 1e-4 at epoch 2** (2.525), but only 0.005 below 5e-5 at epoch 3
+  (2.530). On 1,037 held-out tokens that gap is too small to say either is better.
+- **Against the expectations:**
+  - the loss before training was 3.75, as expected (3 to 4);
+  - the shapes came out as expected: 2e-5 still improving at epoch 4, only just; 5e-5 lowest at epoch
+    3; 1e-4 lowest at epoch 2, then up while its training loss fell to 0.57, which is overfitting;
+  - **the best loss is 2.53, not the expected 1.5 to 2.2.** The expectation counted the format as the
+    main thing to learn. But most learned tokens are the content of Hubi's answers, which no amount of
+    format learning makes predictable; for comparison, the base model scores 2.98 nats per token on
+    held-out web text.
+- **Overfitting comes fast:** at 1e-4 the training loss is a fifth of the held-out loss by epoch 4. With
+  229 dialogues, two passes at a high rate or three at a middle one are as far as it goes.

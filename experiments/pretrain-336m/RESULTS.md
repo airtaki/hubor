@@ -141,3 +141,46 @@ uninterrupted smoke runs before (2.7546, 2.7534). Two new tests; 71 pass.
   and a smaller model; a guess, not a fit).
 - After warmup, step 600 (0.7 h): average loss 5.01, grad norm 0.37, 16,376 tokens per second; quick
   evaluation 1.7439 at step 450, as the two-hour 1.2e-3 run (1.738). Steady through the peak.
+
+## The long run: result, 2026-12-23
+
+Finished 2026-12-23 at 21:29 after 102,234 steps and 6.70B tokens: 114.8 hours, 114.2 of them
+training (the rest went to evaluation and checkpoints), without a stop or a resume. Outputs in
+`results/336m-v1/` (`run.json`, `progress.jsonl`, each snapshot's `eval.json`); the weights stay in
+`~/data/hubor/work/pretrain/336m-v1/` (`snapshots/final` for `generate`, `checkpoints/step-102234` and
+`decay-start` to fine-tune or lengthen the run).
+
+| Snapshot | Step | Web | Wikipedia | ParlaMint | **All** |
+|---|---|---|---|---|---|
+| 1B tokens | 15,259 | 1.1282 | 1.0779 | 0.9325 | **1.0848** |
+| 2B | 30,518 | 1.1038 | 1.0504 | 0.9108 | **1.0598** |
+| 3B | 45,777 | 1.0932 | 1.0397 | 0.9040 | **1.0497** |
+| 4B | 61,036 | 1.0862 | 1.0315 | 0.9005 | **1.0428** |
+| 5B | 76,294 | 1.0818 | 1.0274 | 0.8962 | **1.0385** |
+| 6B (decay from step 86,899) | 91,553 | 1.0533 | 0.9944 | 0.8732 | **1.0094** |
+| final | 102,234 | 0.9824 | 0.9125 | 0.8150 | **0.9369** |
+
+- **Against the expectations:**
+  - no spike stop, as expected; the highest loss after warmup was 4.60 at step 700, the highest
+    gradient norm 0.47 at step 80,500;
+  - the quick evaluation was below the two-hour runs' 1.42 after 1,350 steps (1.4173), well within the
+    first day;
+  - the final "All" is 0.937, a little better than the expected 0.95 to 1.05;
+  - 16,287 tokens per second on average, as measured before.
+- **The decay did most of the late work:** over the stable phase the gain shrank from 0.025 (1B to 2B)
+  to 0.004 (4B to 5B); the 15% of steps under a falling learning rate brought 0.10 more (5B to final),
+  as the two-hour runs showed on a small scale.
+- **Second epoch:** from about 3.2B tokens the run read the corpus again. The validation went on
+  falling steadily, with no sign of overfitting.
+
+**Samples** from `snapshots/final` (`generate`, temperature 0.8, top-p 0.9, seed 0, 120 tokens):
+
+- **Grammar:** fluent and correct in all four. Suffixes, agreement, word order and punctuation are
+  right, the long sentences hold together.
+- **Facts:** made up where the prompt asks for them. The Balaton "több mint 13 000 km hosszan húzódik"
+  and lies "Magyarország és Ausztria határán"; the numbers have the right form but not the right
+  values.
+- **Register:** each beginning gets its own kind of text: a story, an encyclopedia article with a
+  `Földrajz` heading, an essay, a letter.
+- **Repetition:** the letter goes round in circles ("sikerült összecsuknom a kabátomat…") and starts
+  again from "Kedves Anna!", as a base model does without a stopping point.

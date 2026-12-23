@@ -1,0 +1,131 @@
+{
+  "label": "sft-trial: lr 5e-5, 4 epochs, from 336m-v1 step-102234",
+  "startedAt": "2026-12-23T21:35:58",
+  "base": {
+    "path": "/Users/taki/data/hubor/work/pretrain/336m-v1/checkpoints/step-102234",
+    "kind": "checkpoint",
+    "step": 102234,
+    "tokens": 6700007424,
+    "train_seconds": 411087.98584557127,
+    "elapsed_seconds": 413407.3905339241,
+    "snapshots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "savedAt": "2026-12-23T21:29:55"
+  },
+  "model": {
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "model_type": "llama",
+    "vocab_size": 32768,
+    "hidden_size": 1024,
+    "num_hidden_layers": 24,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 4,
+    "intermediate_size": 2816,
+    "max_position_embeddings": 1024,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-05,
+    "tie_word_embeddings": false,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "attention_bias": false,
+    "mlp_bias": false,
+    "torch_dtype": "bfloat16"
+  },
+  "params": 337691648,
+  "settings": {
+    "data": "/Users/taki/data/hubor/work/sft/2026-12-23-201246",
+    "base": "/Users/taki/data/hubor/work/pretrain/336m-v1/checkpoints/step-102234",
+    "out": "/Users/taki/data/hubor/work/finetune/sft-trial-lr-5e-5",
+    "tokenizer": "/Users/taki/dev/hubor/tokenizer/hubor-v1.1/tokenizer.json",
+    "epochs": 4,
+    "lr": 5e-05,
+    "warmup": 0.1,
+    "batch": 8,
+    "weight_decay": 0.0,
+    "seed": 0,
+    "label": "sft-trial: lr 5e-5, 4 epochs, from 336m-v1 step-102234"
+  },
+  "data": {
+    "folder": "/Users/taki/data/hubor/work/sft/2026-12-23-201246",
+    "manifest": {
+      "created": "2026-12-23T19:12:46.849Z",
+      "sources": {
+        "sources/dialogues.md": "e543ef606c2eaf1c90ac34ac69d99fd79810795863d6615ae0fbd75bbf173f0a",
+        "sources/tool-dialogues.md": "b7884e4ef1f00765d465e7eea7602904fd8d1e13a643f2287c4b56cd16ba2c3d",
+        "sources/tools.json": "1d736b1528ea5dc8814c584e8f2da8725c51597f13519641e04060c140c6f568"
+      },
+      "tool_tags": [
+        "<tool_call>",
+        "</tool_call>",
+        "<tool_response>",
+        "</tool_response>"
+      ],
+      "valid_rule": "first 4 with tool calls and 8 without, by SHA-256 of the id",
+      "valid_ids": [
+        "18.1",
+        "T6.8",
+        "T3.2",
+        "T5.4",
+        "1.25",
+        "8.3",
+        "16.5",
+        "15.2",
+        "2.4",
+        "16.10",
+        "17.13",
+        "12.4"
+      ],
+      "counts": {
+        "dialogues": 241,
+        "by_source": {
+          "dialogues.md": 200,
+          "tool-dialogues.md": 41
+        },
+        "with_tools": 44,
+        "train": 229,
+        "valid": 12,
+        "messages": 1373,
+        "calls": {
+          "web_search": 5,
+          "fetch_page": 3,
+          "ask_larger_model": 3,
+          "weather": 6,
+          "light_control": 19,
+          "light_status": 2,
+          "light_scenes": 2,
+          "calendar_list": 3,
+          "calculate": 5,
+          "memory_save": 4,
+          "memory_search": 7,
+          "memory_delete": 5
+        }
+      }
+    },
+    "train_dialogues": 229,
+    "valid_dialogues": 12,
+    "train_tokens": 50019,
+    "train_learned_tokens": 14834,
+    "longest": 712
+  },
+  "tokenizer": {
+    "path": "/Users/taki/dev/hubor/tokenizer/hubor-v1.1/tokenizer.json",
+    "sha256": "f3fbd5de11b7525f0affc7f7a37517171cf6f5636310caeae8a03659da7b6ee6"
+  },
+  "steps_per_epoch": 29,
+  "total_steps": 116,
+  "warmup_steps": 12,
+  "git": "36e94eb18e456928c76c8fd6ceb1a7c03daaea32-dirty",
+  "versions": {
+    "python": "3.14.10",
+    "mlx": "0.32.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O"
+  }
+}
