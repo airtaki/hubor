@@ -71,3 +71,69 @@ the slash:
     held-out web text.
 - **Overfitting comes fast:** at 1e-4 the training loss is a fifth of the held-out loss by epoch 4. With
   229 dialogues, two passes at a high rate or three at a middle one are as far as it goes.
+
+## Replay: blind design, written before the replay
+
+The two runs are too close on the held-out loss to choose by it, so both are replayed and read blind,
+instead of the winner alone as planned above.
+
+- **Snapshots:** `sft-trial-lr-1e-4/epoch-2` and `sft-trial-lr-5e-5/epoch-3`.
+- **Replay:** `talk.py replay` on the 12 held-out dialogues, temperature 0.7, top-p 0.9, seed 0, at most
+  256 tokens a turn. Each of Hubi's 32 turns is generated from the original dialogue up to that turn.
+- **Blind file** (`results/replay-blind/blind.md`): every turn shows the dialogue so far, Hubi's original
+  line and the two generated answers as A and B, the letters drawn at random for every turn; the draw
+  is in `key.json`, opened only after `scores.md` is filled in. The machine counts are written to the
+  key as well, and stay closed until then.
+- **Scores**, for each answer, 1 to 5: natural Hungarian, Hubi's voice, fits the turn (answers what was
+  asked, right tool or none); grammar errors as a count; and which of the two is better (A, B or =).
+- **Decision rule:** the snapshot with more "better" turns goes on to the chat; with a tie or a gap of
+  one or two turns, the lower learning rate (5e-5), as the less overfitted one.
+- **Expectations** are the replay expectations above, for both snapshots; and the two read much the
+  same, with the 1e-4 one closer to the original lines word for word (more memorized).
+
+## Replay: results, 2026-12-23
+
+Read and scored blind (`results/replay-blind/`: `blind.md`, `scores.md`, `key.json`); the developer read
+`blind.md` as well and agreed with the scores without scoring separately.
+
+| Snapshot | Natural Hungarian | Hubi's voice | Fits the turn | Grammar errors | Better | Cut off | Calls made (expected 5) | Valid calls |
+|---|---|---|---|---|---|---|---|---|
+| `lr-1e-4/epoch-2` | 3.06 | 1.62 | 1.53 | 2 | 11 | 0 | 1 | 0 |
+| `lr-5e-5/epoch-3` | 3.03 | 1.66 | 1.56 | 0 | 12 | 1 | 3 (all where none was expected) | 0 |
+
+Equal on 9 turns. **By the rule, 5e-5 goes on** (a gap of one turn), though the two read the same.
+
+- **Against the expectations:** both far below them.
+  - Hungarian: fluent and nearly always grammatical, as in pretraining.
+  - Hubi's voice: almost absent. Short dry lines now and then, no jokes; the only answer as good as the
+    original is "Szívesen." after a thank-you.
+  - Roles: it often speaks as the user ("A nagymamám már nincs.", "a kutyák a családom tagjai") or repeats
+    the user's line.
+  - Facts: made up ("több mint 4000 intelligens fajról érkezett hír", a long looping account of the
+    Kálmán filter); it never says it is too small and offers the larger model.
+  - Tools: none of the 5 expected calls was made correctly; the calls that appear are in the wrong place
+    with the wrong tool (`memory_save` with light arguments, `light_control` for the weather), and the
+    tags come out swapped or alone (`…kívánok.</tool_call>`).
+  - Cut off: at most 1 of 32, as expected.
+
+## The cause of the swapped tags: tokens pretraining never saw
+
+The chat and tool tokens (ids 2 to 7) never occurred in pretraining, and neither did the other reserved
+ids (1 and 8 to 63). Measured on the weights:
+
+- **Input embeddings:** weight decay shrank their rows to zero (norm 0.000 in the final pretraining
+  snapshot, against about 1.8 for an ordinary token). After fine-tuning they are 0.01 to 0.02: when the
+  model reads `<tool_call>` or `<|im_end|>`, it sees next to nothing.
+- **Output rows:** all 63 unused rows moved together to the same vector (cosine 0.999 to 1.000 between
+  any two of them). Fine-tuning barely parts them (still 0.997 to 0.999), so the model cannot give
+  `<tool_call>` a different score from `</tool_call>` or `<|im_end|>`.
+- **Effect,** teacher-forced on the training dialogues with `lr-5e-5/epoch-3`:
+  - where `</tool_call>` is due, the model gives ids 1 to 63 together 0.76, the right one only 0.17;
+    where `<tool_call>` is due, 0.06; neither is ever the most likely token;
+  - where `<|im_end|>` is due, 0.61 on ids 1 to 63 but only 0.35 on `<|im_end|>`: the rest falls on
+    other special tokens. That explains the tags left at the end of an answer.
+  - with `lr-1e-4/epoch-2` the same pattern, a little less (0.74 on `<|im_end|>`, 0.28 on `</tool_call>`).
+
+The tool calls could not have worked like this, however good the dialogues: that failure is in the
+setup, not in the data. The weak voice and the role mix-ups are a separate matter, but the same cause
+also blurs where an answer ends, so they are worth measuring again once it is fixed.

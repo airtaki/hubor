@@ -1,0 +1,160 @@
+{
+  "turns": {
+    "1.25#2": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "1.25#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "2.4#2": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "2.4#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "8.3#2": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "8.3#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "8.3#6": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "12.4#2": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "12.4#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "12.4#6": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "15.2#2": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "15.2#4": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "16.5#2": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "16.5#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "16.10#2": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "16.10#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "17.13#2": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "17.13#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "17.13#6": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "18.1#2": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "18.1#4": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "18.1#6": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "18.1#8": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "T3.2#2": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "T3.2#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "T3.2#6": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "T5.4#2": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "T5.4#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "T5.4#6": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "T6.8#2": {
+      "A": "lr-1e-4-epoch-2",
+      "B": "lr-5e-5-epoch-3"
+    },
+    "T6.8#4": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    },
+    "T6.8#6": {
+      "A": "lr-5e-5-epoch-3",
+      "B": "lr-1e-4-epoch-2"
+    }
+  },
+  "counts": {
+    "lr-1e-4-epoch-2": {
+      "dialogues": 12,
+      "turns": 32,
+      "cut_off": 0,
+      "expected_calls": 5,
+      "calls_made": 1,
+      "valid_json": 0,
+      "allowed": 0,
+      "same_tool": 0,
+      "calls_not_expected": 0
+    },
+    "lr-5e-5-epoch-3": {
+      "dialogues": 12,
+      "turns": 32,
+      "cut_off": 1,
+      "expected_calls": 5,
+      "calls_made": 3,
+      "valid_json": 0,
+      "allowed": 0,
+      "same_tool": 0,
+      "calls_not_expected": 3
+    }
+  },
+  "snapshots": {
+    "lr-1e-4-epoch-2": "/Users/taki/data/hubor/work/finetune/sft-trial-lr-1e-4/epoch-2",
+    "lr-5e-5-epoch-3": "/Users/taki/data/hubor/work/finetune/sft-trial-lr-5e-5/epoch-3"
+  }
+}
