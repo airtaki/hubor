@@ -4,13 +4,15 @@
     uv run python -I -m hubor_model.tokenizer measure --run <run>
     uv run python -I -m hubor_model.tokenizer prepare --run <run>
     uv run python -I -m hubor_model.tokenizer compare --run <run> --minutes 60 --plan 16384:0 32768:0 65536:0 32768:1
+    uv run python -I -m hubor_model.tokenizer tool-tags                 # hubor-v1 to hubor-v1.1
 
 `train` learns one BPE tokenizer per vocabulary size on a sample of corpus-v1's train split, mixed as
 the train mix weights it. `measure` compares them on the validation split: characters per token,
 tokens per word, how typical Hungarian words and numbers are split, and that decoding gives back the
 text exactly. `prepare` encodes the same training text and the validation split with each tokenizer,
 and `compare` trains one model per plan entry (vocabulary:seed) for the same time with `train.py` and
-gathers their bits per character.
+gathers their bits per character. `tool-tags` writes hubor-v1.1: hubor-v1 with four reserved tokens
+turned into the tool-call tags of the chat format.
 
 Choices (experiments/tokenizer/RESULTS.md):
 - Byte level: any text can be encoded, no unknown token.
@@ -48,6 +50,8 @@ SPECIAL = ["<|endoftext|>", "<|pad|>", "<|im_start|>", "<|im_end|>"] + [f"<|rese
 # Llama 3's pre-tokenizer pattern, as in its tokenizer.json.
 LLAMA3_PATTERN = (r"(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}{1,3}| ?[^\s\p{L}\p{N}]+[\r\n]*"
                   r"|\s*[\r\n]+|\s+(?!\S)|\s+")
+# The chat format's tool tags (sources/FORMAT.md) take the first four reserved slots, ids 4 to 7.
+TOOL_TAGS = ["<tool_call>", "</tool_call>", "<tool_response>", "</tool_response>"]
 SAMPLE_CHARS = 1_000_000_000
 SOURCES = ("fineweb2_hq", "wikipedia", "parlamint")
 # Words to show how each vocabulary splits them: inflection, compounds, preverbs, harmony pairs,
@@ -259,6 +263,35 @@ def compare(args: argparse.Namespace) -> None:
     print("\n".join(md), flush=True)
 
 
+def with_tool_tags(data: dict) -> dict:
+    """A tokenizer.json with `TOOL_TAGS` in place of `<|reserved_0|>` to `<|reserved_3|>`, ids unchanged.
+
+    The tags are added tokens but not special ones: they are always encoded as one token, also with
+    `encode_special_tokens`, and decoding keeps them, so they show in the output and Ollama finds them.
+    """
+    data = json.loads(json.dumps(data))
+    for i, tag in enumerate(TOOL_TAGS):
+        old, tid = f"<|reserved_{i}|>", SPECIAL.index(f"<|reserved_{i}|>")
+        entry = next(a for a in data["added_tokens"] if a["id"] == tid)
+        if entry["content"] != old or data["model"]["vocab"].get(old) != tid or tag in data["model"]["vocab"]:
+            raise ValueError(f"id {tid} is not {old}: not a hubor-v1 tokenizer")
+        entry.update(content=tag, special=False)
+        del data["model"]["vocab"][old]
+        data["model"]["vocab"][tag] = tid
+    return data
+
+
+def tool_tags(args: argparse.Namespace) -> None:
+    data = with_tool_tags(json.loads(args.source.read_text(encoding="utf-8")))
+    args.out.mkdir(parents=True, exist_ok=True)
+    path = args.out / "tokenizer.json"
+    if path.exists():
+        sys.exit(f"{path} exists already")
+    Tokenizer.from_str(json.dumps(data))  # loads, or raises
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {path}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(required=True)
@@ -286,6 +319,10 @@ def main() -> None:
     c.add_argument("--stream", default="stream", help="folder name of the streams inside each bpe-* folder")
     c.add_argument("--tag", default="", help="suffix for the results folder, the table and the weights folders")
     c.set_defaults(func=compare)
+    g = sub.add_parser("tool-tags", help="write hubor-v1.1: hubor-v1 with the tool-call tags")
+    g.add_argument("--source", type=Path, default=REPO / "tokenizer/hubor-v1/tokenizer.json")
+    g.add_argument("--out", type=Path, default=REPO / "tokenizer/hubor-v1.1")
+    g.set_defaults(func=tool_tags)
     args = ap.parse_args()
     args.func(args)
 

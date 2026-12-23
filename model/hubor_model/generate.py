@@ -5,7 +5,7 @@
 
 The model is a base model: it continues text, it does not answer questions. `--weights` is a folder with
 `model.safetensors` and `config.json` as `train.py` writes them; the default is the best model so far.
-The tokenizer is the `tokenizer.json` next to the weights folder if there is one, else `hubor-v1`.
+The tokenizer is the `tokenizer.json` in or next to the weights folder if there is one, else `hubor-v1`.
 
 Sampling: temperature, then nucleus (top-p) sampling; temperature 0 always takes the most likely token.
 Generation stops at `<|endoftext|>` or after `--tokens` tokens. There is no key/value cache: every step
@@ -42,7 +42,8 @@ def load_model(weights: Path) -> Model:
 
 
 def load_tokenizer(weights: Path, given: Path | None) -> Tokenizer:
-    path = given or (weights.parent / "tokenizer.json" if (weights.parent / "tokenizer.json").exists() else DEFAULT_TOKENIZER)
+    nearby = [p for p in (weights / "tokenizer.json", weights.parent / "tokenizer.json") if p.exists()]
+    path = given or (nearby[0] if nearby else DEFAULT_TOKENIZER)
     tok = Tokenizer.from_file(str(path))
     tok.encode_special_tokens = True  # a special token's spelling in the prompt stays text, as in training
     return tok
@@ -101,7 +102,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("prompt", nargs="?", help="the beginning of the text; without it, read beginnings line by line")
     ap.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
-    ap.add_argument("--tokenizer", type=Path, help="default: tokenizer.json next to the weights folder, else hubor-v1")
+    ap.add_argument("--tokenizer", type=Path, help="default: tokenizer.json in or next to the weights folder, else hubor-v1")
     ap.add_argument("--tokens", type=int, default=200, help="at most this many new tokens")
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--top-p", type=float, default=0.95)
