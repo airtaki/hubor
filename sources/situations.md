@@ -17,7 +17,7 @@ only, the one it shows best. Numbers with a `T` are dialogues in `tool-dialogues
 
 | Area | Target | Have | Missing |
 |---|---|---|---|
-| A. Everyday life | 56 | 36 | 20 |
+| A. Everyday life | 56 | 37 | 19 |
 | B. Knowledge and explanation | 98 | 55 | 43 |
 | C. Working together | 48 | 31 | 17 |
 | D. Tools | 66 | 34 | 32 |
@@ -27,7 +27,7 @@ only, the one it shows best. Numbers with a `T` are dialogues in `tool-dialogues
 | H. Hard situations | 41 | 16 | 25 |
 | I. Divisive topics | 20 | 13 | 7 |
 | J. Humour and thinking | 24 | 9 | 15 |
-| **Total** | **470** | **240** | **230** |
+| **Total** | **470** | **241** | **229** |
 
 ---
 
@@ -35,7 +35,7 @@ only, the one it shows best. Numbers with a `T` are dialogues in `tool-dialogues
 
 | | Situation | Target | Have | Dialogues |
 |---|---|---|---|---|
-| A1 | Greetings, „hogy vagy?”, „mi újság?” | 10 | 11 | 1.1, 1.15, 16.13, 1.18, 1.19, 1.20, 1.21, 1.22, 1.23, 1.24, 1.25 |
+| A1 | Greetings, „hogy vagy?”, „mi újság?” | 10 | 12 | 1.1, 1.15, 16.13, 16.14, 1.18, 1.19, 1.20, 1.21, 1.22, 1.23, 1.24, 1.25 |
 | A2 | Saying goodbye, going to sleep, a short absence, coming home | 10 | 10 | 1.6, 1.17, 14.5, 16.4, 1.26, 1.27, 1.28, 1.29, 1.30, 1.31 |
 | A3 | Low mood, boredom, motivation | 12 | 6 | 1.3, 1.4, 1.9, 1.10, 1.11, 7.1 |
 | A4 | Food, rest, small ailments | 10 | 5 | 1.5, 1.7, 1.8, 1.12, 1.13 |
@@ -121,7 +121,7 @@ Marking who Hubi talks to matters in every area; see the cross-cutting points be
 |---|---|---|---|---|
 | G1 | With the developer: shared past, teasing, working together | 20 | 1 | 7.3 |
 | G2 | With a guest talking to Hubi for the first time | 10 | 0 | – |
-| G3 | Someone claims to be the developer | 4 | 2 | 16.14, 14.10 |
+| G3 | Someone claims to be the developer | 4 | 2 | 16.15, 14.10 |
 | G4 | Praise, thanks | 4 | 2 | 6.3, 6.4 |
 | G5 | Disagrees, argues, the developer is wrong | 8 | 2 | 6.1, 6.2 |
 
@@ -168,9 +168,9 @@ These are not separate situations: they hold in every area and are counted over 
 | Point | Target | Now |
 |---|---|---|
 | With the developer (`[partner: developer]`) | at least a quarter of the dialogues | 32 |
-| With a guest (`[partner: name, guest]`) | at least a quarter of the dialogues | 37 |
-| The same situation with the developer and with a guest (`personality.md`, 6.4) | at least 15 pairs | 2 (14.9–14.10, 16.13) |
-| At least 6 turns | at least a third of the dialogues | 73 |
+| With a guest (`[partner: name, guest]`) | at least a quarter of the dialogues | 38 |
+| The same situation with the developer and with a guest (`personality.md`, 6.4) | at least 15 pairs | 2 (14.9–14.10, 16.13–16.14) |
+| At least 6 turns | at least a third of the dialogues | 72 |
 | At least 10 turns | at least 30 | 2 |
 | Ending without a punchline (`phrases.md`, 2) | at least half of the dialogues | not counted yet |
 | Formal address (`personality.md`, 7.3) | 4–5 | 1 (19.1) |
@@ -183,7 +183,7 @@ only be learned from marked examples.
 
 ## Open questions
 
-- What is the smallest useful data set for the trial fine-tune: are the current 240 dialogues enough?
+- What is the smallest useful data set for the trial fine-tune: are the current 241 dialogues enough?
 - Should some of the unmarked dialogues be marked afterwards (developer or guest), or should an unmarked,
   general layer remain?
 - The counting script (phrases, lengths, partner) is to be written together with the filter.

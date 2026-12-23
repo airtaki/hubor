@@ -45,7 +45,7 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   model choice is measured in `experiments/augmentation-model/`.
 - **Done when:** the dialogues reach the targets in the checklist of situations
   (`sources/situations.md`), and the filter passes every variant that goes into the training set.
-- **Status:** character drafts and 240 dialogues exist (199 in `dialogues.md`, 41 in `tool-dialogues.md`);
+- **Status:** character drafts and 241 dialogues exist (200 in `dialogues.md`, 41 in `tool-dialogues.md`);
   the generator is chosen; the filter is not written yet, and the first new
   batch from `dialogues-inbox.md` has arrived and is merged.
 
