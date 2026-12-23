@@ -11,6 +11,10 @@ run's `run.json`) or a snapshot (`model.safetensors` with `config.json`).
   on Hubi's turns only: the content of every assistant message and the `<|im_end|>` after it.
 - **Whole model:** every weight is trained, as float32 master weights with bfloat16 passes, as in
   pretraining. AdamW with gradient clipping; the optimizer starts fresh.
+- **New tokens:** pretraining never saw `<|im_start|>`, `<|im_end|>` and the tool tags (ids 2 to 7),
+  so their input rows are near zero (weight decay) and their output rows all alike. Before training,
+  each gets the mean of the rows of the tokens that spell it as plain text (hubor-v1), in both the
+  embedding and the output layer (`--new-tokens spelling`, the default; `keep` leaves them).
 - **Learning rate:** linear warmup, then a cosine decay to zero at the end of the last epoch.
 - **Batches:** `--batch` dialogues per step, in a new random order every epoch, each batch padded to
   its longest dialogue (rounded up to a multiple of 64 tokens). A dialogue longer than the context
@@ -40,8 +44,9 @@ import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 from mlx.utils import tree_map
+from tokenizers import Tokenizer
 
-from .chat import PAD, TOKENIZER, load_tokenizer, render
+from .chat import NEW_TOKENS, PAD, PLAIN_TOKENIZER, TOKENIZER, load_tokenizer, render
 from .model import Model, ModelArgs, count_params
 
 REPO = Path(__file__).resolve().parents[2]
@@ -70,6 +75,35 @@ def load_base(path: Path) -> tuple[Model, dict]:
     model.load_weights(str(weights))
     model.set_dtype(mx.float32)
     return model, {"path": str(path), **about}
+
+
+def max_cosine(rows: mx.array) -> float:
+    """The highest cosine similarity between two different rows."""
+    n = rows / mx.maximum(mx.linalg.norm(rows, axis=1, keepdims=True), 1e-12)
+    cos = n @ n.T - 2 * mx.eye(rows.shape[0])
+    return round(mx.max(cos).item(), 4)
+
+
+def init_new_tokens(model: Model, tok: Tokenizer, plain: Tokenizer) -> dict:
+    """Gives each of `NEW_TOKENS` the mean of the rows of its spelling's tokens, in the embedding and the
+    output layer, and says what was done."""
+    idx = mx.array(NEW_TOKENS)
+    emb, out = mx.array(model.model.embed_tokens.weight), mx.array(model.lm_head.weight)
+    before = {"embedding_norms": [round(x, 4) for x in mx.linalg.norm(emb[idx], axis=1).tolist()],
+              "output_max_cosine": max_cosine(out[idx])}
+    spelling = {}
+    for i in NEW_TOKENS:
+        name = tok.id_to_token(i)
+        pieces = plain.encode(name).ids
+        if not pieces or min(pieces) < 64:
+            raise ValueError(f"{name} does not spell as ordinary tokens: {pieces}")
+        spelling[name] = pieces
+        emb[i] = emb[mx.array(pieces)].mean(axis=0)
+        out[i] = out[mx.array(pieces)].mean(axis=0)
+    model.model.embed_tokens.weight, model.lm_head.weight = emb, out
+    after = {"embedding_norms": [round(x, 4) for x in mx.linalg.norm(emb[idx], axis=1).tolist()],
+             "output_max_cosine": max_cosine(out[idx])}
+    return {"spelling": spelling, "before": before, "after": after}
 
 
 # ---------------------------------------------------------------- data
@@ -191,6 +225,11 @@ def run(args: argparse.Namespace) -> dict:
     a = master.args
     if tok.get_vocab_size() != a.vocab_size:
         sys.exit(f"tokenizer has {tok.get_vocab_size():,} tokens, the model {a.vocab_size:,}")
+    new_tokens = None
+    if args.new_tokens == "spelling":
+        plain = Tokenizer.from_file(str(PLAIN_TOKENIZER))
+        plain.encode_special_tokens = True
+        new_tokens = init_new_tokens(master, tok, plain)
     context = a.max_position_embeddings
     train = encode(tok, read_jsonl(args.data / "train.jsonl"), context)
     valid = encode(tok, read_jsonl(args.data / "valid.jsonl"), context)
@@ -211,6 +250,7 @@ def run(args: argparse.Namespace) -> dict:
                        "train_learned_tokens": sum(sum(m) for _, _, m in train),
                        "longest": max(len(ids) for _, ids, _ in train + valid)},
               "tokenizer": {"path": str(args.tokenizer), "sha256": sha256(args.tokenizer)},
+              "new_tokens": new_tokens,
               "steps_per_epoch": steps_per_epoch, "total_steps": total, "warmup_steps": warmup,
               "git": git_commit(),
               "versions": {"python": sys.version.split()[0], "mlx": mx.__version__, "platform": platform.platform()}}
@@ -268,6 +308,8 @@ def main() -> None:
     ap.add_argument("--warmup", type=float, default=0.1, help="share of the steps spent warming up")
     ap.add_argument("--batch", type=int, default=8, help="dialogues per step")
     ap.add_argument("--weight-decay", type=float, default=0.0)
+    ap.add_argument("--new-tokens", choices=("spelling", "keep"), default="spelling",
+                    help="start the rows of ids 2 to 7 from their spelling, or keep them as they are")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--label", default="")
     run(ap.parse_args())

@@ -1,0 +1,48 @@
+{
+  "epochs": [
+    {
+      "event": "eval",
+      "epoch": 0,
+      "step": 0,
+      "valid_loss": 3.3332,
+      "valid_tokens": 1037,
+      "train_loss": null
+    },
+    {
+      "event": "eval",
+      "epoch": 1,
+      "step": 29,
+      "valid_loss": 2.5838,
+      "valid_tokens": 1037,
+      "train_loss": 2.9818
+    },
+    {
+      "event": "eval",
+      "epoch": 2,
+      "step": 58,
+      "valid_loss": 2.4832,
+      "valid_tokens": 1037,
+      "train_loss": 2.0267
+    },
+    {
+      "event": "eval",
+      "epoch": 3,
+      "step": 87,
+      "valid_loss": 2.4983,
+      "valid_tokens": 1037,
+      "train_loss": 1.4905
+    },
+    {
+      "event": "eval",
+      "epoch": 4,
+      "step": 116,
+      "valid_loss": 2.5156,
+      "valid_tokens": 1037,
+      "train_loss": 1.2604
+    }
+  ],
+  "best_epoch": 2,
+  "best_valid_loss": 2.4832,
+  "seconds": 53,
+  "finishedAt": "2026-12-23T22:12:26"
+}

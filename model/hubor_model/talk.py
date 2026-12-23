@@ -32,7 +32,7 @@ from pathlib import Path
 import mlx.core as mx
 from tokenizers import Tokenizer
 
-from .chat import EOT, IM_END, load_tokenizer, prompt
+from .chat import EOT, IM_END, UNUSED, load_tokenizer, prompt
 from .generate import load_model, sample_next, text_pieces
 
 REPO = Path(__file__).resolve().parents[2]
@@ -112,7 +112,7 @@ def reply(model: Callable[[mx.array], mx.array], tok: Tokenizer, messages: list[
 
     def tokens():
         for _ in range(max_tokens):
-            nxt = sample_next(model(mx.array([(ids + new)[-context:]]))[0, -1], temperature, top_p)
+            nxt = sample_next(model(mx.array([(ids + new)[-context:]]))[0, -1], temperature, top_p, UNUSED)
             if nxt in (IM_END, EOT):
                 return
             new.append(nxt)

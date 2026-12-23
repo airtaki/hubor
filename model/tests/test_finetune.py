@@ -4,8 +4,10 @@ import json
 import mlx.core as mx
 import pytest
 
-from hubor_model.chat import PAD, TOKENIZER, load_tokenizer, render
-from hubor_model.finetune import Trainer, encode, evaluate, load_base, lr_at, make_batch, run
+from tokenizers import Tokenizer
+
+from hubor_model.chat import NEW_TOKENS, PAD, PLAIN_TOKENIZER, TOKENIZER, load_tokenizer, render
+from hubor_model.finetune import Trainer, encode, evaluate, init_new_tokens, load_base, lr_at, make_batch, max_cosine, run
 from hubor_model.generate import load_model
 from hubor_model.generate import load_tokenizer as generate_tokenizer
 from hubor_model.model import Model, ModelArgs
@@ -74,12 +76,15 @@ def test_a_run_saves_every_epoch_as_a_snapshot_generate_loads(tmp_path):
     (base / "config.json").write_text(json.dumps(m.args.hf_config()), encoding="utf-8")
     write_data(tmp_path / "sft")
     args = argparse.Namespace(data=tmp_path / "sft", base=base, out=tmp_path / "ft", tokenizer=TOKENIZER, epochs=2,
-                              lr=1e-3, warmup=0.25, batch=4, weight_decay=0.0, seed=0, label="test")
+                              lr=1e-3, warmup=0.25, batch=4, weight_decay=0.0, seed=0, label="test",
+                              new_tokens="spelling")
     summary = run(args)
     assert [e["epoch"] for e in summary["epochs"]] == [0, 1, 2]
     assert summary["best_epoch"] in (1, 2)
     record = json.loads((tmp_path / "ft/run.json").read_text())
     assert record["total_steps"] == 4 and record["data"]["valid_dialogues"] == 2
+    assert set(record["new_tokens"]["spelling"]) == {"<|im_start|>", "<|im_end|>", "<tool_call>", "</tool_call>",
+                                                     "<tool_response>", "</tool_response>"}
     for epoch in (1, 2):
         snap = tmp_path / f"ft/epoch-{epoch}"
         loaded = load_model(snap)
@@ -100,3 +105,26 @@ def test_base_can_be_a_pretraining_checkpoint(tmp_path):
     assert about["kind"] == "checkpoint" and about["step"] == 10 and "batches" not in about
     assert loaded.model.embed_tokens.weight.dtype == mx.float32
     assert mx.array_equal(loaded.lm_head.weight, m.lm_head.weight).item()
+
+
+def test_new_tokens_start_from_the_mean_of_their_spelling():
+    m = tiny_model()
+    idx = mx.array(NEW_TOKENS)
+    # as after pretraining: input rows decayed to zero, output rows all the same
+    emb, out = mx.array(m.model.embed_tokens.weight), mx.array(m.lm_head.weight)
+    emb[idx] = 0
+    out[idx] = out[100]
+    m.model.embed_tokens.weight, m.lm_head.weight = emb, out
+    others_before = (mx.array(m.model.embed_tokens.weight[64:]), mx.array(m.lm_head.weight[64:]))
+    plain = Tokenizer.from_file(str(PLAIN_TOKENIZER))
+    plain.encode_special_tokens = True
+    report = init_new_tokens(m, load_tokenizer(), plain)
+    assert report["before"]["output_max_cosine"] > 0.999 and report["before"]["embedding_norms"] == [0.0] * 6
+    pieces = report["spelling"]["</tool_call>"]
+    assert pieces[:2] == plain.encode("</").ids and len(pieces) > 2
+    assert mx.allclose(m.lm_head.weight[5], others_before[1][mx.array(pieces) - 64].mean(axis=0)).item()
+    assert min(report["after"]["embedding_norms"]) > 0
+    assert report["after"]["output_max_cosine"] < 0.999
+    assert max_cosine(m.lm_head.weight[mx.array([4, 5])]) < 0.999  # opening and closing tag differ
+    assert mx.array_equal(m.model.embed_tokens.weight[64:], others_before[0]).item()
+    assert mx.array_equal(m.lm_head.weight[64:], others_before[1]).item()

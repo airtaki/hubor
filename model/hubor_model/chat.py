@@ -12,6 +12,9 @@ A dialogue is a list of messages (`role`, `content`) as `dialogues/convert.ts` w
   `<|im_end|>` after it, which teaches it where to stop. The system message, user turns, tool results
   and the role headers are context only.
 - `prompt` gives the same text up to an open assistant turn, for generation.
+- `NEW_TOKENS` are the ids pretraining never saw but fine-tuning uses (`<|im_start|>`, `<|im_end|>` and
+  the tool tags); `UNUSED` are the ids nothing uses (padding and the reserved ids), which generation
+  never writes.
 """
 
 from __future__ import annotations
@@ -22,7 +25,10 @@ from tokenizers import Tokenizer
 
 REPO = Path(__file__).resolve().parents[2]
 TOKENIZER = REPO / "tokenizer/hubor-v1.1/tokenizer.json"
+PLAIN_TOKENIZER = REPO / "tokenizer/hubor-v1/tokenizer.json"  # spells the new tokens as ordinary text
 EOT, PAD, IM_START, IM_END = 0, 1, 2, 3
+NEW_TOKENS = tuple(range(2, 8))
+UNUSED = (PAD, *range(8, 64))
 ROLES = ("system", "user", "assistant")
 
 

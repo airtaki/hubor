@@ -23,6 +23,7 @@ from pathlib import Path
 import mlx.core as mx
 from tokenizers import Tokenizer
 
+from .chat import UNUSED
 from .data import EOT
 from .model import Model, ModelArgs
 
@@ -49,9 +50,11 @@ def load_tokenizer(weights: Path, given: Path | None) -> Tokenizer:
     return tok
 
 
-def sample_next(logits: mx.array, temperature: float, top_p: float) -> int:
-    """One token id from the logits of the last position."""
+def sample_next(logits: mx.array, temperature: float, top_p: float, banned: tuple[int, ...] = ()) -> int:
+    """One token id from the logits of the last position, never one of `banned`."""
     logits = logits.astype(mx.float32)
+    if banned:
+        logits[mx.array(banned)] = -mx.inf
     if temperature <= 0:
         return int(mx.argmax(logits).item())
     probs = mx.softmax(logits / temperature)
@@ -66,12 +69,12 @@ def sample_next(logits: mx.array, temperature: float, top_p: float) -> int:
 
 
 def generate(model: Callable[[mx.array], mx.array], prompt_ids: list[int], max_tokens: int,
-             temperature: float, top_p: float, context: int) -> Iterator[int]:
-    """New token ids one by one, until the end-of-text token or `max_tokens`."""
+             temperature: float, top_p: float, context: int, banned: tuple[int, ...] = UNUSED) -> Iterator[int]:
+    """New token ids one by one, until the end-of-text token or `max_tokens`; never one of `banned`."""
     ids = [EOT] + prompt_ids
     for _ in range(max_tokens):
         logits = model(mx.array([ids[-context:]]))[0, -1]
-        nxt = sample_next(logits, temperature, top_p)
+        nxt = sample_next(logits, temperature, top_p, banned)
         if nxt == EOT:
             return
         ids.append(nxt)

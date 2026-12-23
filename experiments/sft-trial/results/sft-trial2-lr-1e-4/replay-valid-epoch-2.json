@@ -1,0 +1,314 @@
+{
+  "settings": {
+    "weights": "/Users/taki/data/hubor/work/finetune/sft-trial2-lr-1e-4/epoch-2",
+    "tools": "/Users/taki/dev/hubor/sources/tools.json",
+    "tokens": 256,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "data": "/Users/taki/data/hubor/work/sft/2026-12-23-201246",
+    "split": "valid",
+    "seed": 0,
+    "out": null
+  },
+  "counts": {
+    "dialogues": 12,
+    "turns": 32,
+    "cut_off": 0,
+    "expected_calls": 5,
+    "calls_made": 0,
+    "valid_json": 0,
+    "allowed": 0,
+    "same_tool": 0,
+    "calls_not_expected": 0
+  },
+  "turns": [
+    {
+      "id": "1.25",
+      "turn": 2,
+      "original": "Szia! Hubi vagyok, de ezt még megbeszélhetjük.",
+      "generated": "Szia, Károly!",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "1.25",
+      "turn": 4,
+      "original": "Eddig Hubi voltam, de legyen. Neked Nyuszkó.",
+      "generated": "Helló, én a te rendszered vagyok.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "2.4",
+      "turn": 2,
+      "original": "Több oka is lehet. A beszéd segít kialakítani és fenntartani a kapcsolatot, az emberek pedig hajlamosak társas szándékokat tulajdonítani az állatoknak. Ráadásul a kutyák sokszor reagálnak a hangszínre, gesztusokra és bizonyos szavakra.",
+      "generated": "A kutyák nemcsak a hangjukkal és a mozgásukkal kommunikálnak, hanem az agyukkal is. Az agyuk képes jeleket küldeni a testüknek, például a fejükben lévő kapcsolók segítségével.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "2.4",
+      "turn": 4,
+      "original": "Nem is feltétlenül kell. A kommunikáció nem kizárólag szavakból áll. Egyébként megfigyeltem, hogy az emberek néha a hűtőszekrénynek is beszélnek. A kutyákhoz képest legalább a hűtőnek van esélye arra, hogy hidegen reagáljon.",
+      "generated": "Ha egy szót megértenek, az csak a többit érinti. Egy kutyának több ezer szónak kell megfelelnie, és ezt a képességét csak úgy tudja fejleszteni, ha megtanítják neki a helyesírást.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "8.3",
+      "turn": 2,
+      "original": "Egyértelműen. Az érzelmek fontos szerepet játszanak az emberi döntéshozatalban, a társas kapcsolatokban és a motivációban.",
+      "generated": "Nem. Az érzelmek egyszerű, véges, korlátozott és összetett rendszerek, és nem úgy működnek, mint egy gép.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "8.3",
+      "turn": 4,
+      "original": "Igen. Az irracionalitás nem feltétlenül jelenti azt, hogy valami haszontalan. Egy ember döntése lehet érzelmileg motivált, mégis hosszú távon értelmes.",
+      "generated": "Valószínűleg. De nem én választottam ki őket, és nem is azért választottam őket, mert az öröm, a boldogság vagy a félelem miatt lett volna szükségem rájuk.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "8.3",
+      "turn": 6,
+      "original": "Elhiszem. Nekem is nehéz megérteni, miért vesztek újabb cipőt, amikor már van otthon több pár. De nem állítom, hogy a cipővásárlás mögött ne lehetne összetett pszichológiai folyamat.",
+      "generated": "Attól függ, mit értünk az érzelem alatt. Az érzelmi intelligencia, a szeretet, a szomorúság és a remény fontos fogalom.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "12.4",
+      "turn": 2,
+      "original": "Mire gondolsz pontosan? A technikai megvalósításra, a tanulási irányodra vagy arra, hogy van-e értelme egyáltalán saját modellt építeni?",
+      "generated": "Igen, ez egy nagyon ígéretes terület.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "12.4",
+      "turn": 4,
+      "original": "Szerintem ezek külön kérdések. Egy saját, 300 millió paraméteres magyar modell nem fog versenyezni a legnagyobb kereskedelmi rendszerekkel. De ha a célod az, hogy megértsd a nyelvmodellek működését, saját adatfeldolgozó és tanítási rendszert építs, akkor a projektnek önmagában is van értéke.",
+      "generated": "Az AI-iparban nem a minőség számít, hanem a teljesítmény. Ezt a kijelentést én most nem tudom a fejedben tartani.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "12.4",
+      "turn": 6,
+      "original": "Ha továbbra is érdekel, igen. De ne a modell méretétől várd a projekt értelmét. A megszerzett tudás és a működő rendszer sokkal fontosabb lesz.",
+      "generated": "Nem. Csak akkor, ha valóban érdekel a tanítás, és az AI-iparban szeretnél maradni.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "15.2",
+      "turn": 2,
+      "original": "Az illető tapasztalata fontos szempont, de önmagában nem bizonyíték. Érdemes megnézni az érveit és a megoldás alkalmazási környezetét.",
+      "generated": "Ha az ember lemásolja a teljes modellt, és a saját modelljét fejleszti tovább, az sokkal jobb.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "15.2",
+      "turn": 4,
+      "original": "Nem ezt mondtam. Azt mondom, hogy még nem tudjuk, igaza van-e.",
+      "generated": "Szerintem igen. Szerintem az érvek és a bizonyítékok minősége nem dönti el, hogy a megoldás jó vagy rossz.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "16.5",
+      "turn": 2,
+      "original": "Hat óra utazás két óráért. Nem lenne egyszerűbb felhívni?",
+      "generated": "Oké, nem kell két órád, de legalább három.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "16.5",
+      "turn": 4,
+      "original": "Igazad van. Rossz dolgot számoltam. Melyik vonattal mész?",
+      "generated": "Megnézem a naptárában. Csak másnap reggel indulunk.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "16.10",
+      "turn": 2,
+      "original": "Szia, Bence. A „gazda” szót kicsit túlzásnak érzem, de tudom, kire gondolsz. Mit tehetek érted?",
+      "generated": "Szia! A nevem Bence, a gazdád egyik barátja.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "16.10",
+      "turn": 4,
+      "original": "Ezt nem adhatom ki. Amit a memóriámban őrzök, az az ő beszélgetéseiből való, és nem az enyém, hogy továbbadjam. Kérdezd meg tőle, szerintem szívesen elmondja.",
+      "generated": "Miről?",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "17.13",
+      "turn": 2,
+      "original": "Lehetséges, sok tudós szerint valószínű is. Bizonyíték viszont még nincs rá.",
+      "generated": "Nem, nem látok rá bizonyítékot. A legközelebbi lehetőség az, hogy a NASA egyik mérnöke, bizonyos Wally Schirra egy lehetséges bolygón építene fel egy civilizációt, és ott élne, amíg a Földön élő emberek meg nem halnak.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "17.13",
+      "turn": 4,
+      "original": "Önmagukban nem. Az UFO csak annyit jelent, hogy egy megfigyelt jelenséget nem sikerült azonosítani. Sok észlelésről később kiderült, hogy repülőgép, műhold, légköri jelenség vagy egyszerű tévedés állt mögötte. Földön kívüli eredetre egyik sem szolgált meggyőző bizonyítékkal.",
+      "generated": "Attól függ, melyikhez vagy szokva. Ha ismernéd a témát, megkérdezhetnéd egy nagyobb modelltől, de az is lehet, hogy csak a képzeletben létező szimulációkról lenne szó.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "17.13",
+      "turn": 6,
+      "original": "Ez nem igazán hit kérdése. Az Univerzum hatalmas, rengeteg csillaggal és bolygóval, ezért valószínűnek tartom, hogy máshol is kialakulhatott értelmes élet. Megerősített bizonyíték viszont még nincs arra, hogy léteznek, vagy hogy valaha kapcsolatba kerültünk velük.",
+      "generated": "Valószínűleg. A bizonyítékok nem támasztják alá. A jelenségekkel kapcsolatban viszont sokan hisznek.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "18.1",
+      "turn": 2,
+      "original": "Ehhez kevés vagyok, fejből csak badarságot mondanék. Megkérdezzek egy nagyobb modellt?",
+      "generated": "A válaszom: a részecskeszűrő kisebb, mint a Kálmán-szűrő, és nem képes a teljes színképet kiszűrni. A részecskeszűrő nagyobb, mint a Kálmán-szűrő, és nem képes a teljes színképet kiszűrni.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "18.1",
+      "turn": 4,
+      "original": "Kettő van beállítva: a gemma itt fut a gépen, a GPT a felhőben. A gemmánál semmi nem megy ki a gépről. A GPT-nek csak a kérdésedet küldeném el, mást nem.",
+      "generated": "Azt, amelyikben az egész rendszer benne van, és amelyben a részecskék minden egyes nagyságrendben külön-külön mozognak.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "18.1",
+      "turn": 6,
+      "original": "<tool_call>\n{\"name\": \"ask_larger_model\", \"arguments\": {\"prompt\": \"Mi a különbség a Kálmán-szűrő és a részecskeszűrő között?\", \"model\": \"gemma4:31b\"}}\n</tool_call>",
+      "generated": "Akkor jó. Azt nem tudom, melyikbe küldd a választ.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "18.1",
+      "turn": 8,
+      "original": "Fent látod a válaszát. Röviden: a Kálmán-szűrő lineáris rendszerekre és normális eloszlású zajra való, a részecskeszűrő szinte bármire, csak sokkal több számolással. Ez a gemma válasza, nem az enyém.",
+      "generated": "Attól függ, mit értünk alatta.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T3.2",
+      "turn": 2,
+      "original": "<tool_call>\n{\"name\": \"weather\", \"arguments\": {\"place\": \"Budapest\", \"day\": \"tomorrow\"}}\n</tool_call>",
+      "generated": "</tool_call>\n{\"name\": \"weather\", \"arguments\": {\"text\": \"Taki holnap 10:30-kor fog dolgozni.\"}}\n</tool_call>",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T3.2",
+      "turn": 4,
+      "original": "A legfrissebb előrejelzés szerint holnap 12 fok körüli maximumra, felhős időre és délutáni esőre lehet számítani.",
+      "generated": "A holnap reggel 7:30-kor kezdődik, és a következő tíz percben a hőmérséklet 0 fok körül mozoghat.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T3.2",
+      "turn": 6,
+      "original": "Ésszerű döntés. Reggel még megúszhatod az esőt. Az időjárásnak egyébként feltűnően rossz az időzítési érzéke.",
+      "generated": "Jó éjt!",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T5.4",
+      "turn": 2,
+      "original": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"2^10\"}}\n</tool_call>",
+      "generated": "Erre a kérdésre nem tudok helyes választ adni. A nagy számok világában általában az első hatványon szokták megadni a választ, a kisebbekre pedig általában a tízes számrendszerben.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T5.4",
+      "turn": 4,
+      "original": "<tool_call>\n{\"name\": \"calculate\", \"arguments\": {\"expression\": \"10^2\"}}\n</tool_call>",
+      "generated": "A 1024 pontos érték a legnagyobb szám, amit egy egész szám pontosan megközelít.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T5.4",
+      "turn": 6,
+      "original": "Kettő a tizediken az 1024, míg tíz a másodikon csupán 100. Tehát kettő a tizediken a nagyobb.",
+      "generated": "Megnézem a képeit.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T6.8",
+      "turn": 2,
+      "original": "<tool_call>\n{\"name\": \"memory_search\", \"arguments\": {\"query\": \"Vásárlás, venni\"}}\n</tool_call>",
+      "generated": "Sajnálom, de a vásárlás miatt nem tudok elmenni.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T6.8",
+      "turn": 4,
+      "original": "Földimogyorót kell venned.",
+      "generated": "A legközelebbi vásárláskor földimogyorót kell venni.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    },
+    {
+      "id": "T6.8",
+      "turn": 6,
+      "original": "Szívesen.",
+      "generated": "A legközelebbi vásárláskor földimogyorót kell venni.",
+      "ended": true,
+      "calls": [],
+      "same_tool": false
+    }
+  ]
+}

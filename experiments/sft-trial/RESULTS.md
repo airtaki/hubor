@@ -137,3 +137,85 @@ ids (1 and 8 to 63). Measured on the weights:
 The tool calls could not have worked like this, however good the dialogues: that failure is in the
 setup, not in the data. The weak voice and the role mix-ups are a separate matter, but the same cause
 also blurs where an answer ends, so they are worth measuring again once it is fixed.
+
+## Second trial: the new tokens started from their spelling. Design and expectations, written before the runs
+
+- **Change:** before training, ids 2 to 7 (`<|im_start|>`, `<|im_end|>`, the four tool tags) get the
+  mean of the rows of the tokens that spell them as plain text in hubor-v1 (`<`, `/`, `t`, `ool`, `_`,
+  `c`, `all`, `>` for `</tool_call>`), in the embedding and in the output layer
+  (`finetune.py --new-tokens spelling`). Generation (`generate`, `talk`) never writes padding or the
+  reserved ids 8 to 63. Everything else as in the first trial: the same data, base checkpoint, seed and
+  settings; peak learning rates 5e-5 and 1e-4, 4 epochs.
+- **What the start does,** measured on the base checkpoint: the six input rows go from norm 0 to 0.66 to
+  0.77 (ordinary tokens about 1.8); the highest cosine between their output rows from 0.999 to 0.98.
+  Opening and closing tags stay alike (0.974 for `<tool_call>`/`</tool_call>`, 0.980 for the response
+  tags), as their spellings differ by the `/` only; `<|im_start|>`/`<|im_end|>` 0.89; an ordinary pair of
+  tokens about 0.16.
+- **Measured:** the held-out loss per epoch; teacher-forced on the training and held-out dialogues, the
+  probability of the right token and how often it is the most likely, where `<|im_end|>`, `<tool_call>`
+  and `</tool_call>` are due; then the replay of the best epoch of each run (machine counts only, the
+  replay read blind only once the calls work).
+- **Expectations:**
+  - the held-out loss is lower than in the first trial at every epoch, by about 0.05 to 0.2 at the best
+    epoch: the tags and `<|im_end|>` are a few percent of the learned tokens, but they were costing
+    about 1 to 3 nats each;
+  - the best epochs are the same as before (5e-5 at 3, 1e-4 at 2), as the change is in the start, not
+    in how fast the rest overfits;
+  - at the best epoch, where `<|im_end|>` is due its probability is above 0.8 and it is the most likely
+    token every time; where a tag is due, the right one is the most likely in at least 80% of the cases
+    on the training dialogues (it was 0% to 25%);
+  - the opening and closing tags may still be confused sometimes, as their output rows start nearly
+    alike: if fewer than half the tags come out right, that is the next thing to fix;
+  - replay: no tags left at the end of an answer; of the 5 expected calls at least 3 made with the
+    right tool in valid JSON; at most 2 calls where none is expected.
+
+## Second trial: results, 2026-12-23
+
+Outputs in `results/sft-trial2-lr-*/` (with the replays of the best epochs). The two measuring scripts
+are in `tools/`: `tag_probs.py` (teacher-forced probabilities of the chat and tool tokens) and
+`blind_replay.py` (the blind A/B file of the first trial).
+
+**Held-out loss** (nats per learned token; the first trial in brackets):
+
+| Peak | Before | Epoch 1 | Epoch 2 | Epoch 3 | Epoch 4 | **Best** |
+|---|---|---|---|---|---|---|
+| 5e-5 | 3.333 (3.752) | 2.584 (2.689) | **2.483** (2.532) | 2.498 (2.530) | 2.516 (2.551) | **2.483** (2.530) |
+| 1e-4 | 3.333 (3.752) | **2.488** (2.584) | 2.492 (2.525) | 2.597 (2.587) | 2.696 (2.692) | **2.488** (2.525) |
+
+**Teacher-forced**, probability of the right token (how often it is the most likely), on the training
+dialogues; the held-out ones in the same direction:
+
+| Snapshot | `<\|im_end\|>` (534) | `<tool_call>` (59) | `</tool_call>` (59) |
+|---|---|---|---|
+| first trial, 5e-5 epoch 3 | 0.35 (96%) | 0.06 (0%) | 0.17 (0%) |
+| 5e-5 epoch 2 | 0.60 (98%) | 0.08 (36%) | 0.40 (100%) |
+| 5e-5 epoch 4 | 0.71 (99%) | 0.19 (66%) | 0.56 (100%) |
+| 1e-4 epoch 1 | 0.56 (97%) | 0.02 (0%) | 0.29 (100%) |
+| 1e-4 epoch 2 | 0.79 (97%) | 0.22 (71%) | 0.75 (100%) |
+
+**Replay** (12 held-out dialogues, 32 turns, 5 expected calls):
+
+| Snapshot | Cut off | Calls made | Valid | Right tool | Where none was expected | Tags without a call |
+|---|---|---|---|---|---|---|
+| 5e-5 epoch 2 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 1e-4 epoch 1 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 1e-4 epoch 2 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+- **Against the expectations:**
+  - the held-out loss is lower at every best epoch, by 0.04 to 0.05: just under the expected 0.05 to 0.2;
+  - the best epochs came one earlier than expected (5e-5 at 2, 1e-4 at 1);
+  - `<|im_end|>`: fixed. Almost all the probability that went to other special tokens now goes to the
+    right one (0.60 of 0.61 at 5e-5 epoch 2); the rest is the ordinary doubt whether the answer ends
+    there. Its probability stays below the expected 0.8 except at 1e-4 epoch 2;
+  - `</tool_call>`: always the most likely where it is due, as expected;
+  - `<tool_call>`: not as expected. It is the most likely in only 0% to 71% of the cases, and on the
+    held-out dialogues its probability is 0.01 to 0.05. Where the model does want a tag there, it often
+    writes the closing one (1e-4 epoch 2, T3.2: `</tool_call>` then a `weather` call with made-up
+    arguments);
+  - replay: no expected call was made with the right tool; the only valid call repeats an earlier one
+    where none was due (T5.4); tags left at the end of an answer went from 4 to 1;
+  - so by the rule above the replays are not read blind yet.
+- **What is left is mainly the decision to call.** With the tokens fixed, the model knows where a call
+  closes and where an answer ends, but it rarely decides to open one, and when it does the opening and
+  closing tag still get mixed up (their output rows start at cosine 0.974). 44 dialogues with 59 calls
+  are few for learning when to call a tool. The other answers of these replays were not read.

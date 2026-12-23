@@ -269,6 +269,9 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   2. Rebuild the corpus (clean through build) as a new version, so `corpus-v1` stays as the record of
      what the 336M model read, and tokenize new streams.
   3. Compare the samples and validation of the new run with the 336M run on the same prompts.
+  4. Keep the ids that pretraining never sees from decaying to zero and collapsing into one output row
+     (`experiments/sft-trial/RESULTS.md`, *The cause of the swapped tags*): leave them out of weight
+     decay, or give the chat and tool tokens their spelling's rows before pretraining starts.
 - **Done when:** the full run is finished and recorded, with its loss curve and evaluation, and the
   first part of phase 10 is measured on the base model.
 
