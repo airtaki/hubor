@@ -219,3 +219,63 @@ dialogues; the held-out ones in the same direction:
   closes and where an answer ends, but it rarely decides to open one, and when it does the opening and
   closing tag still get mixed up (their output rows start at cosine 0.974). 44 dialogues with 59 calls
   are few for learning when to call a tool. The other answers of these replays were not read.
+
+## Third trial: a random part sets the tags apart. Design and expectations, written before the runs
+
+- **Change:** as the second trial, and each of the six new rows gets a random part as long as an
+  ordinary row of its layer (`--new-tokens spelling-noise`, the random state from the run's seed).
+  On the base checkpoint the highest cosine between their output rows falls from 0.98 to 0.21 (opening
+  and closing tool tag 0.19), the input rows 0.08 to 0.18, like an ordinary pair of tokens (about 0.16);
+  their length is that of an ordinary row (about 1.95 at the input). Peak learning rates 5e-5 and 1e-4,
+  4 epochs, measured as in the second trial.
+- **Expectations:**
+  - where `<tool_call>` is due, the opening tag gets more probability than the closing one: the right one
+    is the most likely at least as often as in the second trial (36% and 71% at the epochs above), and
+    the closing tag is never written in its place in the replay;
+  - `</tool_call>` and `<|im_end|>` as in the second trial, as they were already right;
+  - the held-out loss within 0.03 of the second trial: the change touches six rows;
+  - the decision to call stays rare: on the held-out dialogues `<tool_call>` still below 0.1, and at most
+    2 of the 5 expected calls in the replay. That part needs more dialogues with tools, not a better start.
+
+## Third trial: results, 2026-12-23
+
+Outputs in `results/sft-trial3-lr-*/`.
+
+**Held-out loss** (the second trial in brackets): 5e-5 best at epoch 2, **2.457** (2.483); 1e-4 best at
+epoch 1, **2.457** (2.488). Per epoch: 5e-5 3.293, 2.518, 2.457, 2.470, 2.494; 1e-4 3.293, 2.457, 2.469,
+2.562, 2.679.
+
+**Teacher-forced**, probability of the right tag (how often it is the most likely):
+
+| Snapshot | `<tool_call>` train (59) | held-out (5) | `</tool_call>` train | held-out |
+|---|---|---|---|---|
+| second trial, 5e-5 epoch 2 | 0.08 (36%) | 0.02 (0%) | 0.40 (100%) | 0.41 (100%) |
+| 5e-5 epoch 2 | 0.41 (90%) | 0.07 (0%) | 0.996 (100%) | 0.997 (100%) |
+| 5e-5 epoch 4 | 0.58 (95%) | 0.06 (0%) | 0.995 (100%) | 0.997 (100%) |
+| 1e-4 epoch 1 | 0.08 (24%) | 0.02 (0%) | 0.981 (100%) | 0.985 (100%) |
+| 1e-4 epoch 2 | 0.59 (100%) | 0.19 (20%) | 0.999 (100%) | 0.999 (100%) |
+
+Where a tag is due, almost all the probability given to special tokens now goes to the right one (for
+`<tool_call>` at 5e-5 epoch 2: 0.41 of 0.44).
+
+**Replay:**
+
+| Snapshot | Cut off | Calls made | Valid JSON | Allowed | Expected turns with a call | Right tool | Where none was expected | Tags without a call |
+|---|---|---|---|---|---|---|---|---|
+| 5e-5 epoch 2 | 0 | 2 | 2 | 1 | 0 of 5 | 0 | 2 | 0 |
+| 1e-4 epoch 1 | 1 | 0 | 0 | 0 | 0 of 5 | 0 | 0 | 0 |
+| 1e-4 epoch 2 | 0 | 4 | 4 | 0 | 2 of 5 | 0 | 2 | 0 |
+
+- **Against the expectations:**
+  - opening tag: as expected and more. On the training dialogues it is the most likely in 90% to 100% of
+    the cases (36% and 71% before); the closing tag is never written in its place in any replay;
+  - `</tool_call>`: better than expected, 0.98 to 0.999 (0.29 to 0.75 before);
+  - held-out loss: 0.026 and 0.031 lower, about the expected 0.03;
+  - the decision to call: still rare on the held-out dialogues (0.02 to 0.19), as expected; at most 2 of
+    the 5 expected calls, as expected.
+- **The format works now.** Every call in the replays has both tags in the right order and valid JSON,
+  and no tag is left over. What is wrong is the content: unknown tools (`gemma`, `gemma4:31b` as a tool
+  name), arguments from another tool (`light_control` with `day` for the weather, `memory_delete` with
+  `query`), and calls repeated where the result is already there (T6.8).
+- **So the start with a random part (`spelling-noise`) is the one to keep.** What is left, when to call
+  and which tool with which arguments, is learned from examples, and 44 dialogues with 59 calls are few.

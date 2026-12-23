@@ -128,3 +128,16 @@ def test_new_tokens_start_from_the_mean_of_their_spelling():
     assert max_cosine(m.lm_head.weight[mx.array([4, 5])]) < 0.999  # opening and closing tag differ
     assert mx.array_equal(m.model.embed_tokens.weight[64:], others_before[0]).item()
     assert mx.array_equal(m.lm_head.weight[64:], others_before[1]).item()
+
+
+def test_noise_sets_the_opening_and_closing_tags_apart():
+    m = tiny_model()
+    plain = Tokenizer.from_file(str(PLAIN_TOKENIZER))
+    plain.encode_special_tokens = True
+    others = mx.array(m.lm_head.weight[64:])
+    mx.random.seed(1)
+    report = init_new_tokens(m, load_tokenizer(), plain, noise=True)
+    assert report["after"]["output_max_cosine"] < 0.8
+    assert mx.array_equal(m.lm_head.weight[64:], others).item()
+    ordinary = mx.linalg.norm(others, axis=1).mean().item()
+    assert all(n > 0.8 * ordinary for n in mx.linalg.norm(m.lm_head.weight[mx.array(NEW_TOKENS)], axis=1).tolist())
