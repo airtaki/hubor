@@ -45,7 +45,7 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   model choice is measured in `experiments/augmentation-model/`.
 - **Done when:** the dialogues reach the targets in the checklist of situations
   (`sources/situations.md`), and the filter passes every variant that goes into the training set.
-- **Status:** character drafts and 206 dialogues exist (179 in `dialogues.md`, 27 in `tool-dialogues.md`);
+- **Status:** character drafts and 240 dialogues exist (199 in `dialogues.md`, 41 in `tool-dialogues.md`);
   the generator is chosen; the filter is not written yet, and the first new
   batch from `dialogues-inbox.md` has arrived and is merged.
 
@@ -199,6 +199,15 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   facts in the system message, the rest through `memory_search`, `memory_save` and `memory_delete`,
   limited by the agent to the current user's memories. Source format: `sources/FORMAT.md`; source
   dialogues: `sources/tool-dialogues.md`.
+- **Memory search by meaning** (planned 2026-12-23): a plain text match misses most memories, since
+  Hungarian inflects the words ("vásárolni", "vásárláskor", "bevásárlás"). The agent stores an
+  embedding of every memory from a local multilingual embedding model through Ollama (for example
+  `bge-m3`), next to the text; a search embeds the query and returns the closest few memories of
+  the current partner by cosine similarity. No vector database: a few thousand vectors are compared
+  in memory. A minimum similarity, measured on real Hungarian memories, makes an unrelated search
+  return `[]`, as the dialogues expect; a text match may be added for names and numbers. The
+  `memory_search` interface does not change, so the dialogues and the training data do not depend
+  on it.
 - **Open:** how Hubi recognises its developer.
 
 ### 7. Model and export check

@@ -24,7 +24,7 @@ December 2026. The first base model is training.
 
 | Phase | State |
 |---|---|
-| 1. Character and dialogues | Hubi's character drafted; 206 hand-written dialogues; the model for dialogue variants chosen |
+| 1. Character and dialogues | Hubi's character drafted; 240 hand-written dialogues; the model for dialogue variants chosen |
 | 2. Character test | not started |
 | 3. Compute budget | done: the Mac Studio trains a 336M model on 6.7B tokens in about 5 days |
 | 4. Pretraining corpus | `corpus-v1` built: 12.5B characters (about 2.9B tokens) of web text, Wikipedia and ParlaMint |

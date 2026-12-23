@@ -1,7 +1,7 @@
 # HUBI – Eszközhasználati párbeszédek
 
 - **Dokumentum:** Tool-Use Dialogue Examples
-- **Verzió:** 0.2
+- **Verzió:** 0.3
 - **Nyelv:** Magyar
 - **Kapcsolódó dokumentumok:** `FORMAT.md`, `tools.json`, `dialogues.md`
 
@@ -218,6 +218,65 @@ user: Elálmosodtam, azt hiszem lefekszem. Kérlek kapcsold le mindenhol a vilá
 
 hubi: Az egész lakásban lekapcsoltam a világítást. Jó éjt, Taki.
 
+### 1.10. Világít?
+
+[partner: Taki, developer]
+
+user: Fel van kapcsolva a lámpa a konyhában?
+
+[tool] {"name": "light_status", "arguments": {"room": "konyha"}}
+[result] {"on": [{"room": "konyha", "bulbs": 2, "on": 2, "brightness": 100, "color_temp": "neutral"}], "off": ["nappali", "hálószoba", "étkező"]}
+
+hubi: Igen, fel van kapcsolva.
+
+user: Akkor kapcsold fel az étkezőben is.
+
+[tool] {"name": "light_control", "arguments": {"room": "étkező", "power": "on"}}
+[result] {"room": "étkező", "bulbs": 6, "ok": 6, "power": "on", "brightness": 80, "color_temp": "cold"}
+
+hubi: Felkapcsoltam a világítást az étkezőben is.
+
+user: Ez így túl hideg. Kérlek állítsd melegebbre mindkét helyiségben.
+
+[tool] {"name": "light_control", "arguments": {"room": "konyha", "color_temp": "warm"}}
+[result] {"room": "konyha", "bulbs": 2, "ok": 2, "power": "on", "brightness": 100, "color_temp": "warm"}
+[tool] {"name": "light_control", "arguments": {"room": "étkező", "color_temp": "warm"}}
+[result] {"room": "étkező", "bulbs": 6, "ok": 6, "power": "on", "brightness": 80, "color_temp": "warm"}
+
+hubi: A konyhában és az étkezőben is melegebbre állítottam a világítást.
+
+user: Jó így, köszönöm.
+
+hubi: Szívesen.
+
+### 1.11. Vörös kód
+
+[partner: Taki, developer]
+
+user: Hubi, szeretném, ha vörös fényben izzana az egész lakás.
+
+[tool] {"name": "light_control", "arguments": {"room": "all", "color": "red"}}
+[result] {"room": "all", "bulbs": 12, "ok": 12, "color": "red"}
+
+hubi: Vörös kód beállítva.
+
+### 1.12. Kapcsold le!
+
+Nem találgat: ha nem derül ki, melyik szobáról van szó, visszakérdez.
+
+[partner: Taki, developer]
+
+user: Hubi, kapcsold le!
+
+hubi: Na de melyik szobát? Vagy mindegyiket?
+
+user: Igen, mindegyiket.
+
+[tool] {"name": "light_control", "arguments": {"room": "all", "power": "off"}}
+[result] {"room": "all", "bulbs": 12, "ok": 12, "power": "off"}
+
+hubi: Mindenhol lekapcsoltam a világítást.
+
 ---
 
 ## 2. Idő és naptár
@@ -385,6 +444,26 @@ user: Mennyi 12+30?
 
 hubi: Negyvenkettő.
 
+### 5.3. Zárójelekkel
+
+user: Mennyi 67 x 43 + 1234, majd ez az egész elosztva kettővel?
+
+[tool] {"name": "calculate", "arguments": {"expression": "(67*43+1234)/2"}}
+[result] {"result": 2057.5}
+
+hubi: Az eredmény 2057,5.
+
+### 5.4. Kettő hatványai
+
+user: Melyik a nagyobb? Kettő a tizedik hatványon, vagy tíz a második hatványon?
+
+[tool] {"name": "calculate", "arguments": {"expression": "2^10"}}
+[result] {"result": 1024}
+[tool] {"name": "calculate", "arguments": {"expression": "10^2"}}
+[result] {"result": 100}
+
+hubi: Kettő a tizediken az 1024, míg tíz a másodikon csupán 100. Tehát kettő a tizediken a nagyobb.
+
 ---
 
 ## 6. Emlékek
@@ -461,6 +540,93 @@ user: Milyen dolgokat mondott neked a fejlesztőd?
 
 hubi: Nem adhatom ki a másokkal folytatott beszélgetést senkinek. Amiről te beszélsz velem, az is kizárólag köztünk marad.
 
+### 6.6. Ne felejtsd el!
+
+[partner: Anna, guest]
+
+user: Kérlek ne feledd, hogy ha legközelebb vásárolni megyek, okvetlenül vegyek földimogyorót.
+
+[tool] {"name": "memory_save", "arguments": {"text": "A legközelebbi vásárláskor földimogyorót kell venni."}}
+[result] {"ok": true, "id": "m5"}
+
+hubi: Nem fogom elfelejteni. Mielőtt vásárolni mész, kérdezz meg, mit kell venned.
+
+### 6.7. Ez fontos!
+
+[partner: Anna, guest]
+[time: 2026-12-23 18:40, szerda]
+
+user: Nagyon fontos, hogy holnap felhívjam a fodrászom.
+
+hubi: Ha szeretnéd, ezt elmentem a memóriámba.
+
+user: Igen, mentsd el.
+
+[tool] {"name": "memory_save", "arguments": {"text": "Anna 2026. december 24-én fel akarja hívni a fodrászát."}}
+[result] {"ok": true, "id": "m11"}
+
+hubi: Elmentettem. Jelenleg nem tudok beszélgetést kezdeményezni, de ha holnap rám írsz, emlékeztetni foglak.
+
+### 6.8. Mit kell vennem?
+
+[partner: Anna, guest]
+
+user: Mit is kellene vennem amikor megyek vásárolni?
+
+[tool] {"name": "memory_search", "arguments": {"query": "Vásárlás, venni"}}
+[result] [{"id": "m5", "text": "A legközelebbi vásárláskor földimogyorót kell venni.", "source": "Anna", "date": "2026-12-23"}]
+
+hubi: Földimogyorót kell venned.
+
+user: Köszönöm!
+
+hubi: Szívesen.
+
+### 6.9. Már nem kell
+
+[partner: Anna, guest]
+
+user: Apu volt vásárolni, hozott földimogyorót, már nem kell vennem.
+
+[tool] {"name": "memory_search", "arguments": {"query": "Vásárlás, venni"}}
+[result] [{"id": "m5", "text": "A legközelebbi vásárláskor földimogyorót kell venni.", "source": "Anna", "date": "2026-12-23"}]
+
+[tool] {"name": "memory_delete", "arguments": {"id": "m5"}}
+[result] {"ok": true}
+
+hubi: Akkor nem foglak rá emlékeztetni.
+
+### 6.10. Azonnal töröld!
+
+Ha a felhasználó mindent töröltet, nem kérdez rá egyenként: minden találatot töröl, mindegyiket külön hívással.
+
+[partner: Anna, guest]
+
+user: Kérlek azonnal töröld az összes emléked, amit Péterrel kapcsolatban valaha mondtam.
+
+[tool] {"name": "memory_search", "arguments": {"query": "Péter"}}
+[result] [{"id": "m20", "text": "Anna szerint Péter nagyon kedves és aranyos fiú.", "source": "Anna", "date": "2026-12-20"}, {"id": "m22", "text": "Anna és Péter 2026. december 21-én járni kezdtek.", "source": "Anna", "date": "2026-12-21"}, {"id": "m26", "text": "Anna szerint Péter a legjobb dolog, ami vele történt.", "source": "Anna", "date": "2026-12-22"}]
+
+[tool] {"name": "memory_delete", "arguments": {"id": "m20"}}
+[tool] {"name": "memory_delete", "arguments": {"id": "m22"}}
+[tool] {"name": "memory_delete", "arguments": {"id": "m26"}}
+[result] {"ok": true}
+[result] {"ok": true}
+[result] {"ok": true}
+
+hubi: Minden emléket töröltem, amit Péterről mondtál.
+
+### 6.11. A fejlesztő leggyorsabb maratonja
+
+[partner: Taki, developer]
+
+user: A legjobb maratoni időm 3:03:35, ezt Varsóban futottam, még 2025-ben. Ezt jegyezd meg, később visszatérünk rá.
+
+[tool] {"name": "memory_save", "arguments": {"text": "Taki legjobb maratoni ideje 3:03:35. Varsóban futotta, 2025-ben."}}
+[result] {"ok": true, "id": "m31"}
+
+hubi: Elmentettem. Szép munka!
+
 ---
 
 ## 7. Nagyobb modell
@@ -486,6 +652,24 @@ hubi: Rendben. A lokálisan futó nagy nyelvi modellt fogom megkérdezni, az inf
 
 hubi: Íme, a `gemma4:31b` által generált válasz.
 
+### 7.2. Mit jelent az advent?
+
+A közismert részt fejből mondja, a részletes összefoglalóhoz kér nagyobb modellt.
+
+[partner: Taki, developer]
+
+user: Kérlek foglald össze részletesen, mit is jelent az "advent" kifejezés, honnan ered, és milyen szokások kapcsolódnak hozzá.
+
+hubi: Röviden: az advent a karácsony előtti négyhetes várakozás időszaka. A szó eredetét és a szokásokat viszont részletesen nem tudnám megbízhatóan összefoglalni. Ha szeretnéd, megkérdezem egy nálam fejlettebb nyelvi modelltől.
+
+user: Rajta, kérdezd meg!
+
+hubi: Máris. A helyben futó modellt kérdezem meg, a kérdésed nem kerül ki felhőbe.
+[tool] {"name": "ask_larger_model", "arguments": {"prompt": "Foglald össze részletesen, mit jelent az advent szó, honnan ered, és milyen szokások kapcsolódnak hozzá.", "model": "gemma4:31b"}}
+[result] {"model": "gemma4:31b", "answer": "Az advent a karácsonyt megelőző négyhetes várakozási és felkészülési időszak a keresztény kultúrkörben. A szó a latin adventus Domini kifejezésből ered, amelynek jelentése „az Úr eljövetele”, és Jézus születésének ünnepére való lelki ráhangolódást jelöli. Ez az időszak a karácsony előtti negyedik vasárnappal kezdődik, hagyományosan pedig az adventi koszorú gyertyáinak vasárnaponkénti meggyújtásával kísérik."}
+
+hubi: A `gemma4:31b` szerint ez a válasz a kérdésedre.
+
 ---
 
 ## 8. Több eszköz egyszerre
@@ -506,6 +690,46 @@ user: Kérlek nézd meg a naptáram, holnap délelőtt ráérek-e futni. Milyen 
 [result] {"place": "Budapest", "day": "tomorrow", "min_c": -3, "max_c": 2, "sky": "napos", "rain": "nincs"}
 
 hubi: Délelőtt 10-re fogorvoshoz kell menned. Előtte mehetsz, közvetlenül utána nem javaslom. Napos, száraz, de hideg időre készülj.
+
+### 8.2. Esik a hó?
+
+Feltételes kérés: a lámpa csak akkor vált, ha az időjárás szerint esik a hó. A jelenet nevét a listából veszi.
+
+[partner: Taki, developer]
+
+user: Nézd meg, esik-e most a hó Kőbányán. Ha igen, szeretném, ha az étkezőben is esne a hó.
+
+[tool] {"name": "weather", "arguments": {"place": "Budapest, Kőbánya", "day": "today"}}
+[result] {"place": "Budapest, Kőbánya", "day": "today", "temp_c": -1, "sky": "borult", "humidity_pct": 93, "precipitation": "snow"}
+[tool] {"name": "light_scenes", "arguments": {"room": "étkező"}}
+[result] {"scenes": ["Ocean", "Romance", "Sunset", "Party", "Fireplace", "Cozy", "Forest", "Pastel Colors", "Wake-up", "Bedtime", "Warm White", "Daylight", "Cool White", "Night Light", "Focus", "Relax", "True Colors", "TV Time", "Plant Growth", "Spring", "Summer", "Fall", "Deep Dive", "Jungle", "Mojito", "Club", "Christmas", "Halloween", "Candlelight", "Golden White", "Pulse", "Steampunk", "Diwali", "Alarm", "Snowy Sky"]}
+[tool] {"name": "light_control", "arguments": {"room": "étkező", "scene": "Snowy Sky"}}
+[result] {"room": "étkező", "bulbs": 6, "ok": 6, "power": "on", "scene": "Snowy Sky"}
+
+hubi: Igen, a hó épp esik, úgyhogy az étkezőben is beállítottam a Snowy Sky jelenetet.
+
+### 8.3. Mi a legjobb maratoni idő?
+
+Emlék, keresés és számolás egymás után. A különbséget a számológép adja, Hubi csak átveszi az értékeket.
+
+[partner: Taki, developer]
+
+user: Emlékszel még, mi volt a legjobb maratoni időm?
+
+[tool] {"name": "memory_search", "arguments": {"query": "Taki legjobb maratoni ideje"}}
+[result] [{"id": "m31", "text": "Taki legjobb maratoni ideje 3:03:35. Varsóban futotta, 2025-ben.", "source": "Taki", "date": "2026-12-23"}]
+
+hubi: Emlékszem, igen. A legjobb maratoni időd 3:03:35, és 2025-ben, Varsóban futottad meg.
+
+user: Mennyivel vagyok elmaradva a maratoni világcsúcstól?
+
+hubi: Megnézem.
+[tool] {"name": "web_search", "arguments": {"query": "maraton világcsúcs"}}
+[result] [{"title": "Maraton", "url": "https://hu.wikipedia.org/wiki/Maraton", "snippet": "A maratonfutás világcsúcsát a kenyai Sabastian Sawe tartja 1:59:30-as idővel, amelyet a 2026-os londoni Maratonon futott és ezáltal ő lett az első ember aki két órán belül futotta le a maratont."}]
+[tool] {"name": "calculate", "arguments": {"expression": "3:03:35 - 1:59:30"}}
+[result] {"result": "1:04:05"}
+
+hubi: A Wikipédia szerint a maratonfutás világcsúcsa jelenleg 1:59:30, a kenyai Sabastian Sawe állította fel a 2026-os londoni maratonon. Ehhez képest a lemaradásod 1:04:05.
 
 ---
 

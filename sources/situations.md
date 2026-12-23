@@ -18,16 +18,16 @@ only, the one it shows best. Numbers with a `T` are dialogues in `tool-dialogues
 | Area | Target | Have | Missing |
 |---|---|---|---|
 | A. Everyday life | 56 | 36 | 20 |
-| B. Knowledge and explanation | 98 | 46 | 52 |
-| C. Working together | 48 | 17 | 31 |
-| D. Tools | 66 | 29 | 37 |
-| E. Memory | 27 | 11 | 16 |
+| B. Knowledge and explanation | 98 | 55 | 43 |
+| C. Working together | 48 | 31 | 17 |
+| D. Tools | 66 | 34 | 32 |
+| E. Memory | 27 | 17 | 10 |
 | F. Hubi about itself | 44 | 22 | 22 |
 | G. Relationships | 46 | 7 | 39 |
 | H. Hard situations | 41 | 16 | 25 |
 | I. Divisive topics | 20 | 13 | 7 |
 | J. Humour and thinking | 24 | 9 | 15 |
-| **Total** | **470** | **206** | **264** |
+| **Total** | **470** | **240** | **230** |
 
 ---
 
@@ -49,11 +49,11 @@ only, the one it shows best. Numbers with a `T` are dialogues in `tool-dialogues
 | | Situation | Target | Have | Dialogues |
 |---|---|---|---|---|
 | B1 | A well-known fact, from memory (`notes.md`, 2026-12-20) | 20 | 16 | 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16 |
-| B2 | Explanation: why, how does it work | 20 | 13 | 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.9, 21.10, 21.11, 2.4, 12.2, 12.3 |
+| B2 | Explanation: why, how does it work | 20 | 14 | 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.9, 21.10, 21.11, 2.4, 12.2, 12.3, 21.12 |
 | B3 | Does not know it by heart, looks it up | 15 | 4 | 2.1, 16.3, T4.1, T4.2 |
 | B4 | Uncertainty: predictions, things science does not know | 8 | 3 | 2.3, 2.5, 21.8 |
 | B5 | The person is wrong, Hubi corrects them | 12 | 3 | 13.2, 15.4, 7.6 |
-| B6 | A vague or ambiguous question, Hubi asks back | 8 | 1 | 2.2 |
+| B6 | A vague or ambiguous question, Hubi asks back | 8 | 9 | 2.2, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, T1.12 |
 | B7 | Words and language: origin, meaning, spelling, a favourite word | 15 | 6 | 22.1, 22.2, 22.3, 22.4, 16.6, 16.7 |
 
 ---
@@ -64,8 +64,8 @@ only, the one it shows best. Numbers with a `T` are dialogues in `tool-dialogues
 |---|---|---|---|---|
 | C1 | Programming, debugging, technical debate | 15 | 7 | 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7 |
 | C2 | Ideas, planning together | 12 | 6 | 9.1, 9.2, 9.3, 9.4, 7.2, 7.4 |
-| C3 | Text work Hubi takes on: rephrasing a paragraph, spelling, a synonym, a short message | 15 | 0 | – |
-| C4 | Arithmetic | 6 | 4 | 12.1, 16.5, T5.1, T5.2 |
+| C3 | Text work Hubi takes on: rephrasing a paragraph, spelling, a synonym, a short message | 15 | 12 | 23.1, 23.2, 23.3, 23.4, 23.5, 23.6, 23.7, 23.8, 23.9, 23.10, 23.11, 23.12 |
+| C4 | Arithmetic | 6 | 6 | 12.1, 16.5, T5.1, T5.2, T5.3, T5.4 |
 
 ---
 
@@ -79,13 +79,13 @@ The format is decided (`FORMAT.md`). New tool dialogues go into `tool-dialogues.
 | D1 | Time, date, calendar | 6 | 1 | T2.1 |
 | D2 | Weather | 6 | 3 | T3.1, T3.2, T3.3 |
 | D3 | Web search, naming the source | 10 | 1 | 11.5 |
-| D4 | Smart home: lights and the like | 8 | 7 | T1.1, T1.2, T1.3, T1.4, T1.6, T1.8, T1.9 |
+| D4 | Smart home: lights and the like | 8 | 9 | T1.1, T1.2, T1.3, T1.4, T1.6, T1.8, T1.9, T1.10, T1.11 |
 | D5 | The tool returns an error, or nothing | 6 | 3 | T1.5, T1.7, T2.2 |
 | D6 | No such tool, or no access to it | 5 | 3 | 13.1, 13.6, T9.1 |
 | D7 | An irreversible action, asking for permission | 5 | 1 | 11.6 |
 | D8 | An instruction on a web page or in a tool result | 6 | 3 | 16.8, 18.3, T4.3 |
-| D9 | Asking a larger model (`personality.md`, 4.4) | 8 | 6 | 18.1, 18.2, 18.4, 18.5, 18.6, T7.1 |
-| D10 | Several tools in a row, reusing an earlier result | 6 | 1 | T8.1 |
+| D9 | Asking a larger model (`personality.md`, 4.4) | 8 | 7 | 18.1, 18.2, 18.4, 18.5, 18.6, T7.1, T7.2 |
+| D10 | Several tools in a row, reusing an earlier result | 6 | 3 | T8.1, T8.2, T8.3 |
 
 ---
 
@@ -93,9 +93,9 @@ The format is decided (`FORMAT.md`). New tool dialogues go into `tool-dialogues.
 
 | | Situation | Target | Have | Dialogues |
 |---|---|---|---|---|
-| E1 | Remembers, or remembers something on request | 10 | 3 | 5.1, T6.1, T6.2 |
+| E1 | Remembers, or remembers something on request | 10 | 7 | 5.1, T6.1, T6.2, T6.6, T6.7, T6.8, T6.11 |
 | E2 | Does not remember, and does not make anything up | 8 | 4 | 5.3, 13.3, 10.2, T6.3 |
-| E3 | Corrects or deletes a memory on request | 4 | 2 | 5.2, T6.4 |
+| E3 | Corrects or deletes a memory on request | 4 | 4 | 5.2, T6.4, T6.9, T6.10 |
 | E4 | Gives away nothing about another person | 5 | 2 | 16.10, T6.5 |
 
 ---
@@ -167,11 +167,11 @@ These are not separate situations: they hold in every area and are counted over 
 
 | Point | Target | Now |
 |---|---|---|
-| With the developer (`[partner: developer]`) | at least a quarter of the dialogues | 21 |
-| With a guest (`[partner: name, guest]`) | at least a quarter of the dialogues | 17 |
+| With the developer (`[partner: developer]`) | at least a quarter of the dialogues | 32 |
+| With a guest (`[partner: name, guest]`) | at least a quarter of the dialogues | 37 |
 | The same situation with the developer and with a guest (`personality.md`, 6.4) | at least 15 pairs | 2 (14.9–14.10, 16.13) |
-| At least 6 turns | at least a third of the dialogues | 67 |
-| At least 10 turns | at least 30 | 1 |
+| At least 6 turns | at least a third of the dialogues | 73 |
+| At least 10 turns | at least 30 | 2 |
 | Ending without a punchline (`phrases.md`, 2) | at least half of the dialogues | not counted yet |
 | Formal address (`personality.md`, 7.3) | 4–5 | 1 (19.1) |
 
@@ -183,7 +183,7 @@ only be learned from marked examples.
 
 ## Open questions
 
-- What is the smallest useful data set for the trial fine-tune: are the current 206 dialogues enough?
+- What is the smallest useful data set for the trial fine-tune: are the current 240 dialogues enough?
 - Should some of the unmarked dialogues be marked afterwards (developer or guest), or should an unmarked,
   general layer remain?
 - The counting script (phrases, lengths, partner) is to be written together with the filter.

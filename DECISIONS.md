@@ -83,3 +83,9 @@ Technical and project decisions, oldest first. Decisions about Hubi's character 
   JSON keys, and machine values with a fixed set of options (`on`, `today`, `developer`). Hungarian for
   Hubi's character (`personality.md`, `notes.md`), the language notes (`phrases.md`, `glossary.md`), the
   dialogues, and every value Hubi reads in order to say it in Hungarian.
+- **2026-12-23 – `calculate` takes durations.** A small model cannot convert times reliably in its head
+  (3:03:35 − 1:59:30 means converting to seconds and back), so the agent's calculator reads durations:
+  `h:mm:ss`, or `m:ss` when there are two parts (a running pace). A duration minus or plus a duration,
+  or times or divided by a number, comes back as `h:mm:ss` (`"3:03:35 - 1:59:30"` → `"1:04:05"`); a
+  duration divided by a duration is a number. A power is written with `^` (`"2^10"`). Hubi only copies
+  values: from a memory or a search result into the call, and from the result into its answer.

@@ -43,7 +43,9 @@ Given by the agent at the start of the conversation, not said by anyone. All are
 
 ### Turns
 
-- `user:` and `hubi:` lines, one turn each, separated by a blank line.
+- `user:` and `hubi:` lines, one turn each, separated by a blank line. A turn may run over several lines
+  (a letter, a list, a code block): it lasts until the next `user:`, `hubi:`, `[tool]` or `[result]` line
+  or the next heading.
 - `[tool] {"name": "…", "arguments": {…}}`: a tool call made by Hubi, one line, final JSON. It must match
   `tools.json`. Several `[tool]` lines in a row are several calls in one turn. A `hubi:` line directly
   before them is said in the same turn, before the calls ("Megnézem.").

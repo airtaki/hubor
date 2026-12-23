@@ -108,11 +108,11 @@
     "type": "function",
     "function": {
       "name": "calculate",
-      "description": "Evaluate an arithmetic expression. Use a dot as the decimal separator.",
+      "description": "Evaluate an arithmetic expression. Use a dot as the decimal separator and ^ for a power (2^10). Durations are allowed as h:mm:ss, or m:ss with two parts; a result that is a duration comes back as h:mm:ss, so no conversion is needed.",
       "parameters": {
         "type": "object",
         "properties": {
-          "expression": { "type": "string", "description": "E.g. \"38400 * 1.27\"." }
+          "expression": { "type": "string", "description": "E.g. \"38400 * 1.27\", \"3:03:35 - 1:59:30\" or \"4:30 * 42.195\"." }
         },
         "required": ["expression"]
       }
