@@ -1,13 +1,13 @@
 {
   "id": "2026-12-17-120529",
-  "label": "Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed by Claude, not yet reviewed",
+  "label": "Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed, not yet reviewed",
   "startedAt": "2026-12-17T12:05:29",
   "finishedAt": "2026-12-17T12:11:30",
   "args": {
     "sources": "hq,wiki,parlamint",
     "hq_files": "000_00000",
     "wiki_limit": "None",
-    "label": "Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed by Claude, not yet reviewed",
+    "label": "Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed, not yet reviewed",
     "out": "None",
     "workers": "None",
     "swear_min_hits": "5",

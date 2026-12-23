@@ -1,6 +1,6 @@
 # Corpus cleaning 2026-12-17-130058
 
-Full v1 run: all 75 FineWeb2-HQ files, Wikipedia 2026-12-01, ParlaMint-HU 4.1; rules of run 3, boilerplate list reviewed by the developer
+Full v1 run: all 75 FineWeb2-HQ files, Wikipedia 2026-12-01, ParlaMint-HU 4.1; rules of run 3, boilerplate list reviewed
 
 Settings: {"swear_min_hits": 5, "swear_share": 0.01, "min_chars": 200, "web_rules_sources": ["fineweb2_hq"]}. Output: `/Users/taki/data/hubor/work/clean/v1`.
 

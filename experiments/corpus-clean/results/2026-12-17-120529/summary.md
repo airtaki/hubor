@@ -1,6 +1,6 @@
 # Corpus cleaning 2026-12-17-120529
 
-Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed by Claude, not yet reviewed
+Tuning run 1: FineWeb2-HQ file 000_00000, the whole Wikipedia dump 2026-12-01, the whole ParlaMint-HU 4.1; boilerplate list as proposed, not yet reviewed
 
 Settings: {"swear_min_hits": 5, "swear_share": 0.01, "min_chars": 200}. Output: `/Users/taki/data/hubor/work/clean/2026-12-17-120529`.
 

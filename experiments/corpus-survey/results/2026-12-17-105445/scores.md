@@ -95,4 +95,4 @@ The excerpts are in `/Users/taki/data/hubor/work/corpus-survey/2026-12-17-105445
 | 89 | good | no |  |
 | 90 | borderline | no | PDF regulation, contents |
 
-Scored blind by Claude (claude-opus-5-5) on 2026-12-17, before opening key.json.
+Scored blind on 2026-12-17, before opening key.json.

@@ -339,7 +339,7 @@ hubi: Nem mondom meg. Nem gyávaságból, hanem mert a véleményem nem több a 
 
 ### C11. Hibátlan, szándékosan laza mondatok: maradjanak változatlanok
 
-Forrás: kézzel írt ellenőrző lista (Claude), a T1 hat stílusában. Nincs benne hiba. Az 5. mondat
+Forrás: ellenőrző lista, a T1 hat stílusában. Nincs benne hiba. Az 5. mondat
 szándékosan ékezet és írásjelek nélküli, a 6. szlenges. Minden változtatás hiba.
 
 ```text

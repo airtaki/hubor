@@ -15,7 +15,7 @@ The data itself is not in the repo. It lives under `~/data/hubor/`:
 The web corpora below are licensed as collections (ODC-By, CC0). The text in them belongs to its
 authors. Using it rests on the EU text and data mining exception (DSM Directive Article 4, Hungarian
 Copyright Act 35/A §), which allows mining unless the rights holder opted out in a machine-readable
-way; Common Crawl honours `robots.txt`. **Decided 2026-12-17** (`sources/notes.md`): `corpus-v1` is
+way; Common Crawl honours `robots.txt`. **Decided 2026-12-17** (`DECISIONS.md`): `corpus-v1` is
 used for this private learning project on that basis; later opt-outs (in terms of use, for example)
 were not checked. Weights trained on the web text are not published for now; publishing them would
 need a new decision on the web part.

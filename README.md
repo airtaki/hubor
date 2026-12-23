@@ -24,7 +24,7 @@ December 2026. The first base model is training.
 
 | Phase | State |
 |---|---|
-| 1. Character and dialogues | Hubi's character drafted; 109 hand-written dialogues; the model for dialogue variants chosen |
+| 1. Character and dialogues | Hubi's character drafted; 206 hand-written dialogues; the model for dialogue variants chosen |
 | 2. Character test | not started |
 | 3. Compute budget | done: the Mac Studio trains a 336M model on 6.7B tokens in about 5 days |
 | 4. Pretraining corpus | `corpus-v1` built: 12.5B characters (about 2.9B tokens) of web text, Wikipedia and ParlaMint |
@@ -44,7 +44,8 @@ a base model, so it continues text rather than answering.
 | Path | What it holds |
 |---|---|
 | [PLAN.md](PLAN.md) | the phases, their inputs and outputs, and what is decided |
-| [sources/](sources/) | Hubi's character, phrases, glossary and dialogues (in Hungarian), and the decision log `notes.md` |
+| [DECISIONS.md](DECISIONS.md) | the technical and project decisions, with their dates and reasons |
+| [sources/](sources/) | Hubi's character, phrases, glossary and dialogues (in Hungarian), the character decisions `notes.md`, the dialogue format `FORMAT.md` and the tool definitions `tools.json` |
 | [corpus/](corpus/) | the corpus pipeline (`hubor_corpus`: cleaning, quality selection, deduplication, political filter, held-out split, build), its word lists, the source record [SOURCES.md](corpus/SOURCES.md) and the corpus manifests |
 | [tokenizer/hubor-v1/](tokenizer/hubor-v1/) | the chosen tokenizer (`tokenizer.json`) |
 | [model/](model/) | `hubor_model`: tokenizer training, the Llama-style model in MLX, training, pretraining, evaluation and generation |

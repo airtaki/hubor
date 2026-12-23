@@ -64,8 +64,8 @@ count as news. The expectations above were not changed.
   bin 10 file 1 (101,660), Wikipedia dump 2026-12-01 (577,098 articles, 20,000 sampled). Settings
   are the defaults (`--sample 20000 --seed 20261217`); everything else is in `run.json`.
 - **Runtime:** 330 seconds on 18 workers.
-- **Lists:** the developer reviewed both lists before the run and commented out some patterns and
-  three government-aligned news sites. While the run was going, a comment explaining the three sites
+- **Lists:** both lists were reviewed before the run, and some patterns and three
+  government-aligned news sites were commented out. While the run was going, a comment explaining the three sites
   was added to `news-domains.tsv`, and `run.json` hashes the file at the end of the run, so its hash
   is that of the file with the comment. The entries in force did not change.
 - **Output:** `results/2026-12-17-100659/` (`summary.md`, `stats.json`, `run.json`, `scores.md`).
@@ -230,9 +230,9 @@ Wikipedia estimate from 0.46B to 0.38B tokens. Everything else matches run 2026-
 
 ## Blind reading of run 2026-12-17-105445
 
-- **Reader:** Claude (claude-opus-5-5), on 2026-12-17. All 90 excerpts were scored in
-  `results/2026-12-17-105445/scores.md` before `key.json` was opened. One reader only; the developer
-  may score them too, which would give a second opinion to compare against.
+- **Reader:** one, on 2026-12-17. All 90 excerpts were scored in
+  `results/2026-12-17-105445/scores.md` before `key.json` was opened. One reader only; a second reader
+  would give an opinion to compare against.
 - **Excerpts:** the first 1,500 characters of each document, so long documents are judged by their
   opening; PDF-derived documents often open with a title page or table of contents.
 - **Scale:** good (natural, useful Hungarian), borderline (usable but flawed: lists, boilerplate,

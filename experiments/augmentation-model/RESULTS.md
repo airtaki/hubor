@@ -12,7 +12,7 @@ for each run is identified by `promptsSha256` in the run's `run.json`.
   `key.json` only, no `run.json`)
 - Prompt version: the first one. Its system prompt required the dialogue format for every task, also for
   the non-dialogue tasks T1, T7 and T9.
-- Status: scored blind by Claude
+- Status: scored blind
 
 ### Scores
 
@@ -53,7 +53,7 @@ same kind of errors ("excuse-e", "maximization", "érvéle"), so the MLX quantiz
 - Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
 - Temperature 0.3, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
 - Files: `results/2026-12-16-193020/`
-- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+- Status: scored blind, as a better/worse call per task over both seeds (the 1–5 columns of
   `scores.md` are not filled in)
 
 ### Scores
@@ -78,7 +78,7 @@ Speed: Qwen 41.4 tok/s, Gemma 25.4 tok/s.
 - Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
 - Temperature 0.3, seeds 1, 2, examples 0 (pool of 100), num_ctx 16384, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
 - Files: `results/2026-12-16-193457/`
-- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+- Status: scored blind, as a better/worse call per task over both seeds (the 1–5 columns of
   `scores.md` are not filled in)
 
 ### Scores
@@ -115,7 +115,7 @@ Speed: Qwen 44.4 tok/s, Gemma 29.5 tok/s.
   augmented.
 - **Number suffixes are a weak spot of both** ("15-öt", "19-gyel", "42-gyel"). Variants with numerals
   need a check, or the numerals should stay as in the original.
-- Caveat: one judge (Claude), two seeds, and the judge also wrote the test.
+- Caveat: one judge, two seeds, and the judge also wrote the test.
 
 ### Changes for the next run
 
@@ -128,7 +128,7 @@ Speed: Qwen 44.4 tok/s, Gemma 29.5 tok/s.
 - Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
 - Temperature 0.4, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
 - Files: `results/2026-12-16-194910/`
-- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+- Status: scored blind, as a better/worse call per task over both seeds (the 1–5 columns of
   `scores.md` are not filled in)
 
 ### Scores
@@ -153,7 +153,7 @@ Speed: Qwen 41.4 tok/s, Gemma 25.0 tok/s.
 - Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
 - Temperature 0.5, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, min_p model default, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
 - Files: `results/2026-12-16-195357/`
-- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+- Status: scored blind, as a better/worse call per task over both seeds (the 1–5 columns of
   `scores.md` are not filled in)
 
 ### Scores
@@ -178,7 +178,7 @@ Speed: Qwen 41.3 tok/s, Gemma 26.1 tok/s.
 - Models: `qwen3.8:27b-mxfp8`, `gemma4:31b-mxfp8`
 - Temperature 0.6, seeds 1, 2, examples 6 (pool of 100), num_ctx 16384, min_p model default, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
 - Files: `results/2026-12-16-195834/`
-- Status: scored blind by Claude, as a better/worse call per task over both seeds (the 1–5 columns of
+- Status: scored blind, as a better/worse call per task over both seeds (the 1–5 columns of
   `scores.md` are not filled in)
 
 ### Scores
@@ -415,7 +415,7 @@ Speed: Qwen 87.2 tok/s (it mostly copied), EuroLLM 23.2 tok/s.
 - Contestants: `qwen3.8:27b-mxfp8 | prompts.md` (system prompt from `prompts.md`), `qwen3.8:27b-mxfp8 | system-error-list.md` (system prompt from `system-error-list.md`)
 - Temperature 0.6, seeds 1, 2, 3, 4, examples 6 (pool of 100), num_ctx 16384, min_p model default, tasks T1, T2, T3, T4, T5, T6, T7, T8, T9, T10
 - Files: `results/2026-12-16-213107/`
-- Status: scored blind by Claude (notes written before the key was opened). One judge.
+- Status: scored blind (notes written before the key was opened). One judge.
 - Question: does a list of Qwen's own known errors in the system prompt (`system-error-list.md`: the
   `prompts.md` prompt word for word, plus the list, right forms first, wrong forms only in brackets) make
   it avoid them, and does it bring in new errors?
@@ -456,7 +456,7 @@ Speed: Qwen 87.2 tok/s (it mostly copied), EuroLLM 23.2 tok/s.
 - Contestants: `qwen3.8:27b-mxfp8` (system prompt from `correction-system-list-first.md`), `hf.co/bartowski/utter-project_EuroLLM-22B-Instruct-2512-GGUF:Q8_0` (system prompt from `correction-system-list-first.md`)
 - Temperature 0.2, seeds 1, 2, 3, examples 0 (pool of 104), num_ctx 16384, max 2048 tokens, min_p model default, tasks C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12
 - Files: `results/2026-12-16-223454/`
-- Status: scored blind by Claude (notes written before the key was opened). One judge.
+- Status: scored blind (notes written before the key was opened). One judge.
 - Question: does a corrector do better when it must first list each error ("rossz → helyes (ok)") and
   then fix only what it listed (`correction-system-list-first.md`)? Same tasks, temperature and seeds as
   run `2026-12-16-211739`, so the two runs can be compared task by task (not blind across runs).

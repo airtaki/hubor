@@ -8,7 +8,7 @@ is kept in `corpus/manifests/corpus-v1.json`.
 
 - **Licence:** `corpus-v1` is for this private learning project; the web text is used under the EU text
   and data mining exception, and weights trained on it are not published for now
-  (`sources/notes.md`, `corpus/SOURCES.md`).
+  (`DECISIONS.md`, `corpus/SOURCES.md`).
 - **Weights of the train mix:** web 1, Wikipedia 2, ParlaMint 1. The weight is recorded in the
   manifest; the text is not copied twice, the trainer (phase 8) mixes by it. Quality score and
   `minhash_cluster_size` are not used for weighting in v1; the score stays in the data.

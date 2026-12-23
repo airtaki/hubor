@@ -142,14 +142,14 @@ The per-document counts are in `~/data/hubor/work/split/overlap-2026-12-17-19585
 
 ## Decision: drop near copies from train
 
-The developer chose to clean train, not the held-out sets: the held-out sets stay defined by the hash
+The choice was to clean train, not the held-out sets: the held-out sets stay defined by the hash
 alone, so the test set is the same in every corpus version, and v2 needs this same step against HPLT.
 
 - **Rule.** A second pass of `split.py run` indexes the distinct 13-word sequences of every validation
   and test web document. A train document (any source) is dropped if it holds at least 50% of one
   held-out web document's sequences. The pairs are written to `results/<run>/train-copies.tsv`.
 - **Not applied to Wikipedia and the fresh set:** their overlap is article templates, not copies.
-- The first split's output was moved to `~/data/hubor/work/split/2026-12-17-195858` (deleted later that day, with the developer's approval).
+- The first split's output was moved to `~/data/hubor/work/split/2026-12-17-195858` (deleted later that day).
 
 ### Expectations, written before the run
 
@@ -185,7 +185,7 @@ expectations: 379 of 549 is 69%, as expected, but the copies per held-out docume
 - Only web train documents can be dropped.
 - Syndicated news on fewer than 100 sites still counts as a copy.
 
-The second run's output was moved to `~/data/hubor/work/split/2026-12-17-200647` (deleted later that day, with the developer's approval).
+The second run's output was moved to `~/data/hubor/work/split/2026-12-17-200647` (deleted later that day).
 
 ### Expectations for the third run, written before it
 
@@ -210,7 +210,7 @@ range. But the top of the list is still templates:
 
 **Fix.** A sequence of a held-out page that occurs in 3 or more other train pages (other URLs) of the
 same site is that site's template and does not count. A recrawl of the page itself has the same URL,
-so it still counts as a copy. The output was moved to `~/data/hubor/work/split/2026-12-17-200914` (deleted later that day, with the developer's approval).
+so it still counts as a copy. The output was moved to `~/data/hubor/work/split/2026-12-17-200914` (deleted later that day).
 
 ### Expectations for the fourth run, written before it
 

@@ -4,7 +4,7 @@ Phase 5 of `PLAN.md`. Which byte-level BPE vocabulary HUBOR uses. The runner is
 `model/hubor_model/tokenizer.py` (`train`, `measure`); the model comparison follows in a second runner.
 Each run has a folder under `results/` with `run.json` and the measurements.
 
-## Decisions, agreed with the developer before the first run
+## Decisions, agreed before the first run
 
 - **Byte-level BPE** with the Hugging Face `tokenizers` library: no unknown token.
 - **Llama 3's pre-tokenizer, unchanged:** words with their leading space, numbers in groups of up to
@@ -129,9 +129,9 @@ the 60-minute quick point of the 16k run is missing, so the last column is the f
 - 32k packs 10% more text into the same context and needs 10% fewer tokens for the same answer.
 
 **Conclusion so far:** 64k is out. Between 16k and 32k, one hour favours 16k by about 1.2%, with a
-shrinking gap; the decision waits for the developer.
+shrinking gap; not decided yet.
 
-## Long comparison: 16k against 32k for 4 hours each (agreed with the developer 2026-12-18)
+## Long comparison: 16k against 32k for 4 hours each (agreed 2026-12-18)
 
 The one-hour runs leave the choice between 16k and 32k open, so both train four times as long. The
 setup is the one above with three changes: 240 minutes of training each, seed 0 only, and a larger

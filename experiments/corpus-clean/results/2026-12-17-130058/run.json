@@ -1,13 +1,13 @@
 {
   "id": "2026-12-17-130058",
-  "label": "Full v1 run: all 75 FineWeb2-HQ files, Wikipedia 2026-12-01, ParlaMint-HU 4.1; rules of run 3, boilerplate list reviewed by the developer",
+  "label": "Full v1 run: all 75 FineWeb2-HQ files, Wikipedia 2026-12-01, ParlaMint-HU 4.1; rules of run 3, boilerplate list reviewed",
   "startedAt": "2026-12-17T13:00:58",
   "finishedAt": "2026-12-17T13:10:45",
   "args": {
     "sources": "hq,wiki,parlamint",
     "hq_files": "None",
     "wiki_limit": "None",
-    "label": "Full v1 run: all 75 FineWeb2-HQ files, Wikipedia 2026-12-01, ParlaMint-HU 4.1; rules of run 3, boilerplate list reviewed by the developer",
+    "label": "Full v1 run: all 75 FineWeb2-HQ files, Wikipedia 2026-12-01, ParlaMint-HU 4.1; rules of run 3, boilerplate list reviewed",
     "out": "/Users/taki/data/hubor/work/clean/v1",
     "workers": "None",
     "swear_min_hits": "5",

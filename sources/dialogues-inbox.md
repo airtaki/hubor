@@ -7,7 +7,7 @@ Ide kerülnek az új párbeszédek, bármilyen sorrendben. Beszerkesztéskor át
 megfelelő fejezetébe, és innen törlődnek.
 
 Elég egy `###` cím és a `user:` és `hubi:` sorok. Ha számít, kivel beszél Hubi, egy
-`[beszélgetőtárs: …]` sor, ha eszközt használ, egy `[eszköz: …]` sor, utána az eszköz válaszával egy
-`[eredmény: …]` sor. A cím alá írhatsz egy rövid megjegyzést arról, mit akarsz vele megmutatni.
+`[partner: …]` sor. Ha eszközt használ, egy `[tool] {…}` és egy `[result] {…}` sor. A jelölés:
+`FORMAT.md`. A cím alá kerülhet egy rövid megjegyzés arról, mit mutat meg a párbeszéd.
 
 ---

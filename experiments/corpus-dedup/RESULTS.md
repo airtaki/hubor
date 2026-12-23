@@ -8,7 +8,7 @@ FineWeb2-HQ (`~/data/hubor/work/quality/v1/fineweb2_hq`, run 2026-12-17-143831 o
 
 ## Why paragraphs, not MinHash
 
-Decided with the developer on 2026-12-17, from a probe of 10% of the selected FineWeb2-HQ (457
+Decided on 2026-12-17, from a probe of 10% of the selected FineWeb2-HQ (457
 files, 391,834 documents):
 
 - Exact duplicate documents: 0.11%. FineWeb-2 already ran MinHash deduplication per language across
@@ -34,7 +34,7 @@ were deduplicated by other pipelines, are mixed in.
    all three sources. Shorter lines are left to the reviewed boilerplate list of step 4.3. Output: the
    distribution, projected removals for thresholds 5 to 100, overlap across sources, exact duplicate
    documents, and excerpts of the most repeated paragraphs and of samples per count band.
-2. **Threshold:** proposed by Claude from the reading, approved by the developer. A paragraph in at
+2. **Threshold:** proposed from the reading, then approved. A paragraph in at
    least that many documents is boilerplate and is removed from every web document. Below it, one
    copy stays: Wikipedia first, then ParlaMint, then the web document with the lowest hash of its
    id. Repeats inside one document keep their first copy. A web document that loses at least half of
@@ -107,7 +107,7 @@ scan of the selected HQ for such notices found 10,218 documents, 30.2M character
 hosts: support.office.com 6,033, tripadvisor.co.hu 2,337, support.microsoft.com 1,038, invia.hu 149,
 conrad.hu 146, e-justice.europa.eu 93, helpguide.sony.net 85, then a long tail.
 
-## Decisions, approved by the developer on 2026-12-17
+## Decisions, approved on 2026-12-17
 
 1. **Boilerplate at 100 documents.** A paragraph in 100 or more documents is removed from every web
    document. Below that one copy stays.
@@ -179,7 +179,7 @@ removal 54 s). Output: `~/data/hubor/work/dedup/v1/` (6.0 GB).
 ### Reading the review
 
 From `review.md` (outside the repo): 30 kept web documents that lost paragraphs, 10 dropped for
-losing half or more, 10 too short, 10 exact copies. Read by Claude, not blind: there is no key to
+losing half or more, 10 too short, 10 exact copies. Not read blind: there is no key to
 hide, the question is whether a removal was wrong.
 
 - **Boilerplate removals were right in every case read:** HVG and napi.hu appeals and investment

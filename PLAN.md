@@ -1,8 +1,8 @@
 # HUBOR plan
 
-Written 2026-12-16, last updated 2026-12-19. The phases from Hubi's character to a running agent: what each one is for, what it
+Written 2026-12-16, last updated 2026-12-22. The phases from Hubi's character to a running agent: what each one is for, what it
 takes in and gives out, and how we know it is done. Decisions already taken live in
-`sources/notes.md`; measurements live in each experiment's `RESULTS.md`. This file links them into one
+`DECISIONS.md` (Hubi's character: `sources/notes.md`); measurements live in each experiment's `RESULTS.md`. This file links them into one
 path and is updated as phases finish.
 
 ## Ground rules
@@ -22,7 +22,7 @@ These hold for every phase.
   checkpoints, survive a power cut and report their progress at every checkpoint (see phase 8).
 - **Clean training data.** Only text whose licence allows it. Output of other models never becomes
   training data, except variants of hand-written dialogues made by a local model whose licence allows
-  it, as recorded in `sources/notes.md` (2026-12-15 and 2026-12-16).
+  it, as recorded in `DECISIONS.md` (2026-12-15 and 2026-12-16).
 - **Every experiment is recorded**, with its settings, exact versions, outputs, scores and conclusion.
   Blind comparisons stay blind. Before each experiment we write down what we expect, as in Gaspar.
 - **Python for the model side, TypeScript for the text and agent side**, talking only through files and
@@ -38,15 +38,16 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
 
 - **Goal:** Hubi's character, written down well enough to train from.
 - **In:** the developer's ideas and decisions.
-- **Out:** `sources/personality.md`, `phrases.md`, `glossary.md`, a few hundred hand-written dialogues in
-  `dialogues.md`, and their variants.
+- **Out:** `sources/personality.md`, `phrases.md`, `glossary.md`, `situations.md`, a few hundred
+  hand-written dialogues in `dialogues.md` and `tool-dialogues.md`, and their variants.
 - **Variants:** user lines only, made by `qwen3.8:27b-mxfp8` at temperature 0.6, then a rule-based filter
-  (spelling, known wrong forms, number suffixes, phrases to avoid), then the developer's review. The
+  (spelling, known wrong forms, number suffixes, phrases to avoid), then a manual review. The
   model choice is measured in `experiments/augmentation-model/`.
-- **Done when:** the dialogues cover the checklist of situations (to be written), and the filter passes
-  every variant that goes into the training set.
-- **Status:** character drafts and 109 dialogues exist; the generator is chosen; the filter is not
-  written yet. Build it when the first new batch from `dialogues-inbox.md` arrives.
+- **Done when:** the dialogues reach the targets in the checklist of situations
+  (`sources/situations.md`), and the filter passes every variant that goes into the training set.
+- **Status:** character drafts and 206 dialogues exist (179 in `dialogues.md`, 27 in `tool-dialogues.md`);
+  the generator is chosen; the filter is not written yet, and the first new
+  batch from `dialogues-inbox.md` has arrived and is merged.
 
 ### 2. Character test
 
@@ -89,7 +90,8 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   step.
 - **Done when:** the corpus reaches the token budget from phase 3 and its record is complete.
 - **Status:** v1 done (2026-12-17), enough for the 336M budget when read about twice. v2 waits until the
-  336M model shows whether a larger model is worth it.
+  336M model shows whether a larger model is worth it. Known flaw of v1: wiki markup left in 1.83% of
+  Wikipedia documents (found 2026-12-21; fix before the next run, phase 8).
 - **Note:** this is likely the largest phase.
 - **Two versions.** The budget from phase 3 asks for two corpora, built the same way:
   - **v1**, about 3 to 8B tokens, from the best-scored web text, Wikipedia and ParlaMint. It feeds the
@@ -119,7 +121,7 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
 - **Licence of web text.** ODC-By and CC0 cover the packaging of the web corpora; the text itself
   belongs to its authors. Using it rests on the EU text and data mining exception (DSM Directive
   Article 4, Hungarian Copyright Act 35/A §), which allows mining unless the rights holder opted out in
-  a machine-readable way; Common Crawl honours `robots.txt`. Decided 2026-12-17 (`sources/notes.md`):
+  a machine-readable way; Common Crawl honours `robots.txt`. Decided 2026-12-17 (`DECISIONS.md`):
   used on that basis for this private project; the weights are not published for now.
 - **Output of other models stays out**, as the ground rules say: FinePDFs only from its Docling branch
   (text extracted directly), not from its RolmOCR branch (read by a vision language model); HPLT
@@ -183,21 +185,29 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
 
 ### 6. Agent
 
-- **Goal:** Hubi as a TypeScript agent: chat, tools (calculator, date, weather, web search), helper
-  models, configuration, memory.
+- **Goal:** Hubi as a TypeScript agent: chat, tools (lights, calendar, weather, web search, calculator,
+  memory, larger models; defined in `sources/tools.json`), helper models, configuration, memory.
 - **How:** OpenAI-compatible API through the `openai` package, so HUBOR, local helper models in Ollama
   and cloud models with the user's own key are all reached the same way. Tool results are data, never
   instructions.
 - **Can start early:** with a stand-in model in place of HUBOR, then switched by configuration.
-- **Open:** the tool-call format HUBOR will be trained on, which follows an established, widely used
-  convention rather than a format of our own; how Hubi recognises its developer.
+- **Tool-call format** (decided 2026-12-21, `DECISIONS.md`): the OpenAI-compatible tool interface
+  outside (JSON Schema definitions in `sources/tools.json`); inside the model's text, ChatML with
+  Qwen/Hermes-style `<tool_call>` JSON and `<tool_response>` results. One departure: only the tool names
+  go into the system message, because the full definitions would take 1,100 of the model's 1,024 tokens;
+  the parameters are learned in fine-tuning. Memory is part of the same interface: the always-needed
+  facts in the system message, the rest through `memory_search`, `memory_save` and `memory_delete`,
+  limited by the agent to the current user's memories. Source format: `sources/FORMAT.md`; source
+  dialogues: `sources/tool-dialogues.md`.
+- **Open:** how Hubi recognises its developer.
 
 ### 7. Model and export check
 
 - **Goal:** the HUBOR model code in MLX, proven to run outside MLX before any long training.
 - **How:** write the Llama-style model and training loop; train a tiny model for a few minutes; export
   it to Hugging Face format, convert to GGUF, load it in Ollama and in `mlx_lm.server`, and check that
-  the logits match the MLX model within a small tolerance.
+  the logits match the MLX model within a small tolerance. With the chat template, check that a tool
+  call written in the `<tool_call>` format comes back from Ollama as a structured tool call.
 - **Known step:** llama.cpp's converter recognises a pre-tokenizer by the hash of a test text's tokens,
   which depends on the vocabulary, so it will not recognise `hubor-v1` by itself; it has to be mapped to
   `llama-bpe` by hand. At run time llama.cpp knows this pre-tokenizer.
@@ -240,6 +250,15 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
   step-by-step display is not needed.
 - **Status:** the 336M run (`~/data/hubor/work/pretrain/336m-v1`) started 2026-12-19 at 02:39, expected
   to finish 2026-12-23 at about 20:20.
+- **Before the next pretraining run** (found 2026-12-21 in samples of the running 336M model, which
+  goes on as it is):
+  1. Find why `wiki.py` leaves infoboxes (*Taxobox*, *Album infobox*, …) and table rows in the text:
+     1.83% of Wikipedia train documents, 0.70% of its characters
+     (`experiments/corpus-clean/RESULTS.md`, *Wiki markup left in corpus-v1*). Fix the extractor, add
+     the failing articles as tests, and add a line check that drops what still looks like markup.
+  2. Rebuild the corpus (clean through build) as a new version, so `corpus-v1` stays as the record of
+     what the 336M model read, and tokenize new streams.
+  3. Compare the samples and validation of the new run with the 336M run on the same prompts.
 - **Done when:** the full run is finished and recorded, with its loss curve and evaluation, and the
   first part of phase 10 is measured on the base model.
 
@@ -289,7 +308,7 @@ need little or no GPU. Phase 6 can start with a stand-in model long before HUBOR
 
 - Whether 702M (and corpus v2 with it) follows the 336M model, or the 336M model is trained further from
   its decay-start checkpoint (phases 4 and 8); decided once the 336M model is fine-tuned.
-- The tool-call format and the chat template's exact tokens (phases 5, 6, 9): one interface that
-  follows an established convention, not a new one.
+- Whether Ollama recognises the `<tool_call>` prefix in HUBOR's own chat template, or needs a built-in
+  parser (phase 7).
 - How Hubi recognises its developer without that being easy to fake (phase 6).
 - How large the share of generated variants may be against hand-written dialogues.

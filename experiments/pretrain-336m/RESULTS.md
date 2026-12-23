@@ -4,7 +4,7 @@ Phase 8 of `PLAN.md`. Runner: `model/hubor_model/pretrain.py`. Each run works in
 `~/data/hubor/work/pretrain/<run>/` (checkpoints and snapshots are large); its `run.json`,
 `progress.jsonl` and the snapshots' `eval.json` are copied to `results/<run>/` here.
 
-## Decisions, agreed with the developer on 2026-12-18 before the first run
+## Decisions, agreed on 2026-12-18 before the first run
 
 - **336M on corpus-v1, the 125M pilot left out.** The tokenizer runs (125M for one and four hours)
   already showed that the corpus, tokenizer, trainer and evaluation work; what the pilot would add is

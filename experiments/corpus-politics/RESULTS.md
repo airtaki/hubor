@@ -20,7 +20,7 @@ Measured on the deduplicated v1 before planning, with scripts outside the repo:
   45% by the opposition, 17% by the chair, guests and members without a party status.
 - On the news sites, government-aligned text is scarce before 2014 and the larger part after 2021.
 
-## Decision, by the developer on 2026-12-17
+## Decision, 2026-12-17
 
 Option B of the plan: **daily domestic political text leaves the web part, whichever side it is
 on.** Political knowledge then comes from ParlaMint (both sides, first hand) and Wikipedia; Hubi can
@@ -30,8 +30,8 @@ per site and year, and equal amounts would not make equal voices.
 
 ## Method
 
-1. **Terms:** [`corpus/lists/politics-terms.tsv`](../../corpus/lists/politics-terms.tsv), drafted by
-   Claude and reviewed by the developer: Hungarian parties, national politicians of 2002 to 2024 and
+1. **Terms:** [`corpus/lists/politics-terms.tsv`](../../corpus/lists/politics-terms.tsv), drafted and
+   then reviewed: Hungarian parties, national politicians of 2002 to 2024 and
    Hungarian institutions, case-sensitive, at a word start. Generic words are left out so that foreign
    politics and local news do not count.
 2. **Measure** (`measure`): matches per web document; the share flagged per news alignment for a
@@ -39,7 +39,7 @@ per site and year, and equal amounts would not make equal voices.
    20th file; a blind reading of 20 flagged documents, 20 near ones (at least one match, not
    flagged) and 20 unflagged news documents, scored "domestic politics: yes, partly, no" before the
    key is opened.
-3. **Threshold:** proposed from the reading, approved by the developer.
+3. **Threshold:** proposed from the reading, then approved.
 4. **Select** (`select`): flagged web documents are dropped; Wikipedia and ParlaMint are linked
    unchanged; output `~/data/hubor/work/politics/v1/`.
 
@@ -66,7 +66,7 @@ and 0.5 per 1000 characters:
 | Pages outside the list | 0.7 to 1.2% | 0.32% ✗ |
 | Time | 1 to 3 minutes | 77 s ✓ |
 
-Blind reading ([`scores.md`](results/2026-12-17-154033/scores.md), scored by Claude before the key):
+Blind reading ([`scores.md`](results/2026-12-17-154033/scores.md), scored before the key was opened):
 
 | Stratum | yes | partly | no |
 |---|---|---|---|
@@ -108,7 +108,7 @@ government-aligned 2.37%, changed 1.02%, pages outside the list 0.33%. Both side
 than half a point ✓.
 
 Side reading ([`sides-scores.md`](results/2026-12-17-154336/sides-scores.md), 15 unflagged documents
-per side, scored by Claude before the key):
+per side, scored before the key was opened):
 
 | Side | yes | partly | no |
 |---|---|---|---|
@@ -133,7 +133,7 @@ the v1 stays at about 2.8B tokens.
 
 ## Selection 2026-12-17-155817
 
-Approved by the developer: the reviewed term list and the default threshold, 3 matches and 0.5 per
+Approved: the reviewed term list and the default threshold, 3 matches and 0.5 per
 1000 characters. [`summary.md`](results/2026-12-17-155817/summary.md), 4 s.
 
 | | Expected | Measured |

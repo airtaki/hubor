@@ -12,7 +12,7 @@ documents that are plainly broken.
 
 ## Method
 
-Decided with the developer on 2026-12-17.
+Decided on 2026-12-17.
 
 ### Rules for every source, in order
 
@@ -92,9 +92,9 @@ before and after cleaning. Then one run over all of corpus v1's sources.
   in other languages sit inside the transcribers' double-bracket notes, so they go with the notes.
   81 of 116,346 speeches keep a greeting in the advocate's language (German, Bulgarian, Rusyn)
   outside the brackets, before the Hungarian text; under 0.1% of the characters, left in.
-- The boilerplate list (`corpus/lists/boilerplate-lines.tsv`) was drafted by Claude from the 600
+- The boilerplate list (`corpus/lists/boilerplate-lines.tsv`) was drafted from the 600
   most repeated lines of FineWeb2-HQ files 000_00000 to 000_00002: 245 `drop`, 355 `keep`. Not yet
-  reviewed by the developer.
+  reviewed.
 - A rule was added for Wikipedia copies on the web: the edit link at the end of a heading
   (*Története[szerkesztés]*) is cut, the heading kept.
 
@@ -165,12 +165,12 @@ the Estonian *õ*.
 - 10,430 edit links in one file show how many Wikipedia copies FineWeb2-HQ holds (the survey found
   hu.wikipedia.org the second largest host). These are duplicates of our own Wikipedia text, to be
   removed by cross-source deduplication in 4.5.
-- Waiting on the developer's review of the boilerplate list; then one run over all 75 FineWeb2-HQ
+- Next: a review of the boilerplate list, then one run over all 75 FineWeb2-HQ
   files, Wikipedia and ParlaMint, written to `~/data/hubor/work/clean/v1/`.
 
 ## Full v1 run: expectations, written before the run
 
-The developer reviewed the boilerplate list on 2026-12-17 and kept it as drafted (SHA-256
+The boilerplate list was reviewed on 2026-12-17 and kept as drafted (SHA-256
 `baf75516…ca39ee`, as in run 3). Inputs: all 75 FineWeb2-HQ files, Wikipedia and ParlaMint-HU, with
 the rules of run 3; output to `~/data/hubor/work/clean/v1/`.
 
@@ -247,4 +247,47 @@ a handful of lines.
 | Wikipedia and ParlaMint unchanged | identical ✓ |
 
 The output of run 130058 was moved to `~/data/hubor/work/clean/2026-12-17-130058/` and deleted on
-2026-12-17 with the developer's approval (9.3 GB); its counts stay in the repo.
+2026-12-17 (9.3 GB); its counts stay in the repo.
+
+## Wiki markup left in corpus-v1, found in pretraining (2026-12-21)
+
+**Trigger.** A sample from the 336M model's `tokens-3B` snapshot went from a news teaser's *(tovább)*
+into a loop of `|speaking_label_edit =` lines: MediaWiki template parameters. The training run was at
+57% and kept going; this section measures how much markup corpus-v1 holds.
+
+**Method.** A read-only scan of `~/data/hubor/corpus/v1` (train and validation, every source), with
+throwaway scripts outside the repo. It counts lines that start like wiki markup (`|`, `!`, `{{`, `}}`,
+`{|`), `|key = value` parameter lines, and leftover `{{` openings by template name.
+
+**Results.**
+
+| Split / source | Documents | With markup lines | Markup-line characters | `\|key =` lines |
+|---|---|---|---|---|
+| train / Wikipedia | 394,553 | 7,239 (1.83%); 5,309 of them over 20% markup | 9.44M of 1,347M (0.70%) | 135,537 in 5,918 documents |
+| train / FineWeb2-HQ | 3,545,521 | 1,714 with table-like lines | not measured; 18K in parameter lines | 354 in 140 documents |
+| train / ParlaMint | 565 | 0 | 0 | 0 |
+| validation / Wikipedia | 1,984 | 30 with parameter lines | 17K of 6.5M | 600 |
+
+- The string `speaking_label` occurs nowhere: the model made the name up from the pattern, which it
+  learned from real infoboxes (`image_caption`, `fossil_range`).
+- **Wikipedia is the source.** Leftover templates, most frequent first: *Taxobox* (783), *Album
+  infobox* (151), *nowrap*, *Személy infobox*, *Útvonaldiagram*, *oszloplista*, *plainlist*, *idézet*,
+  tennis brackets. Besides whole infoboxes, table rows stay without their table: bus and train stop
+  lists (`|0|| Eger, Koháry út ||1.4 km`, `|align=left|`), list articles of medal winners and
+  championships (up to 35K markup characters in one article).
+- FineWeb2-HQ hits are web text that happens to use pipes (forum headers, spec tables): not wiki
+  markup, left alone.
+- Share of training: Wikipedia has weight 2, so about 0.7% of 685M tokens a pass, more in tokens than
+  in characters since markup splits into short tokens. That is roughly 0.2 to 0.3% of all training
+  tokens: little, but regular enough for the model to learn the format.
+
+**Not yet known: why the extractor let them through.** `wiki.py` removes every node that
+mwparserfromhell parses as a `Template`, and tables as tags. The likely cause is wikitext the parser
+does not take as a template or table (an unclosed or malformed `{{…}}`, or a table opened inside a
+template that was removed), so `strip_code` keeps it as plain text. To be checked on the raw articles
+named above.
+
+**Conclusion.** The running 336M training is not affected by a fix: it reads tokenized streams
+(`~/data/hubor/work/streams`), so a cleaner corpus changes only the next run. Tasks before the next
+pretraining run are in `PLAN.md` (phase 8). Fine-tuning on dialogues should push the habit back, and
+the character test will show whether markup still comes out.

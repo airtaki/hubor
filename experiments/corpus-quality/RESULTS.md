@@ -28,7 +28,7 @@ text before writing any code (2026-12-17) changed that:
 
 ## Method
 
-Decided with the developer on 2026-12-17.
+Decided on 2026-12-17.
 
 1. **Measure** every FineWeb2-HQ document:
    - Hunspell acceptance with the survey's corrected measure (lower-case words only, no
@@ -42,9 +42,9 @@ Decided with the developer on 2026-12-17.
 2. **Host list** `corpus/lists/hosts.tsv`, one decision per host: `mt` (dropped as machine
    translation), `wiki-copy` (dropped, our Wikipedia covers it), `keep`. A host is **suspect** when
    it is a language subdomain outside `.hu`, or has at least 20 documents of which at least 30% have
-   foreign URL paths. Suspect hosts are dropped unless the list says `keep`. Claude reads two
-   excerpts from each of the 200 largest suspect hosts and proposes a decision; the developer
-   reviews the list.
+   foreign URL paths. Suspect hosts are dropped unless the list says `keep`. Two excerpts
+   from each of the 200 largest suspect hosts are read and a decision is proposed; the list is
+   then reviewed.
 3. **Document thresholds:** Hunspell acceptance under a threshold set from the distribution and from
    reading documents around it (starting point 80%); documents flagged for old spelling (0.25% of
    the characters, mostly old books on mek.oszk.hu) are dropped from FineWeb2-HQ.
@@ -114,7 +114,7 @@ characters (10% of HQ), and human sites among them that the search did not find 
 
 ### The host list, proposed
 
-`corpus/lists/hosts.tsv`: 314 hosts with a decision, waiting for the developer's review.
+`corpus/lists/hosts.tsv`: 314 hosts with a proposed decision, before review.
 
 | Decision | Hosts | Documents | Characters | Share of HQ |
 |---|---|---|---|---|
@@ -148,8 +148,8 @@ and, in v2, a quality classifier.
 
 ## Selection: decisions and expectations, written before the run
 
-The developer reviewed `corpus/lists/hosts.tsv` and left it unchanged (sha256 `f148a2c52753…`), and
-approved a spelling threshold of 60%.
+`corpus/lists/hosts.tsv` was reviewed and left unchanged (sha256 `f148a2c52753…`), and a spelling
+threshold of 60% was approved.
 
 `uv run python -I -m hubor_corpus.quality select --measurement 2026-12-17-134258`. Reasons are
 assigned in this order, so each dropped document has one: host list (`mt`, `wiki-copy`,
@@ -190,7 +190,7 @@ Wikipedia (0.35B) and ParlaMint (0.05B), v1 is about 3.1B tokens before deduplic
 
 ### Blind reading
 
-60 excerpts, 20 per stratum, scored by Claude in
+60 excerpts, 20 per stratum, scored in
 [`results/2026-12-17-143831/scores.md`](results/2026-12-17-143831/scores.md) before the key was
 opened.
 
@@ -229,11 +229,11 @@ passes both remains, as in the survey, and needs a classifier (v2).
 
 Reading the repeated paragraphs in step 4.5 ([corpus-dedup](../corpus-dedup/RESULTS.md)) showed
 notices such as "Ez az oldal gépi fordítással lett lefordítva" (Microsoft support) and "A
-szolgáltatás a Google által készített fordításokat tartalmazhat" (Tripadvisor) on kept pages. The
-developer approved a new reason, `mt-notice`: a document whose text matches `MT_NOTICE_RE` in
+szolgáltatás a Google által készített fordításokat tartalmazhat" (Tripadvisor) on kept pages. A new
+reason was approved, `mt-notice`: a document whose text matches `MT_NOTICE_RE` in
 `quality.py` is dropped. It is checked after the host reasons and before spelling. The output of run
 2026-12-17-143831 was moved to `~/data/hubor/work/quality/2026-12-17-143831/fineweb2_hq` (deleted
-later that day with the developer's approval, 6.0 GB), and the selection was run again with the same
+later that day, 6.0 GB), and the selection was run again with the same
 measurement, host list and threshold.
 
 Expectations, written before the run: `mt-notice` drops about 10,200 documents and 30M characters

@@ -1,0 +1,178 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "light_control",
+      "description": "Switch and adjust the lights of a room, or of every room, through Wizsla. The agent finds the room by its Hungarian name and returns a summary: how many bulbs did it, and the new state. An unknown room returns the list of rooms; an unknown scene returns the closest scene names.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room": { "type": "string", "description": "The room in its Hungarian base form, e.g. \"nappali\", \"étkező\"; \"all\" for every room." },
+          "power": { "type": "string", "enum": ["on", "off"] },
+          "brightness": { "type": "integer", "minimum": 1, "maximum": 100, "description": "Brightness in percent. The bulbs go down to 10; a lower value returns an error." },
+          "brightness_change": { "type": "integer", "minimum": -90, "maximum": 90, "description": "Change in percentage points, e.g. 20 for brighter or -20 for dimmer." },
+          "color_temp": { "type": "string", "enum": ["warm", "neutral", "cold", "warmer", "colder"], "description": "White light: warm (about 2700 K), neutral (4000 K), cold (6000 K), or a step of 500 K warmer or colder." },
+          "color": { "type": "string", "enum": ["red", "orange", "yellow", "green", "blue", "purple", "pink"], "description": "A colour. Bulbs that only do white report it as unsupported." },
+          "scene": { "type": "string", "description": "A built-in scene by the name light_scenes gives, e.g. \"Romance\"." }
+        },
+        "required": ["room"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "light_status",
+      "description": "The state of the lights: for each room, how many bulbs it has, how many answer and how many are on, with the brightness and white light of those that are on. Without a room it lists every room, so it also tells which rooms there are.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room": { "type": "string", "description": "The room in its Hungarian base form, e.g. \"nappali\", \"étkező\"." }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "light_scenes",
+      "description": "The built-in scenes, by name, that the bulbs of a room can play. Without a room, every scene.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room": { "type": "string", "description": "The room in its Hungarian base form, e.g. \"nappali\", \"étkező\"." }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calendar_list",
+      "description": "List the user's calendar events on one day.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "day": { "type": "string", "description": "\"today\", \"tomorrow\", or a date as YYYY-MM-DD." }
+        },
+        "required": ["day"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "weather",
+      "description": "Current weather, or the forecast for a day, at a place.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "place": { "type": "string", "description": "The place, e.g. \"Budapest, Kőbánya\"." },
+          "day": { "type": "string", "description": "\"today\", \"tomorrow\", or a date as YYYY-MM-DD. Default: \"today\"." }
+        },
+        "required": ["place"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "web_search",
+      "description": "Search the web. Returns a few results with title, address and a short snippet.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "The search terms." }
+        },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "fetch_page",
+      "description": "Download a web page and return its title and the start of its text.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "The page address." }
+        },
+        "required": ["url"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate",
+      "description": "Evaluate an arithmetic expression. Use a dot as the decimal separator.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "expression": { "type": "string", "description": "E.g. \"38400 * 1.27\"." }
+        },
+        "required": ["expression"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_search",
+      "description": "Search the current user's memories. Returns matching memories with id, text, source and date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "What to look for." }
+        },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_save",
+      "description": "Save a memory for the current user.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string", "description": "The memory, as one short sentence." }
+        },
+        "required": ["text"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "memory_delete",
+      "description": "Delete one of the current user's memories by id.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "The id from memory_search." }
+        },
+        "required": ["id"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ask_larger_model",
+      "description": "Ask a larger language model from the configured list. Only after the user has explicitly agreed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prompt": { "type": "string", "description": "The question for the larger model." },
+          "model": { "type": "string", "description": "A model from the configured list; default: the configured default." }
+        },
+        "required": ["prompt"]
+      }
+    }
+  }
+]
