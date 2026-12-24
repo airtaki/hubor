@@ -1,0 +1,43 @@
+{
+  "pieces": 8470,
+  "left_out": 0,
+  "models": {
+    "qwen3.8-27b": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 5448231,
+          "bits": 14827024.865868209,
+          "bits_per_char": 0.9623692551395319,
+          "chars_per_token": 2.827852563520159
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 699277,
+          "bits": 2303495.338194916,
+          "bits_per_char": 1.0540426579019113,
+          "chars_per_token": 3.1252150435378256
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 668657,
+          "bits": 2210095.001187984,
+          "bits_per_char": 1.103353852430511,
+          "chars_per_token": 2.995661452732866
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 724116,
+          "bits": 2049959.1347183124,
+          "bits_per_char": 1.0247100686111115,
+          "chars_per_token": 2.762714813648642
+        }
+      },
+      "failed_round_trip": 0
+    }
+  }
+}

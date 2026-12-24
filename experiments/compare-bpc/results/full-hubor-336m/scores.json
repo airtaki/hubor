@@ -1,0 +1,43 @@
+{
+  "pieces": 8470,
+  "left_out": 0,
+  "models": {
+    "hubor-336m": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 3714544,
+          "bits": 13451166.445359806,
+          "bits_per_char": 0.873067196547173,
+          "chars_per_token": 4.1476945757002746
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 434274,
+          "bits": 1791032.6220282316,
+          "bits_per_char": 0.8195479079158977,
+          "chars_per_token": 5.03228606824263
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 449839,
+          "bits": 1962919.0328029976,
+          "bits_per_char": 0.979955285038964,
+          "chars_per_token": 4.452859800951007
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 501688,
+          "bits": 1827248.3578743413,
+          "bits_per_char": 0.9133839589559652,
+          "chars_per_token": 3.9875898965093843
+        }
+      },
+      "failed_round_trip": 0
+    }
+  }
+}

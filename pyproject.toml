@@ -27,6 +27,9 @@ members = ["model"]
 hubor-model = { workspace = true }
 
 [dependency-groups]
+compare = [
+    "mlx-lm>=0.32.2",
+]
 dev = [
     "pytest>=9.2.0",
 ]

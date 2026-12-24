@@ -1,0 +1,36 @@
+{
+  "model": "qwen3.8-27b",
+  "spec": {
+    "kind": "mlx-lm",
+    "path": "mlx-community/Qwen3.8-27B-8bit",
+    "revision": "1159008f24a3f97d7afd366fcfee9a79f3bd2b94",
+    "start": "<|endoftext|>"
+  },
+  "model_info": {
+    "repo": "mlx-community/Qwen3.8-27B-8bit",
+    "revision": "1159008f24a3f97d7afd366fcfee9a79f3bd2b94",
+    "path": "/Users/taki/.cache/huggingface/hub/models--mlx-community--Qwen3.8-27B-8bit/snapshots/1159008f24a3f97d7afd366fcfee9a79f3bd2b94",
+    "start": "<|endoftext|>",
+    "start_id": 248044
+  },
+  "sets": [
+    "fresh",
+    "wiki-test",
+    "web-test",
+    "parlamint-test"
+  ],
+  "limit": null,
+  "max_chars": 4000,
+  "sample_chars": 2000000,
+  "git": {
+    "commit": "90f9cd7d40809b1d42bcf37bfc2b4a66ed385d00",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.14.10",
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  }
+}

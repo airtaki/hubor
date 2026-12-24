@@ -1,0 +1,36 @@
+{
+  "model": "gemma-4-12b",
+  "spec": {
+    "kind": "mlx-lm",
+    "path": "~/data/hubor/work/compare-bpc/models/gemma-4-12b-bf16",
+    "revision": null,
+    "start": "<bos>"
+  },
+  "model_info": {
+    "repo": "~/data/hubor/work/compare-bpc/models/gemma-4-12b-bf16",
+    "revision": null,
+    "path": "/Users/taki/data/hubor/work/compare-bpc/models/gemma-4-12b-bf16",
+    "start": "<bos>",
+    "start_id": 2
+  },
+  "sets": [
+    "fresh",
+    "wiki-test",
+    "web-test",
+    "parlamint-test"
+  ],
+  "limit": null,
+  "max_chars": 4000,
+  "sample_chars": 2000000,
+  "git": {
+    "commit": "90f9cd7d40809b1d42bcf37bfc2b4a66ed385d00",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.14.10",
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  }
+}

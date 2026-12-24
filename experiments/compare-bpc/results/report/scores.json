@@ -1,0 +1,228 @@
+{
+  "pieces": 8470,
+  "left_out": 0,
+  "models": {
+    "hubor-336m": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 3714544,
+          "bits": 13451166.445359796,
+          "bits_per_char": 0.8730671965471724,
+          "chars_per_token": 4.1476945757002746
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 434274,
+          "bits": 1791032.6220282314,
+          "bits_per_char": 0.8195479079158976,
+          "chars_per_token": 5.03228606824263
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 449839,
+          "bits": 1962919.0328029995,
+          "bits_per_char": 0.9799552850389649,
+          "chars_per_token": 4.452859800951007
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 501688,
+          "bits": 1827248.3578743439,
+          "bits_per_char": 0.9133839589559665,
+          "chars_per_token": 3.9875898965093843
+        }
+      },
+      "failed_round_trip": 0
+    },
+    "hubor-125m": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 3714544,
+          "bits": 16779038.46615782,
+          "bits_per_char": 1.0890674897164083,
+          "chars_per_token": 4.1476945757002746
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 434274,
+          "bits": 2129385.725264947,
+          "bits_per_char": 0.9743728812212309,
+          "chars_per_token": 5.03228606824263
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 449839,
+          "bits": 2323996.8511124607,
+          "bits_per_char": 1.160217491706461,
+          "chars_per_token": 4.452859800951007
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 501688,
+          "bits": 2304502.287204829,
+          "bits_per_char": 1.1519481812307508,
+          "chars_per_token": 3.9875898965093843
+        }
+      },
+      "failed_round_trip": 0
+    },
+    "qwen3.8-27b": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 5448231,
+          "bits": 14827024.865868205,
+          "bits_per_char": 0.9623692551395316,
+          "chars_per_token": 2.827852563520159
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 699277,
+          "bits": 2303495.3381949165,
+          "bits_per_char": 1.0540426579019115,
+          "chars_per_token": 3.1252150435378256
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 668657,
+          "bits": 2210095.001187984,
+          "bits_per_char": 1.103353852430511,
+          "chars_per_token": 2.995661452732866
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 724116,
+          "bits": 2049959.1347183108,
+          "bits_per_char": 1.0247100686111106,
+          "chars_per_token": 2.762714813648642
+        }
+      },
+      "failed_round_trip": 0
+    },
+    "gemma-4-31b": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 5379077,
+          "bits": 10316713.652833428,
+          "bits_per_char": 0.6696210550250382,
+          "chars_per_token": 2.864207744191057
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 707007,
+          "bits": 1562870.6754272226,
+          "bits_per_char": 0.7151446470801895,
+          "chars_per_token": 3.0910457746528675
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 669127,
+          "bits": 1552951.233119064,
+          "bits_per_char": 0.7752855532353158,
+          "chars_per_token": 2.9935572768697125
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 716028,
+          "bits": 1410590.9817983173,
+          "bits_per_char": 0.705110046956809,
+          "chars_per_token": 2.7939214667582832
+        }
+      },
+      "failed_round_trip": 0
+    },
+    "gemma-4-12b": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 5379077,
+          "bits": 12979644.950126586,
+          "bits_per_char": 0.8424624195096388,
+          "chars_per_token": 2.864207744191057
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 707007,
+          "bits": 1833249.279172995,
+          "bits_per_char": 0.8388655756214768,
+          "chars_per_token": 3.0910457746528675
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 669127,
+          "bits": 1844293.478364758,
+          "bits_per_char": 0.920733413392821,
+          "chars_per_token": 2.9935572768697125
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 716028,
+          "bits": 1775936.3343712213,
+          "bits_per_char": 0.8877346929613618,
+          "chars_per_token": 2.7939214667582832
+        }
+      },
+      "failed_round_trip": 0
+    },
+    "gemma-4-12b-8bit": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 5379077,
+          "bits": 12932388.804653484,
+          "bits_per_char": 0.8393951918000256,
+          "chars_per_token": 2.864207744191057
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 707007,
+          "bits": 1830558.5530232086,
+          "bits_per_char": 0.8376343423319711,
+          "chars_per_token": 3.0910457746528675
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 669127,
+          "bits": 1840172.780268974,
+          "bits_per_char": 0.918676222133512,
+          "chars_per_token": 2.9935572768697125
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 716028,
+          "bits": 1769606.7516786708,
+          "bits_per_char": 0.8845707337363627,
+          "chars_per_token": 2.7939214667582832
+        }
+      },
+      "failed_round_trip": 0
+    }
+  }
+}

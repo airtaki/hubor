@@ -1,0 +1,43 @@
+{
+  "pieces": 8470,
+  "left_out": 0,
+  "models": {
+    "gemma-4-12b-8bit": {
+      "sets": {
+        "fresh": {
+          "pieces": 6025,
+          "chars": 15406794,
+          "tokens": 5379077,
+          "bits": 12932388.804653544,
+          "bits_per_char": 0.8393951918000295,
+          "chars_per_token": 2.864207744191057
+        },
+        "parlamint-test": {
+          "pieces": 612,
+          "chars": 2185391,
+          "tokens": 707007,
+          "bits": 1830558.5530232082,
+          "bits_per_char": 0.8376343423319709,
+          "chars_per_token": 3.0910457746528675
+        },
+        "web-test": {
+          "pieces": 981,
+          "chars": 2003070,
+          "tokens": 669127,
+          "bits": 1840172.7802689758,
+          "bits_per_char": 0.918676222133513,
+          "chars_per_token": 2.9935572768697125
+        },
+        "wiki-test": {
+          "pieces": 852,
+          "chars": 2000526,
+          "tokens": 716028,
+          "bits": 1769606.7516786754,
+          "bits_per_char": 0.8845707337363651,
+          "chars_per_token": 2.7939214667582832
+        }
+      },
+      "failed_round_trip": 0
+    }
+  }
+}
